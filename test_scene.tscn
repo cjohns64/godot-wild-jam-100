@@ -1,9 +1,39 @@
 [gd_scene format=3 uid="uid://eyasb2kn0vr0"]
 
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="1_ia1lp"]
 [ext_resource type="PackedScene" uid="uid://bc8nddy3cx35n" path="res://NSidedCard/n_sided_card.tscn" id="1_uhqqe"]
 
-[node name="test_scene" type="Node2D" unique_id=673892606]
+[node name="test_scene" type="Control" unique_id=319230396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="NSidedCard" parent="." unique_id=1792913589 instance=ExtResource("1_uhqqe")]
-position = Vector2(434, 254)
-num_sides = 4
+[node name="Panel" type="Panel" parent="." unique_id=233566551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GearSlot" parent="." unique_id=1619964460 instance=ExtResource("1_ia1lp")]
+layout_mode = 1
+offset_left = -289.0
+offset_top = -44.0
+offset_right = -189.0
+offset_bottom = 56.0
+
+[node name="NSidedCard" parent="GearSlot" unique_id=12122888 instance=ExtResource("1_uhqqe")]
+layout_mode = 0
+anchors_preset = 0
+num_sides = 3
+
+[node name="GearSlot2" parent="." unique_id=619874934 instance=ExtResource("1_ia1lp")]
+layout_mode = 1
+offset_left = 204.0
+offset_top = -41.0
+offset_right = 304.0
+offset_bottom = 59.0
