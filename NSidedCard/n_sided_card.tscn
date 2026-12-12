@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bc8nddy3cx35n"]
+
+[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_43sqk"]
+[ext_resource type="PackedScene" uid="uid://6n858hmsbt30" path="res://NSidedCard/card_sector.tscn" id="2_uc0f0"]
+[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="3_x0r4i"]
+
+[node name="NSidedCard" type="Node2D" unique_id=1792913589]
+script = ExtResource("1_43sqk")
+card_sector_res = Array[PackedScene]([ExtResource("2_uc0f0")])
+
+[node name="background" type="Sprite2D" parent="." unique_id=1086076519]
+texture = ExtResource("3_x0r4i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=113764569]
+input_pickable = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=746271514]
+polygon = PackedVector2Array(-61, 57, -61, -61, 60, -61, 60, 57)
+
+[connection signal="input_event" from="StaticBody2D" to="." method="_on_static_body_2d_input_event"]

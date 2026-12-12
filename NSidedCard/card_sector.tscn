@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://6n858hmsbt30"]
+
+[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_v3sld"]
+[ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
+
+[node name="CardSector" type="Node2D" unique_id=2091761006 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_xotls")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=211980232]
+texture = ExtResource("1_v3sld")
