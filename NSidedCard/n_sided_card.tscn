@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_43sqk"]
 [ext_resource type="PackedScene" uid="uid://6n858hmsbt30" path="res://NSidedCard/card_sector.tscn" id="2_uc0f0"]
-[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="3_x0r4i"]
+[ext_resource type="Texture2D" uid="uid://b4l0yo3gb4vs1" path="res://images/day_night_gear.png" id="3_x0r4i"]
 
 [node name="NSidedCard" type="Node2D" unique_id=1792913589]
 script = ExtResource("1_43sqk")

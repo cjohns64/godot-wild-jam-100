@@ -6,3 +6,4 @@
 
 [node name="NSidedCard" parent="." unique_id=1792913589 instance=ExtResource("1_uhqqe")]
 position = Vector2(434, 254)
+num_sides = 4

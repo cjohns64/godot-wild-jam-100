@@ -49,7 +49,7 @@ func rotate_card() -> void:
 	tween.tween_callback(reset_rotation)
 	
 func reset_rotation() -> void:
-	print(rad_to_deg(self.rotation))
+	if DEBUG: print(rad_to_deg(self.rotation))
 	is_rotating = false
 	if active_sector_index % num_sides == 0:
 		self.rotation = 0.0
