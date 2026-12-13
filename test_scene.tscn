@@ -1,23 +1,43 @@
 [gd_scene format=3 uid="uid://eyasb2kn0vr0"]
 
+[ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="1_2nij2"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="1_ia1lp"]
+[ext_resource type="VideoStream" uid="uid://ceffv8vlfdgri" path="res://images/gear-antimation.ogv" id="1_sasra"]
 [ext_resource type="PackedScene" uid="uid://bc8nddy3cx35n" path="res://NSidedCard/n_sided_card.tscn" id="1_uhqqe"]
+[ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="4_coq8p"]
 
-[node name="test_scene" type="Control" unique_id=319230396]
+[node name="test_scene" type="Control" unique_id=319230396 node_paths=PackedStringArray("gear_slots")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_2nij2")
+gear_slots = [NodePath("GearSlot"), NodePath("GearSlot2")]
 
-[node name="Panel" type="Panel" parent="." unique_id=233566551]
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1136692200]
+light_mask = 512
+visibility_layer = 512
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stream = ExtResource("1_sasra")
+autoplay = true
+expand = true
+loop = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1002199663]
+position = Vector2(532.745, 187.74512)
+scale = Vector2(27.120983, 17.481485)
+color = Color(1, 0.7113097, 0.50236917, 1)
+energy = 2.26
+texture = ExtResource("4_coq8p")
+texture_scale = 3.19
+height = 54.0
 
 [node name="GearSlot" parent="." unique_id=1619964460 instance=ExtResource("1_ia1lp")]
 layout_mode = 1
@@ -28,7 +48,6 @@ offset_bottom = 56.0
 
 [node name="NSidedCard" parent="GearSlot" unique_id=12122888 instance=ExtResource("1_uhqqe")]
 layout_mode = 0
-anchors_preset = 0
 num_sides = 3
 
 [node name="GearSlot2" parent="." unique_id=619874934 instance=ExtResource("1_ia1lp")]

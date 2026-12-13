@@ -1,15 +1,9 @@
 extends Control
+class_name GearSlot
+@onready var cog_shaft: Sprite2D = $cog_shaft
 
-# Enable testing for dropping objects on gear_slots
-func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	if data is NSidedCard:
-		return true
-	else:
-		return false
-
-# handle drops allowed by _can_drop_data
-func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	if data is NSidedCard:
-		var drag_from_parent:Node = data.get_parent()
-		drag_from_parent.remove_child(data)
-		self.add_child(data)
+func _process(_delta: float) -> void:
+	if self.get_child_count() > 2: # 3rd child should be an NSidedCard
+		var child_node:Node = self.get_child(2)
+		if child_node is NSidedCard:
+			cog_shaft.rotation = child_node.rotation

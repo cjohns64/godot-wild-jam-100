@@ -1,18 +1,36 @@
 [gd_scene format=3 uid="uid://b34irye3j10h5"]
 
 [ext_resource type="Script" uid="uid://c7l4ofxwtv1ea" path="res://GearSlot/gear_slot.gd" id="1_k30df"]
+[ext_resource type="Texture2D" uid="uid://bjjxk67wp8wos" path="res://material/cog_shaft_texture.tres" id="2_bevfd"]
+[ext_resource type="Script" uid="uid://ca3bj7h31fsh4" path="res://GearSlot/drag_target.gd" id="3_ynwkk"]
 
-[node name="GearSlot" type="ColorRect" unique_id=1619964460]
+[node name="GearSlot" type="Control" unique_id=158602794]
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -50.0
-offset_right = 50.0
-offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(50, 50)
 script = ExtResource("1_k30df")
+
+[node name="cog_shaft" type="Sprite2D" parent="." unique_id=2001749507]
+texture = ExtResource("2_bevfd")
+
+[node name="drag_target" type="ColorRect" parent="." unique_id=1813999954]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+color = Color(1, 1, 1, 0)
+script = ExtResource("3_ynwkk")
