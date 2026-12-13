@@ -5,7 +5,7 @@ var DEBUG:bool = true
 # resource array for each side of the card
 @export var card_sector_res:Array[PackedScene]
 @export_range(1,100) var num_sides:int = 2
-@export var full_cycle_time:float = 2.0
+@export var rotation_delay:float = 0.5
 @export var sector_offset_from_center:float = 150.0
 
 #@onready var collision_polygon_2d: CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
@@ -35,7 +35,7 @@ func rotate_card() -> void:
 	var angle:float = deg_to_rad(360.0 / float(num_sides))
 	var tween = get_tree().create_tween()
 	active_sector_index = active_sector_index + 1
-	tween.tween_property(self, "rotation", angle*active_sector_index, full_cycle_time / num_sides)
+	tween.tween_property(self, "rotation", angle*active_sector_index, rotation_delay)
 	tween.tween_callback(reset_rotation)
 
 func get_visual_card() -> Control:
