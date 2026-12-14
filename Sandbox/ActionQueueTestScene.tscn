@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bvi8omy5w4hcj"]
+
+[ext_resource type="Script" uid="uid://we2vw72h0wnf" path="res://Sandbox/ActionQueueTestScene.gd" id="1_xm08u"]
+[ext_resource type="PackedScene" uid="uid://dbii3yunldva3" path="res://Sandbox/ui/ActionRow.tscn" id="2_6hfxa"]
+[ext_resource type="Resource" path="res://Sandbox/Actions/PlayerBlockExample.tres" id="3_pg3i2"]
+[ext_resource type="Resource" uid="uid://d4gn7rrjvnlro" path="res://Sandbox/Actions/FullToothQueueExample.tres" id="4_fwifk"]
+[ext_resource type="Resource" path="res://Sandbox/Actions/DamageAllExample.tres" id="5_t5xea"]
+[ext_resource type="PackedScene" path="res://Sandbox/ui/DebugLog.tscn" id="6_1oima"]
+
+[node name="ActionQueueDebug" type="Panel" unique_id=364664160]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xm08u")
+
+[node name="Interval" type="Timer" parent="." unique_id=1823672807]
+unique_name_in_owner = true
+one_shot = true
+ignore_time_scale = true
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1206943213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 44.0
+offset_right = -64.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="HBoxContainer" parent="Layout" unique_id=463409022]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Layout/Header" unique_id=731692300]
+layout_mode = 2
+text = "Action queue"
+
+[node name="Status" type="Label" parent="Layout/Header" unique_id=1753690673]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Idle"
+
+[node name="Timing" type="Label" parent="Layout/Header" unique_id=731173000]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Delay between actions (seconds)"
+horizontal_alignment = 2
+
+[node name="Delay" type="SpinBox" parent="Layout/Header" unique_id=1951638716]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Enter zero to run without pauses. Changes apply to the next gap."
+step = 0.1
+value = 1.0
+allow_greater = true
+custom_arrow_step = 0.1
+
+[node name="Run" type="Button" parent="Layout/Header" unique_id=680662389]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(218, 64)
+layout_mode = 2
+text = "Run queue"
+
+[node name="Interface" type="HBoxContainer" parent="Layout" unique_id=980174470]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.75
+
+[node name="Library" type="PanelContainer" parent="Layout/Interface" unique_id=1183535277]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="Actions" type="VBoxContainer" parent="Layout/Interface/Library" unique_id=1372322060]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Layout/Interface/Library/Actions" unique_id=42943065]
+layout_mode = 2
+text = "Example actions"
+
+[node name="Rule" type="HSeparator" parent="Layout/Interface/Library/Actions" unique_id=1939457376]
+layout_mode = 2
+
+[node name="Area" parent="Layout/Interface/Library/Actions" unique_id=288843174 instance=ExtResource("2_6hfxa")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Rule2" type="HSeparator" parent="Layout/Interface/Library/Actions" unique_id=610794781]
+layout_mode = 2
+
+[node name="Block" parent="Layout/Interface/Library/Actions" unique_id=1646867678 instance=ExtResource("2_6hfxa")]
+unique_name_in_owner = true
+layout_mode = 2
+action = ExtResource("3_pg3i2")
+
+[node name="Rule3" type="HSeparator" parent="Layout/Interface/Library/Actions" unique_id=1633844087]
+layout_mode = 2
+
+[node name="Tooth" parent="Layout/Interface/Library/Actions" unique_id=215337196 instance=ExtResource("2_6hfxa")]
+unique_name_in_owner = true
+layout_mode = 2
+action = ExtResource("4_fwifk")
+
+[node name="Rule4" type="HSeparator" parent="Layout/Interface/Library/Actions" unique_id=1382486345]
+layout_mode = 2
+
+[node name="Global" parent="Layout/Interface/Library/Actions" unique_id=1542337910 instance=ExtResource("2_6hfxa")]
+unique_name_in_owner = true
+layout_mode = 2
+action = ExtResource("5_t5xea")
+
+[node name="Queue" type="PanelContainer" parent="Layout/Interface" unique_id=131705519]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Body" type="VBoxContainer" parent="Layout/Interface/Queue" unique_id=1101904748]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Layout/Interface/Queue/Body" unique_id=711642763]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Layout/Interface/Queue/Body/Header" unique_id=772755471]
+layout_mode = 2
+text = "Pending actions"
+
+[node name="Count" type="Label" parent="Layout/Interface/Queue/Body/Header" unique_id=1024822743]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="Pending" type="ItemList" parent="Layout/Interface/Queue/Body" unique_id=538477519]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+
+[node name="Empty" type="Label" parent="Layout/Interface/Queue/Body/Pending" unique_id=1478303478]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Queue is empty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tools" type="HBoxContainer" parent="Layout/Interface/Queue/Body" unique_id=1952552177]
+layout_mode = 2
+
+[node name="Remove" type="Button" parent="Layout/Interface/Queue/Body/Tools" unique_id=168296637]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove selected"
+
+[node name="ClearQueue" type="Button" parent="Layout/Interface/Queue/Body/Tools" unique_id=908302495]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear queue"
+
+[node name="DebugLog" parent="Layout" unique_id=541646494 instance=ExtResource("6_1oima")]
+unique_name_in_owner = true
+layout_mode = 2

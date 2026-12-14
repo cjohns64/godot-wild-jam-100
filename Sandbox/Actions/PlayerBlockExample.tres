@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockAction" format=3]
+
+[ext_resource type="Script" path="res://Actions/BlockAction/BlockAction.gd" id="1_block"]
+
+[resource]
+resource_name = "Player block"
+script = ExtResource("1_block")
+block_amount = 10
+targets = 3
