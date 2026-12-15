@@ -15,8 +15,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k30df")
 
-[node name="cog_shaft" type="Sprite2D" parent="." unique_id=2001749507]
+[node name="cog_shaft" type="TextureRect" parent="." unique_id=695211208]
 self_modulate = Color(0.9999998, 0.80399746, 0.24073952, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("2_bevfd")
 
 [node name="drag_target" type="ColorRect" parent="." unique_id=1813999954]

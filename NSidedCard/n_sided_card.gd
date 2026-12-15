@@ -1,15 +1,15 @@
 extends Control
 class_name NSidedCard
 var DEBUG:bool = false
-
+enum gear_class {Large, Medium, Small}
 # resource array for each side of the card
 @export var card_sector_res:Array[PackedScene]
 @export_range(1,100) var num_sides:int = 2
 @export var rotation_delay:float = 0.5
 @export var sector_offset_from_center:float = 150.0
+@export var gear_size:gear_class
 
-#@onready var collision_polygon_2d: CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
-@export var background_image: Sprite2D
+@export var background_image: TextureRect
 
 var sector_list:Dictionary[int, CardSector] = {}
 var active_sector_index:int = 0
@@ -34,7 +34,7 @@ func setup_card(num_sectors:int) -> void:
 		var angle:float = deg_to_rad(float(i) * angle_step)
 		var sector:CardSector = card_sector_res[i % len(card_sector_res)].instantiate() as CardSector
 		sector_list[i] = sector
-		sector.rotate(-angle)
+		sector.rotation = sector.rotation - angle
 		self.add_child(sector)
 		var loc:Vector2 = Vector2(sector_offset_from_center*sin(angle), sector_offset_from_center*cos(angle))
 		sector.position = loc
@@ -79,7 +79,7 @@ func rotate_card(clockwise:bool) -> void:
 func get_visual_card() -> Control:
 	var c:Control = Control.new()
 	for n in self.get_children():
-		if n is CardSector or n is Sprite2D:
+		if n is CardSector or n is TextureRect:
 			c.add_child(n.duplicate())
 	return c
 

@@ -11,9 +11,16 @@ anchors_preset = 0
 script = ExtResource("1_qcuto")
 card_sector_res = Array[PackedScene]([ExtResource("2_jwkxn")])
 sector_offset_from_center = 100.0
+gear_size = 1
 background_image = NodePath("cog_gear")
 
-[node name="cog_gear" type="Sprite2D" parent="." unique_id=757642682]
+[node name="cog_gear" type="TextureRect" parent="." unique_id=1301675012]
+layout_mode = 0
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("3_52ewu")
 
 [node name="drag_target" type="ColorRect" parent="." unique_id=481679888]

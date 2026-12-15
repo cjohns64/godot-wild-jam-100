@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://dy4vshukcim1q"]
+
+[ext_resource type="VideoStream" uid="uid://ceffv8vlfdgri" path="res://images/gear-antimation.ogv" id="1_mlf6e"]
+[ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="5_udeyl"]
+[ext_resource type="PackedScene" uid="uid://brha8yeoko3jb" path="res://NSidedCard/n_sided_card_small.tscn" id="6_miq82"]
+[ext_resource type="PackedScene" uid="uid://dy232tm08eayx" path="res://NSidedCard/n_sided_card_normal.tscn" id="7_j5hk1"]
+[ext_resource type="PackedScene" uid="uid://c702b3dypcxis" path="res://NSidedCard/n_sided_card_large.tscn" id="8_ueiaa"]
+[ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="9_udeyl"]
+[ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="10_j5hk1"]
+[ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="10_miq82"]
+
+[node name="Game" type="Node" unique_id=610883291]
+
+[node name="Control" type="Control" parent="." unique_id=437394239]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag")]
+anchors_preset = 0
+script = ExtResource("2_v1wow")
+motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
+gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
+large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gears")
+medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
+small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=856246337]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer" unique_id=1682472281]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1445333225]
+light_mask = 512
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_mlf6e")
+autoplay = true
+expand = true
+loop = true
+
+[node name="MotorGearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=158602794 instance=ExtResource("3_mixcd")]
+layout_mode = 1
+offset_left = -518.0
+offset_top = -301.0
+offset_right = -518.0
+offset_bottom = -301.0
+
+[node name="motor_gear_small" parent="Control/HBoxContainer/VBoxContainer/Panel/MotorGearSlot" unique_id=12122888 instance=ExtResource("4_e35lh")]
+layout_mode = 0
+
+[node name="GearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1786128567 instance=ExtResource("5_udeyl")]
+layout_mode = 1
+offset_left = -92.0
+offset_top = -180.0
+offset_right = -92.0
+offset_bottom = -180.0
+
+[node name="NSidedCard_small" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot" unique_id=933128896 instance=ExtResource("6_miq82")]
+layout_mode = 0
+
+[node name="GearSlot2" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1327611480 instance=ExtResource("5_udeyl")]
+layout_mode = 1
+offset_left = -370.0
+offset_top = 167.0
+offset_right = -370.0
+offset_bottom = 167.0
+
+[node name="GearSlot3" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1970674460 instance=ExtResource("5_udeyl")]
+layout_mode = 1
+offset_left = 123.0
+offset_top = 174.0
+offset_right = 123.0
+offset_bottom = 174.0
+
+[node name="NSidedCard_normal" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot3" unique_id=1837339245 instance=ExtResource("7_j5hk1")]
+layout_mode = 0
+num_sides = 3
+
+[node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("5_udeyl")]
+layout_mode = 1
+offset_left = 367.0
+offset_top = -152.0
+offset_right = 367.0
+offset_bottom = -152.0
+
+[node name="NSidedCard_large" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot4" unique_id=560058948 instance=ExtResource("8_ueiaa")]
+layout_mode = 0
+num_sides = 5
+
+[node name="PointLight2D" type="PointLight2D" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1144939260]
+position = Vector2(532.745, 187.74512)
+scale = Vector2(27.120983, 17.481485)
+color = Color(1, 0.7113097, 0.50236917, 1)
+energy = 2.26
+texture = ExtResource("9_udeyl")
+texture_scale = 3.19
+height = 54.0
+
+[node name="TabContainer" type="TabContainer" parent="Control/HBoxContainer/VBoxContainer" unique_id=2076467025 node_paths=PackedStringArray("large_gear_bag", "medium_gear_bag", "small_gear_bag")]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+current_tab = 0
+script = ExtResource("10_j5hk1")
+large_gear_bag = NodePath("Large Gears")
+medium_gear_bag = NodePath("Medium Gears")
+small_gear_bag = NodePath("Small Gears")
+
+[node name="Large Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1037838716]
+layout_mode = 2
+script = ExtResource("10_miq82")
+metadata/_tab_index = 0
+
+[node name="Medium Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1169837083]
+visible = false
+layout_mode = 2
+script = ExtResource("10_miq82")
+gear_class = 1
+metadata/_tab_index = 1
+
+[node name="Small Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=2084350324]
+visible = false
+layout_mode = 2
+script = ExtResource("10_miq82")
+gear_class = 2
+metadata/_tab_index = 2
+
+[node name="Belts" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1044391442]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="EnemyZone" type="PanelContainer" parent="Control/HBoxContainer" unique_id=695290024]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=952546756]
+position = Vector2(532.745, 187.74512)
+scale = Vector2(27.120983, 17.481485)
+color = Color(1, 0.7113097, 0.50236917, 1)
+energy = 2.26
+texture = ExtResource("9_udeyl")
+texture_scale = 3.19
+height = 54.0

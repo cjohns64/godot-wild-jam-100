@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dh8udmujh76mi"]
+
+[ext_resource type="Script" uid="uid://yljv11aigpni" path="res://GearBag/gear_bag_item.gd" id="1_6wlnf"]
+[ext_resource type="Texture2D" uid="uid://hlqqb2700thh" path="res://images/cog_big_color.png" id="2_324hr"]
+
+[node name="GearBagItem" type="TextureRect" unique_id=1228944696]
+offset_right = 50.0
+offset_bottom = 50.0
+texture = ExtResource("2_324hr")
+expand_mode = 5
+script = ExtResource("1_6wlnf")

@@ -1,6 +1,6 @@
-extends Node2D
+extends Control
 class_name CardSector
-@export var sprite: Sprite2D
+@export var sprite: TextureRect
 
 func _on_button_pressed() -> void:
 	var n_sided_card:NSidedCard = get_parent()

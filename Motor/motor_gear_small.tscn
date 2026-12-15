@@ -11,8 +11,13 @@ script = ExtResource("1_6frw8")
 card_sector_res = Array[PackedScene]([ExtResource("2_jcbku")])
 num_sides = 1
 sector_offset_from_center = 50.0
-background_image = NodePath("cog_gear")
+background_image = NodePath("TextureRect")
 
-[node name="cog_gear" type="Sprite2D" parent="." unique_id=757642682]
-self_modulate = Color(0.42212546, 0.5907766, 0.72430646, 1)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1676249495]
+self_modulate = Color(0.42352942, 0.5921569, 0.7254902, 1)
+layout_mode = 0
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
 texture = ExtResource("3_1cn7a")

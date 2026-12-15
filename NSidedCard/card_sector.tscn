@@ -3,14 +3,24 @@
 [ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_v3sld"]
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
 
-[node name="CardSector" type="Node2D" unique_id=2091761006 node_paths=PackedStringArray("sprite")]
+[node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite")]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_xotls")
 sprite = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=211980232]
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=143459902]
+light_mask = 2
+layout_mode = 0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_v3sld")
 
 [node name="Button" type="Button" parent="." unique_id=1363817835]
+layout_mode = 0
 offset_left = -63.0
 offset_top = -63.0
 offset_right = 63.0

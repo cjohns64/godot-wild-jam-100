@@ -1,9 +1,19 @@
 extends Control
 class_name GearSlot
-@onready var cog_shaft: Sprite2D = $cog_shaft
+@onready var cog_shaft: TextureRect = $cog_shaft
+var has_gear:bool = false
+@warning_ignore("unused_signal")
+signal from_bag_gear_dropped(gear:NSidedCard)
 
 func _process(_delta: float) -> void:
-	if self.get_child_count() > 2: # 3rd child should be an NSidedCard
-		var child_node:Node = self.get_child(2)
-		if child_node is NSidedCard:
-			cog_shaft.rotation = child_node.rotation
+	if has_gear:
+		for c in get_children():
+			if c is NSidedCard:
+				cog_shaft.rotation = c.rotation
+				break
+
+func _ready() -> void:
+	for c in get_children():
+		if c is NSidedCard:
+			has_gear = true
+			break

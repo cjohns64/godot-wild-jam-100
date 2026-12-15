@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://bnpp66irvlysw"]
+
+[ext_resource type="Texture2D" uid="uid://bxdk00um0wwdg" path="res://images/thumbnails/cog_large_color.png" id="1_r00wb"]
+[ext_resource type="Texture2D" uid="uid://b2p3olupxa3j5" path="res://images/thumbnails/cog_large_normal.png" id="2_bo5pj"]
+
+[resource]
+diffuse_texture = ExtResource("1_r00wb")
+normal_texture = ExtResource("2_bo5pj")
