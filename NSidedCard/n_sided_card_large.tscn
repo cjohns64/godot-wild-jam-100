@@ -10,6 +10,7 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_ue4af")
 card_sector_res = Array[PackedScene]([ExtResource("2_8kl7v")])
+num_sides = 5
 background_image = NodePath("cog_gear")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=993778338]

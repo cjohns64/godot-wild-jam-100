@@ -25,6 +25,12 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/ogv/encoding_speed=1
+movie_writer/movie_file="/home/cory/telvanniArray/Projects/Videos/jams/CognitionDemo.avi"
+movie_writer/fps=24
+
 [input]
 
 RotateCW={

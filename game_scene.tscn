@@ -5,12 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="5_udeyl"]
-[ext_resource type="PackedScene" uid="uid://brha8yeoko3jb" path="res://NSidedCard/n_sided_card_small.tscn" id="6_miq82"]
-[ext_resource type="PackedScene" uid="uid://dy232tm08eayx" path="res://NSidedCard/n_sided_card_normal.tscn" id="7_j5hk1"]
-[ext_resource type="PackedScene" uid="uid://c702b3dypcxis" path="res://NSidedCard/n_sided_card_large.tscn" id="8_ueiaa"]
 [ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="9_udeyl"]
 [ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="10_j5hk1"]
 [ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="10_miq82"]
+[ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="12_ueiaa"]
+[ext_resource type="Texture2D" uid="uid://bnpp66irvlysw" path="res://material/thumb_cog_large_texture.tres" id="13_opqoc"]
+[ext_resource type="Texture2D" uid="uid://byi066vodmmk4" path="res://material/thumb_cog_texture.tres" id="14_bpcsf"]
+[ext_resource type="Texture2D" uid="uid://b3gf6jseu7bb0" path="res://material/thumb_cog_small_texture.tres" id="15_3d2pr"]
 
 [node name="Game" type="Node" unique_id=610883291]
 
@@ -79,9 +80,6 @@ offset_top = -180.0
 offset_right = -92.0
 offset_bottom = -180.0
 
-[node name="NSidedCard_small" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot" unique_id=933128896 instance=ExtResource("6_miq82")]
-layout_mode = 0
-
 [node name="GearSlot2" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1327611480 instance=ExtResource("5_udeyl")]
 layout_mode = 1
 offset_left = -370.0
@@ -96,20 +94,12 @@ offset_top = 174.0
 offset_right = 123.0
 offset_bottom = 174.0
 
-[node name="NSidedCard_normal" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot3" unique_id=1837339245 instance=ExtResource("7_j5hk1")]
-layout_mode = 0
-num_sides = 3
-
 [node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("5_udeyl")]
 layout_mode = 1
 offset_left = 367.0
 offset_top = -152.0
 offset_right = 367.0
 offset_bottom = -152.0
-
-[node name="NSidedCard_large" parent="Control/HBoxContainer/VBoxContainer/Panel/GearSlot4" unique_id=560058948 instance=ExtResource("8_ueiaa")]
-layout_mode = 0
-num_sides = 5
 
 [node name="PointLight2D" type="PointLight2D" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1144939260]
 position = Vector2(532.745, 187.74512)
@@ -136,6 +126,10 @@ layout_mode = 2
 script = ExtResource("10_miq82")
 metadata/_tab_index = 0
 
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1228944696 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+texture_override = ExtResource("13_opqoc")
+
 [node name="Medium Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1169837083]
 visible = false
 layout_mode = 2
@@ -143,12 +137,28 @@ script = ExtResource("10_miq82")
 gear_class = 1
 metadata/_tab_index = 1
 
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=22405798 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+texture_override = ExtResource("14_bpcsf")
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=2125727686 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+texture_override = ExtResource("14_bpcsf")
+
 [node name="Small Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=2084350324]
 visible = false
 layout_mode = 2
 script = ExtResource("10_miq82")
 gear_class = 2
 metadata/_tab_index = 2
+
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=944831571 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+texture_override = ExtResource("15_3d2pr")
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=173809897 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+texture_override = ExtResource("15_3d2pr")
 
 [node name="Belts" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1044391442]
 visible = false

@@ -1,10 +1,24 @@
 extends HFlowContainer
 class_name GearBag
 @export var gear_class:NSidedCard.gear_class
+
 const THUMB_COG_LARGE_TEXTURE = preload("res://material/thumb_cog_large_texture.tres")
 const THUMB_COG_SMALL_TEXTURE = preload("res://material/thumb_cog_small_texture.tres")
 const THUMB_COG_TEXTURE = preload("res://material/thumb_cog_texture.tres")
+const N_SIDED_CARD_LARGE = preload("res://NSidedCard/n_sided_card_large.tscn")
+const N_SIDED_CARD_NORMAL = preload("res://NSidedCard/n_sided_card_normal.tscn")
+const N_SIDED_CARD_SMALL = preload("res://NSidedCard/n_sided_card_small.tscn")
 
+
+func _ready() -> void:
+	for c in self.get_children():
+		if c is GearBagItem:
+			if gear_class == NSidedCard.gear_class.Large:
+				c.stored_item = N_SIDED_CARD_LARGE.instantiate()
+			elif gear_class == NSidedCard.gear_class.Medium:
+				c.stored_item = N_SIDED_CARD_NORMAL.instantiate()
+			else:
+				c.stored_item = N_SIDED_CARD_SMALL.instantiate()
 
 # Enable testing for dropping objects on gear_slots
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
