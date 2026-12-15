@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://c702b3dypcxis" path="res://NSidedCard/n_sided_card_large.tscn" id="5_8pr8v"]
 [ext_resource type="PackedScene" uid="uid://dy232tm08eayx" path="res://NSidedCard/n_sided_card_normal.tscn" id="6_buypi"]
 [ext_resource type="PackedScene" uid="uid://brha8yeoko3jb" path="res://NSidedCard/n_sided_card_small.tscn" id="7_njel3"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="8_buypi"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="8_njel3"]
 
-[node name="test_scene" type="Control" unique_id=319230396 node_paths=PackedStringArray("gear_slots")]
+[node name="test_scene" type="Control" unique_id=319230396 node_paths=PackedStringArray("motor_slot", "gear_slots")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2nij2")
+motor_slot = NodePath("MotorGearSlot")
 gear_slots = [NodePath("GearSlot"), NodePath("GearSlot2"), NodePath("GearSlot3"), NodePath("GearSlot4")]
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1136692200]
@@ -40,6 +43,16 @@ energy = 2.26
 texture = ExtResource("4_coq8p")
 texture_scale = 3.19
 height = 54.0
+
+[node name="MotorGearSlot" parent="." unique_id=1686378565 instance=ExtResource("8_njel3")]
+layout_mode = 1
+offset_left = -850.0
+offset_top = -439.0
+offset_right = -850.0
+offset_bottom = -439.0
+
+[node name="motor_gear_small" parent="MotorGearSlot" unique_id=1022558902 instance=ExtResource("8_buypi")]
+layout_mode = 0
 
 [node name="GearSlot" parent="." unique_id=158602794 instance=ExtResource("1_ia1lp")]
 layout_mode = 1

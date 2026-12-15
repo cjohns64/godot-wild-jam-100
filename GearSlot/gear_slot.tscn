@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_k30df")
 
 [node name="cog_shaft" type="Sprite2D" parent="." unique_id=2001749507]
+self_modulate = Color(0.9999998, 0.80399746, 0.24073952, 1)
 texture = ExtResource("2_bevfd")
 
 [node name="drag_target" type="ColorRect" parent="." unique_id=1813999954]

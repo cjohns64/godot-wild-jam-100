@@ -9,3 +9,11 @@ sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=211980232]
 texture = ExtResource("1_v3sld")
+
+[node name="Button" type="Button" parent="." unique_id=1363817835]
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
