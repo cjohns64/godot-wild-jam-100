@@ -10,6 +10,7 @@ var DEBUG:bool = true
 
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
 var gear_chain:Array[GearSlot] = []
+var belt_list:Array[Node] = []
 
 
 func _notification(what: int) -> void:
@@ -36,25 +37,61 @@ func on_gear_drop_from_bag(gear:NSidedCard) -> void:
 func _ready() -> void:
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)
-	connect_gear.call_deferred(motor_slot)
-	connect_gear.call_deferred(gear_slots[1])
-	connect_gear.call_deferred(gear_slots[3])
 
 func connect_gear(gear:GearSlot) -> void:
 	if len(gear_chain) > 0:
-		var belt := BASIC_BELT.instantiate()
-		gear.get_parent().add_child(belt)
-		belt.connect_gears(gear_chain[-1], gear)
+		belt_connect(gear_chain[-1], gear)
 	gear_chain.append(gear)
 
+func belt_connect(slot1:GearSlot, slot2:GearSlot) -> void:
+	var belt := BASIC_BELT.instantiate()
+	slot2.get_parent().add_child(belt)
+	belt.connect_gears(slot1, slot2)
+	belt_list.append(belt)
+
+func snap_to_gear_spacing(last_gear:NSidedCard, snap_gear:NSidedCard, gear_margin:float=20.0) -> void:
+	var snap_to_last:Vector2 = last_gear.get_parent().position - snap_gear.get_parent().position
+	var seperation:float = 1.5 * (last_gear.sector_offset_from_center + snap_gear.sector_offset_from_center) + gear_margin
+	var diff:float = snap_to_last.length() - seperation
+	var translation:Vector2 = snap_to_last.normalized() * diff
+	snap_gear.get_parent().position +=  translation
+	
+func generate_gear_chain() -> void:
+	var active_gear_slots:Array[GearSlot] = [motor_slot]
+	for slot in gear_slots:
+		for c in slot.get_children():
+			if c is NSidedCard:
+				active_gear_slots.append(slot)
+				break
+	gear_chain = active_gear_slots
+
 func motor_rotation(clockwise:bool) -> void:
+	# clear all belts
+	for belt in belt_list:
+		belt.queue_free()
+	belt_list.clear()
+	# reset slot postions
+	for slot in gear_slots:
+		slot.position = slot.start_position
+	generate_gear_chain()
+	var last_gear:NSidedCard = null
 	for gear in gear_chain:
+		var found_gear_on_shaft:bool = false
 		for c in gear.get_children():
 			if c is NSidedCard:
-				if clockwise:
-					c.rotate_card_clockwise()
+				if last_gear == null: # motor
+					if clockwise:
+						c.rotate_card_clockwise()
+					else:
+						c.rotate_card_counter_clockwise()
 				else:
-					c.rotate_card_counter_clockwise()
+					snap_to_gear_spacing(last_gear, c)
+					c.chain_rotation(last_gear)
+					belt_connect(last_gear.get_parent(),  gear)
+				last_gear = c
+				found_gear_on_shaft = true
+		if not found_gear_on_shaft:
+			return # broken chain
 
 func _unhandled_input(event: InputEvent) -> void:
 	if DEBUG:

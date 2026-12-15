@@ -15,6 +15,8 @@ var sector_list:Dictionary[int, CardSector] = {}
 var active_sector_index:int = 0
 var dead_teeth:Dictionary[int, CardSector] = {}
 var is_rotating:bool = false
+var angle_step:float = 360.0
+var last_rotaton_theta:float = 0.0
 
 func _ready() -> void:
 	setup_card(num_sides)
@@ -29,7 +31,7 @@ func setup_card(num_sectors:int) -> void:
 	clear_sectors()
 	num_sides = num_sectors # in _ready() num_sides is num_sectors, but this allows num_sides to change if setup_card is called later
 	# calculate and place each sector in the correct location and rotation
-	var angle_step:float = 360.0 / float(num_sectors)
+	angle_step = 360.0 / float(num_sectors)
 	for i in num_sectors:
 		var angle:float = deg_to_rad(float(i) * angle_step)
 		var sector:CardSector = card_sector_res[i % len(card_sector_res)].instantiate() as CardSector
@@ -67,13 +69,42 @@ func rotate_card_counter_clockwise() -> void:
 func rotate_card(clockwise:bool) -> void:
 	if is_rotating: return
 	is_rotating = true
-	var angle:float = deg_to_rad(360.0 / float(num_sides))
+	var angle:float = deg_to_rad(angle_step)
 	var tween = get_tree().create_tween()
 	if clockwise:
 		active_sector_index = active_sector_index + 1
 	else:
 		active_sector_index = active_sector_index - 1
+	last_rotaton_theta = angle*active_sector_index - self.rotation
 	tween.tween_property(self, "rotation", angle*active_sector_index, rotation_delay)
+	tween.tween_callback(reset_rotation)
+
+func chain_rotation(last_gear:NSidedCard) -> void:
+	if is_rotating: return
+	is_rotating = true
+	var new_rotaton:float = (last_gear.sector_offset_from_center * last_gear.last_rotaton_theta) / self.sector_offset_from_center # r1*theta1 / r2 = theta2
+	last_rotaton_theta = -new_rotaton # connected gears spin in opposite directions
+	# find active sector
+	var activated_sectors:int = 0
+	var trigger_angle:float = deg_to_rad(angle_step)
+	var effective_sector:float = self.rotation / trigger_angle
+	var effective_sector_diff:float = -new_rotaton / trigger_angle
+	if effective_sector_diff < 0:
+		# active sector is decreasing
+		var tmp:float = floorf(effective_sector)
+		while tmp > effective_sector + effective_sector_diff:
+			tmp -= 1.0
+			activated_sectors += 1
+		active_sector_index -= activated_sectors
+	else:
+		# active sector is increasing
+		var tmp:float = ceilf(effective_sector)
+		while tmp < effective_sector + effective_sector_diff:
+			tmp += 1.0
+			activated_sectors += 1
+		active_sector_index += activated_sectors
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "rotation", self.rotation - new_rotaton, rotation_delay)
 	tween.tween_callback(reset_rotation)
 
 func get_visual_card() -> Control:
@@ -87,8 +118,8 @@ func reset_rotation() -> void:
 	if DEBUG: print(rad_to_deg(self.rotation))
 	is_rotating = false
 	if active_sector_index % num_sides == 0:
-		self.rotation = 0.0
+		self.rotation = fmod(self.rotation, 2*PI)
 		active_sector_index = 0
 	elif active_sector_index < 0:
-		active_sector_index = active_sector_index + num_sides
-		self.rotation = deg_to_rad(360.0 / float(num_sides)) * active_sector_index
+		active_sector_index = active_sector_index % num_sides + num_sides
+		self.rotation = fmod(self.rotation, 2*PI) + 2*PI

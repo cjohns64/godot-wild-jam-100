@@ -72,6 +72,7 @@ offset_bottom = -301.0
 
 [node name="motor_gear_small" parent="Control/HBoxContainer/VBoxContainer/Panel/MotorGearSlot" unique_id=12122888 instance=ExtResource("4_e35lh")]
 layout_mode = 0
+sector_offset_from_center = 40.0
 
 [node name="GearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1786128567 instance=ExtResource("5_udeyl")]
 layout_mode = 1
