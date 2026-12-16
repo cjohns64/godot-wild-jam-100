@@ -1,0 +1,729 @@
+[gd_scene format=3 uid="uid://bmm6mt4xmgpnn"]
+
+[ext_resource type="ArrayMesh" uid="uid://dbiybv2om2aib" path="res://models/Meshes/cog_scene_background_01_Cube_003.res" id="1_pvuoo"]
+[ext_resource type="ArrayMesh" uid="uid://cw3snpmox6cvk" path="res://models/Meshes/cog_scene_background_01_Cylinder_004.res" id="2_nhcbj"]
+[ext_resource type="ArrayMesh" uid="uid://dyeki66shu0oi" path="res://models/Meshes/cog_scene_background_01_Cylinder_005.res" id="3_lborl"]
+[ext_resource type="ArrayMesh" uid="uid://klfg5bvoqaso" path="res://models/Meshes/cog_scene_background_01_Cube_0032.res" id="4_df8e3"]
+[ext_resource type="ArrayMesh" uid="uid://d0radw3a2ojgu" path="res://models/Meshes/cog_scene_background_01_Cylinder_0042.res" id="5_on1gk"]
+[ext_resource type="ArrayMesh" uid="uid://uqo82h8p5p4k" path="res://models/Meshes/cog_scene_background_01_Cube_0033.res" id="6_nnowa"]
+[ext_resource type="ArrayMesh" uid="uid://b5j822bbs2nc0" path="res://models/Meshes/cog_scene_background_01_Cylinder_0043.res" id="7_ykgan"]
+[ext_resource type="ArrayMesh" uid="uid://dkosqlq4780cl" path="res://models/Meshes/cog_scene_background_01_Cube_0034.res" id="8_2yu5y"]
+[ext_resource type="ArrayMesh" uid="uid://by5bmb7tjne3l" path="res://models/Meshes/cog_scene_background_01_Cylinder_0044.res" id="9_4d701"]
+[ext_resource type="ArrayMesh" uid="uid://b2am4sbajkvj7" path="res://models/Meshes/cog_scene_background_01_Cube_0035.res" id="10_t48vn"]
+[ext_resource type="ArrayMesh" uid="uid://ddtow5qojl5b4" path="res://models/Meshes/cog_scene_background_01_Cylinder_0045.res" id="11_wfiuc"]
+[ext_resource type="ArrayMesh" uid="uid://cg0nq64xbe746" path="res://models/Meshes/cog_scene_background_01_Cube_0036.res" id="12_s46wr"]
+[ext_resource type="ArrayMesh" uid="uid://hn05ietm7vfu" path="res://models/Meshes/cog_scene_background_01_Cylinder_0046.res" id="13_k8xxr"]
+[ext_resource type="ArrayMesh" uid="uid://dypfywbxf47l2" path="res://models/Meshes/cog_scene_background_01_Cube_0037.res" id="14_n85li"]
+[ext_resource type="ArrayMesh" uid="uid://cn2aqvl4qiaqd" path="res://models/Meshes/cog_scene_background_01_Cylinder_0047.res" id="15_llsgm"]
+[ext_resource type="ArrayMesh" uid="uid://bmi6vh4w7txfv" path="res://models/Meshes/cog_scene_background_01_Cube_0038.res" id="16_6kjrp"]
+[ext_resource type="ArrayMesh" uid="uid://dvdpjs7nmvbam" path="res://models/Meshes/cog_scene_background_01_Cylinder_0048.res" id="17_hyoq4"]
+[ext_resource type="ArrayMesh" uid="uid://bb777qaixmhyl" path="res://models/Meshes/cog_scene_background_01_Cube_0039.res" id="18_0qqok"]
+[ext_resource type="ArrayMesh" uid="uid://cjq6jnsd5pe6n" path="res://models/Meshes/cog_scene_background_01_Cylinder_0049.res" id="19_gc1ck"]
+[ext_resource type="ArrayMesh" uid="uid://c7xxkhkwjqgff" path="res://models/Meshes/cog_scene_background_01_Cube_00310.res" id="20_2cdan"]
+[ext_resource type="ArrayMesh" uid="uid://phqsbvxomhcf" path="res://models/Meshes/cog_scene_background_01_Cylinder_00410.res" id="21_i3hvn"]
+[ext_resource type="ArrayMesh" uid="uid://sc2mpijcti14" path="res://models/Meshes/cog_scene_background_01_Cube_00311.res" id="22_ghu1u"]
+[ext_resource type="ArrayMesh" uid="uid://8frpk2177gar" path="res://models/Meshes/cog_scene_background_01_Cylinder_00411.res" id="23_o73w0"]
+[ext_resource type="ArrayMesh" uid="uid://dfrt4rmg1032" path="res://models/Meshes/cog_scene_background_01_Cylinder_002.res" id="24_bh7d8"]
+[ext_resource type="ArrayMesh" uid="uid://e2jsu5hvqs00" path="res://models/Meshes/cog_scene_background_01_Cube_002.res" id="25_fxvuy"]
+[ext_resource type="ArrayMesh" uid="uid://bfhd7jw2jxstf" path="res://models/Meshes/cog_scene_background_01_Cylinder_001.res" id="26_w4xcj"]
+[ext_resource type="ArrayMesh" uid="uid://7b4kx1w0ipve" path="res://models/Meshes/cog_scene_background_01_Cube_0022.res" id="27_su2ww"]
+[ext_resource type="ArrayMesh" uid="uid://divy7hkv2davq" path="res://models/Meshes/cog_scene_background_01_Cylinder_0012.res" id="28_jyqfi"]
+[ext_resource type="ArrayMesh" uid="uid://cq1u0ywbefmvf" path="res://models/Meshes/cog_scene_background_01_Cube_0023.res" id="29_jj6pf"]
+[ext_resource type="ArrayMesh" uid="uid://bos7ckwgw4jbp" path="res://models/Meshes/cog_scene_background_01_Cylinder_0013.res" id="30_r5oqn"]
+[ext_resource type="ArrayMesh" uid="uid://dfmrkt722ahnp" path="res://models/Meshes/cog_scene_background_01_Cube_0024.res" id="31_ux0d5"]
+[ext_resource type="ArrayMesh" uid="uid://chcupa6chh6h" path="res://models/Meshes/cog_scene_background_01_Cylinder_0014.res" id="32_7gcbd"]
+[ext_resource type="ArrayMesh" uid="uid://fhhi3he7b2hp" path="res://models/Meshes/cog_scene_background_01_Cube_0025.res" id="33_w4juq"]
+[ext_resource type="ArrayMesh" uid="uid://dmq7kx2d50787" path="res://models/Meshes/cog_scene_background_01_Cylinder_0015.res" id="34_1yi78"]
+[ext_resource type="ArrayMesh" uid="uid://dshqb6hatye6k" path="res://models/Meshes/cog_scene_background_01_Cube_0026.res" id="35_hptqx"]
+[ext_resource type="ArrayMesh" uid="uid://blkbhecuxgyhk" path="res://models/Meshes/cog_scene_background_01_Cylinder_0016.res" id="36_3lk6f"]
+[ext_resource type="ArrayMesh" uid="uid://bndunqfqh8f7d" path="res://models/Meshes/cog_scene_background_01_Cube_0027.res" id="37_3eb5x"]
+[ext_resource type="ArrayMesh" uid="uid://d3ml6e48qapgk" path="res://models/Meshes/cog_scene_background_01_Cylinder_0017.res" id="38_hgetg"]
+[ext_resource type="ArrayMesh" uid="uid://dq8tn03yv2rv" path="res://models/Meshes/cog_scene_background_01_Cube_0028.res" id="39_hgurm"]
+[ext_resource type="ArrayMesh" uid="uid://lqb4cdkdgh5r" path="res://models/Meshes/cog_scene_background_01_Cylinder_0018.res" id="40_p6kk2"]
+[ext_resource type="ArrayMesh" uid="uid://dq3ybyu05tu0j" path="res://models/Meshes/cog_scene_background_01_Cube_0029.res" id="41_b7l7l"]
+[ext_resource type="ArrayMesh" uid="uid://86wah0ba1i5u" path="res://models/Meshes/cog_scene_background_01_Cylinder_0019.res" id="42_8vfr0"]
+[ext_resource type="ArrayMesh" uid="uid://bfhepc5y00yqk" path="res://models/Meshes/cog_scene_background_01_Cube_004.res" id="43_k63d4"]
+[ext_resource type="ArrayMesh" uid="uid://jd5r4p1lyksr" path="res://models/Meshes/cog_scene_background_01_Cylinder_006.res" id="44_od0bl"]
+[ext_resource type="ArrayMesh" uid="uid://wa4bdgqonxst" path="res://models/Meshes/cog_scene_background_01_Cylinder_007.res" id="45_3727f"]
+[ext_resource type="ArrayMesh" uid="uid://cuepau3pumnjr" path="res://models/Meshes/cog_scene_background_01_Cube_0042.res" id="46_haipl"]
+[ext_resource type="ArrayMesh" uid="uid://bejtpt5ivio84" path="res://models/Meshes/cog_scene_background_01_Cylinder_0062.res" id="47_re5qy"]
+[ext_resource type="ArrayMesh" uid="uid://cmfkpqmuu0opw" path="res://models/Meshes/cog_scene_background_01_Cube_0043.res" id="48_3bisn"]
+[ext_resource type="ArrayMesh" uid="uid://c2ui8cfq7a5jr" path="res://models/Meshes/cog_scene_background_01_Cylinder_0063.res" id="49_b64xj"]
+[ext_resource type="ArrayMesh" uid="uid://bg01f5avoxj7o" path="res://models/Meshes/cog_scene_background_01_Cube_00210.res" id="50_krtpt"]
+[ext_resource type="ArrayMesh" uid="uid://bi178nvt3ok05" path="res://models/Meshes/cog_scene_background_01_Cylinder_00110.res" id="51_73ieg"]
+[ext_resource type="ArrayMesh" uid="uid://b1kmms54eiqmp" path="res://models/Meshes/cog_scene_background_01_Cube_00211.res" id="52_37oud"]
+[ext_resource type="ArrayMesh" uid="uid://dg1so4veacj0k" path="res://models/Meshes/cog_scene_background_01_Cylinder_00111.res" id="53_h53ev"]
+[ext_resource type="ArrayMesh" uid="uid://dg6r8xgl2xppw" path="res://models/Meshes/cog_scene_background_01_Cube_0044.res" id="54_ll3ss"]
+[ext_resource type="ArrayMesh" uid="uid://b4b4i3njdocx4" path="res://models/Meshes/cog_scene_background_01_Cylinder_0064.res" id="55_cjm2i"]
+[ext_resource type="ArrayMesh" uid="uid://dysasnhblg2kg" path="res://models/Meshes/cog_scene_background_01_Cube_0045.res" id="56_bd2js"]
+[ext_resource type="ArrayMesh" uid="uid://dds8adnsqa7un" path="res://models/Meshes/cog_scene_background_01_Cylinder_0065.res" id="57_btdc7"]
+[ext_resource type="ArrayMesh" uid="uid://bb27mcpajlsh3" path="res://models/Meshes/cog_scene_background_01_Cube_0046.res" id="58_hjni7"]
+[ext_resource type="ArrayMesh" uid="uid://cb7o7a4bsmpi8" path="res://models/Meshes/cog_scene_background_01_Cylinder_0066.res" id="59_jwl62"]
+[ext_resource type="ArrayMesh" uid="uid://chfsy1106b7mb" path="res://models/Meshes/cog_scene_background_01_Cube_0047.res" id="60_ggl1h"]
+[ext_resource type="ArrayMesh" uid="uid://x00p3a4edmnh" path="res://models/Meshes/cog_scene_background_01_Cylinder_0067.res" id="61_e526a"]
+[ext_resource type="ArrayMesh" uid="uid://ca8cmv8put6wi" path="res://models/Meshes/cog_scene_background_01_Cube_0048.res" id="62_osise"]
+[ext_resource type="ArrayMesh" uid="uid://cgbdxdqo8lw4a" path="res://models/Meshes/cog_scene_background_01_Cylinder_0068.res" id="63_3j7gk"]
+[ext_resource type="ArrayMesh" uid="uid://brcebel0yb8c4" path="res://models/Meshes/cog_scene_background_01_Cube_005.res" id="64_knmf3"]
+[ext_resource type="ArrayMesh" uid="uid://cg8o3gn51dxpy" path="res://models/Meshes/cog_scene_background_01_Cube_006.res" id="65_in5q6"]
+[ext_resource type="ArrayMesh" uid="uid://cakb53tatffrv" path="res://models/Meshes/cog_scene_background_01_Cube_007.res" id="66_jl7sn"]
+[ext_resource type="ArrayMesh" uid="uid://b3w36ypepmey8" path="res://models/Meshes/cog_scene_background_01_Cube_008.res" id="67_dt2lb"]
+[ext_resource type="ArrayMesh" uid="uid://cuxv70ljie68b" path="res://models/Meshes/cog_scene_background_01_Cube_009.res" id="68_23ms0"]
+[ext_resource type="ArrayMesh" uid="uid://cghjbj0jopody" path="res://models/Meshes/cog_scene_background_01_Cube_010.res" id="69_5lvia"]
+[ext_resource type="ArrayMesh" uid="uid://ho5qomk6k15y" path="res://models/Meshes/cog_scene_background_01_Cube_011.res" id="70_ww4re"]
+[ext_resource type="ArrayMesh" uid="uid://b6mgadluqedvo" path="res://models/Meshes/cog_scene_background_01_Cube_012.res" id="71_omfjo"]
+[ext_resource type="ArrayMesh" uid="uid://bg05wo3o672ny" path="res://models/Meshes/cog_scene_background_01_Cube_013.res" id="72_f8nvp"]
+[ext_resource type="ArrayMesh" uid="uid://cwrwsuj52mq7i" path="res://models/Meshes/cog_scene_background_01_Cube_014.res" id="73_4djxl"]
+[ext_resource type="ArrayMesh" uid="uid://ba1md1180d0jr" path="res://models/Meshes/cog_scene_background_01_Cube_015.res" id="74_17050"]
+[ext_resource type="ArrayMesh" uid="uid://cst7371gpwpot" path="res://models/Meshes/cog_scene_background_01_Cube_016.res" id="75_bn1tk"]
+[ext_resource type="ArrayMesh" uid="uid://bf66umlq3nn4" path="res://models/Meshes/cog_scene_background_01_Cube_017.res" id="76_56nah"]
+[ext_resource type="ArrayMesh" uid="uid://dd22fmcm7jlo8" path="res://models/Meshes/cog_scene_background_01_Cube_018.res" id="77_a50cv"]
+[ext_resource type="ArrayMesh" uid="uid://8a7o7kddxiwd" path="res://models/Meshes/cog_scene_background_01_Cube_019.res" id="78_ejtqi"]
+[ext_resource type="ArrayMesh" uid="uid://4ry6pcfe6vh4" path="res://models/Meshes/cog_scene_background_01_Cube_020.res" id="79_a8jgk"]
+[ext_resource type="ArrayMesh" uid="uid://cnwp621l6f1hk" path="res://models/Meshes/cog_scene_background_01_Cube_021.res" id="80_43ckp"]
+[ext_resource type="ArrayMesh" uid="uid://b3ddahqlkj35k" path="res://models/Meshes/cog_scene_background_01_Cube_022.res" id="81_rxf0v"]
+[ext_resource type="ArrayMesh" uid="uid://c1kqdmmqdqv3e" path="res://models/Meshes/cog_scene_background_01_Cube_023.res" id="82_gpk1e"]
+[ext_resource type="ArrayMesh" uid="uid://kgd0r8ygn087" path="res://models/Meshes/cog_scene_background_01_Cube_024.res" id="83_5v0xx"]
+[ext_resource type="ArrayMesh" uid="uid://ioadu0mlfmwb" path="res://models/Meshes/cog_scene_background_01_Cube_025.res" id="84_u7s5i"]
+[ext_resource type="ArrayMesh" uid="uid://cg2mxqcku2wj2" path="res://models/Meshes/cog_scene_background_01_Cube_026.res" id="85_h8lb8"]
+[ext_resource type="ArrayMesh" uid="uid://cj2ukamr5qp2q" path="res://models/Meshes/cog_scene_background_01_Cube_027.res" id="86_wb2q4"]
+[ext_resource type="ArrayMesh" uid="uid://dcd8c8ihj8s5f" path="res://models/Meshes/cog_scene_background_01_Cube_028.res" id="87_3bp8c"]
+[ext_resource type="ArrayMesh" uid="uid://85ue2hjnusyk" path="res://models/Meshes/cog_scene_background_01_Cube_029.res" id="88_erwrl"]
+[ext_resource type="ArrayMesh" uid="uid://ce1h4hyk6ls7y" path="res://models/Meshes/cog_scene_background_01_Cube_030.res" id="89_7a5g7"]
+[ext_resource type="ArrayMesh" uid="uid://dqugt2bucnhsx" path="res://models/Meshes/cog_scene_background_01_Cube_031.res" id="90_6tcuc"]
+[ext_resource type="ArrayMesh" uid="uid://cpeldle0j0v1c" path="res://models/Meshes/cog_scene_background_01_Cube_032.res" id="91_igm2t"]
+[ext_resource type="ArrayMesh" uid="uid://ca6gcx77co4xu" path="res://models/Meshes/cog_scene_background_01_Cube_033.res" id="92_u062q"]
+[ext_resource type="ArrayMesh" uid="uid://c2llr7dvb3we3" path="res://models/Meshes/cog_scene_background_01_Cube_034.res" id="93_h2mts"]
+[ext_resource type="ArrayMesh" uid="uid://bfkoxdk63fjio" path="res://models/Meshes/cog_scene_background_01_Cube_035.res" id="94_5wkw2"]
+[ext_resource type="ArrayMesh" uid="uid://dsd5unfpprl21" path="res://models/Meshes/cog_scene_background_01_Cube_036.res" id="95_q1abf"]
+[ext_resource type="ArrayMesh" uid="uid://cjphg5skl35h8" path="res://models/Meshes/cog_scene_background_01_Cube_037.res" id="96_k35yv"]
+[ext_resource type="ArrayMesh" uid="uid://dapj1e8rn7x48" path="res://models/Meshes/cog_scene_background_01_Cube_038.res" id="97_yb13u"]
+[ext_resource type="Animation" uid="uid://oy8gh5gmtp8b" path="res://models/Animations/coge_8_bigAction.res" id="98_6xd0l"]
+[ext_resource type="Animation" uid="uid://ciismgtge6k2y" path="res://models/Animations/coge_8_bigAction_001.res" id="99_o6qs7"]
+[ext_resource type="Animation" uid="uid://biqou8ms3muut" path="res://models/Animations/coge_8_smallAction.res" id="100_ff0y8"]
+[ext_resource type="Animation" uid="uid://bxy4sujxrd88f" path="res://models/Animations/coge_8_smallAction_001.res" id="101_kdvx5"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p4nrx"]
+_data = {
+&"coge_8_bigAction": ExtResource("98_6xd0l"),
+&"coge_8_bigAction_001": ExtResource("99_o6qs7"),
+&"coge_8_smallAction": ExtResource("100_ff0y8"),
+&"coge_8_smallAction_001": ExtResource("101_kdvx5")
+}
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_pvuoo"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_nhcbj"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_lborl"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_df8e3"]
+animation = &"coge_8_bigAction_001"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_on1gk"]
+animation = &"coge_8_smallAction"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nnowa"]
+animation = &"coge_8_smallAction_001"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ykgan"]
+animation = &"coge_8_bigAction"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fby3g"]
+graph_offset = Vector2(-367.48688, 4.979767)
+nodes/output/position = Vector2(600, 180)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ykgan")
+nodes/Animation/position = Vector2(-300, 20)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_df8e3")
+"nodes/Animation 2/position" = Vector2(-300, 200)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_on1gk")
+"nodes/Animation 3/position" = Vector2(-300, 380)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_nnowa")
+"nodes/Animation 4/position" = Vector2(-300, 560)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_lborl")
+nodes/Add2/position = Vector2(40, 400)
+"nodes/Add2 2/node" = SubResource("AnimationNodeAdd2_pvuoo")
+"nodes/Add2 2/position" = Vector2(40, 100)
+"nodes/Add2 3/node" = SubResource("AnimationNodeAdd2_nhcbj")
+"nodes/Add2 3/position" = Vector2(280, 160)
+node_connections = [&"output", 0, &"Add2 3", &"Add2", 0, &"Animation 3", &"Add2", 1, &"Animation 4", &"Add2 2", 0, &"Animation", &"Add2 2", 1, &"Animation 2", &"Add2 3", 0, &"Add2 2", &"Add2 3", 1, &"Add2"]
+
+[node name="cog_background_section" type="Node3D" unique_id=974969346]
+
+[node name="cog_scene_background_01" type="Node3D" parent="." unique_id=1170248384]
+
+[node name="coge_8_big" type="Node3D" parent="cog_scene_background_01" unique_id=1630336228]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, 0.96885234, 0, -0.96885234, -0.24763916, 0, 0, 0)
+
+[node name="Cube_002" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big" unique_id=1006899074]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("1_pvuoo")
+
+[node name="Cylinder_004" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big" unique_id=940561346]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("2_nhcbj")
+
+[node name="Cylinder_005" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big" unique_id=2016362977]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_001" type="Node3D" parent="cog_scene_background_01" unique_id=1282791585]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, -0.96885234, 0, 0.96885234, -0.24763916, 0, 0.4586096, 0.6296636)
+
+[node name="Cube_0022" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_001" unique_id=1513506221]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("4_df8e3")
+
+[node name="Cylinder_0042" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_001" unique_id=539050693]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("5_on1gk")
+
+[node name="Cylinder_0052" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_001" unique_id=1380544638]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_002" type="Node3D" parent="cog_scene_background_01" unique_id=2099740651]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, 0.96885234, 0, -0.96885234, -0.24763916, 0, -0.07669145, 0.5384375)
+
+[node name="Cube_0023" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_002" unique_id=85227518]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("6_nnowa")
+
+[node name="Cylinder_0043" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_002" unique_id=147752599]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("7_ykgan")
+
+[node name="Cylinder_0053" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_002" unique_id=1993095805]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_003" type="Node3D" parent="cog_scene_background_01" unique_id=1508061010]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, -0.96885234, 0, 0.96885234, -0.24763916, 0, 0.67749965, 0.11998525)
+
+[node name="Cube_0024" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_003" unique_id=662813404]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_2yu5y")
+
+[node name="Cylinder_0044" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_003" unique_id=2118348371]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("9_4d701")
+
+[node name="Cylinder_0054" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_003" unique_id=1743633184]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_004" type="Node3D" parent="cog_scene_background_01" unique_id=1111498512]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, 0.96885234, 0, -0.96885234, -0.24763916, 0.06970818, 0.7133221, 0.8232098)
+
+[node name="Cube_0025" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_004" unique_id=1785723807]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("10_t48vn")
+
+[node name="Cylinder_0045" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_004" unique_id=1544630616]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("11_wfiuc")
+
+[node name="Cylinder_0055" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_004" unique_id=1674439746]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_005" type="Node3D" parent="cog_scene_background_01" unique_id=1555805733]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, -0.96885234, 0, 0.96885234, -0.24763916, 0.16442771, 0.4218648, 0.94934344)
+
+[node name="Cube_0026" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_005" unique_id=991364425]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("12_s46wr")
+
+[node name="Cylinder_0046" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_005" unique_id=414907102]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("13_k8xxr")
+
+[node name="Cylinder_0056" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_005" unique_id=1663749031]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_006" type="Node3D" parent="cog_scene_background_01" unique_id=1884471932]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, 0.96885234, 0, -0.96885234, -0.24763916, 0.18480907, 0.31768957, 0.040827572)
+
+[node name="Cube_0027" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_006" unique_id=1244544526]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("14_n85li")
+
+[node name="Cylinder_0047" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_006" unique_id=1230133836]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("15_llsgm")
+
+[node name="Cylinder_0057" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_006" unique_id=1280390936]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_007" type="Node3D" parent="cog_scene_background_01" unique_id=942686312]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, -0.96885234, 0, 0.96885234, -0.24763916, 0.1883382, 0.35725835, -0.38270423)
+
+[node name="Cube_0028" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_007" unique_id=797920604]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("16_6kjrp")
+
+[node name="Cylinder_0048" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_007" unique_id=180065365]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("17_hyoq4")
+
+[node name="Cylinder_0058" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_007" unique_id=1234656521]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_008" type="Node3D" parent="cog_scene_background_01" unique_id=1750006975]
+transform = Transform3D(1, 0, 0, 0, -0.24763916, -0.96885234, 0, 0.96885234, -0.24763916, 0.17581348, -0.32681078, -0.04889059)
+
+[node name="Cube_0029" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_008" unique_id=780749103]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("18_0qqok")
+
+[node name="Cylinder_0049" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_008" unique_id=1779692012]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("19_gc1ck")
+
+[node name="Cylinder_0059" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_008" unique_id=1538180426]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_009" type="Node3D" parent="cog_scene_background_01" unique_id=345831071]
+transform = Transform3D(1, 0, 0, 0, -0.8773498, 0.4798514, 0, -0.4798514, -0.8773498, 0.16442771, -0.44316936, 0.7778677)
+
+[node name="Cube_00210" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_009" unique_id=243902267]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("20_2cdan")
+
+[node name="Cylinder_00410" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_009" unique_id=241442299]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("21_i3hvn")
+
+[node name="Cylinder_00510" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_009" unique_id=366851403]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_big_010" type="Node3D" parent="cog_scene_background_01" unique_id=1976007288]
+transform = Transform3D(1, 0, 0, 0, -0.8773498, 0.4798514, 0, -0.4798514, -0.8773498, 0.35810977, 0.10852732, 0.75413096)
+
+[node name="Cube_00211" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_010" unique_id=86756211]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("22_ghu1u")
+
+[node name="Cylinder_00411" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_010" unique_id=2048324528]
+transform = Transform3D(0, 1, 0, -2.033904, 0, 0, 0, 0, 2.033904, 0, 0, 0)
+mesh = ExtResource("23_o73w0")
+
+[node name="Cylinder_00511" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_big_010" unique_id=496288740]
+transform = Transform3D(1, 0, 0, 0, 1.5468621, 0, 0, 0, 1.5468621, 0, 0, 0)
+mesh = ExtResource("3_lborl")
+
+[node name="coge_8_small" type="Node3D" parent="cog_scene_background_01" unique_id=2084966888]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0, 0.12112473, 0.2875556)
+
+[node name="Cylinder_002" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small" unique_id=832811098]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_001" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small" unique_id=931390970]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("25_fxvuy")
+
+[node name="Cylinder_001" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small" unique_id=884681836]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("26_w4xcj")
+
+[node name="coge_8_small_001" type="Node3D" parent="cog_scene_background_01" unique_id=2049038586]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0, 0.3356357, 0.33378643)
+
+[node name="Cylinder_0022" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_001" unique_id=1699805605]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0012" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_001" unique_id=1287764921]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("27_su2ww")
+
+[node name="Cylinder_0012" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_001" unique_id=1773064708]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("28_jyqfi")
+
+[node name="coge_8_small_002" type="Node3D" parent="cog_scene_background_01" unique_id=778137261]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0, 0.8385089, 0.61668956)
+
+[node name="Cylinder_0023" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_002" unique_id=1025402646]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0013" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_002" unique_id=518048069]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("29_jj6pf")
+
+[node name="Cylinder_0013" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_002" unique_id=208750644]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("30_r5oqn")
+
+[node name="coge_8_small_003" type="Node3D" parent="cog_scene_background_01" unique_id=191945771]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0, 0.7142995, 0.4360416)
+
+[node name="Cylinder_0024" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_003" unique_id=1216077886]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0014" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_003" unique_id=370151791]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("31_ux0d5")
+
+[node name="Cylinder_0014" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_003" unique_id=1785540572]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("32_7gcbd")
+
+[node name="coge_8_small_004" type="Node3D" parent="cog_scene_background_01" unique_id=1338969023]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0, 1.2735076, 0.32419997)
+
+[node name="Cylinder_0025" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_004" unique_id=326237538]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0015" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_004" unique_id=184780200]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("33_w4juq")
+
+[node name="Cylinder_0015" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_004" unique_id=774234200]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("34_1yi78")
+
+[node name="coge_8_small_005" type="Node3D" parent="cog_scene_background_01" unique_id=482432932]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0, 1.0941468, 0.44413388)
+
+[node name="Cylinder_0026" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_005" unique_id=228026284]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0016" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_005" unique_id=818963485]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("35_hptqx")
+
+[node name="Cylinder_0016" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_005" unique_id=1432448201]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("36_3lk6f")
+
+[node name="coge_8_small_006" type="Node3D" parent="cog_scene_background_01" unique_id=2139386251]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0, 1.0530198, 0.65333384)
+
+[node name="Cylinder_0027" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_006" unique_id=1012383321]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0017" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_006" unique_id=758504770]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("37_3eb5x")
+
+[node name="Cylinder_0017" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_006" unique_id=646295662]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("38_hgetg")
+
+[node name="coge_8_small_007" type="Node3D" parent="cog_scene_background_01" unique_id=1630539041]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0.07592449, 0.4586096, 0.6296636)
+
+[node name="Cylinder_0028" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_007" unique_id=41600660]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0018" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_007" unique_id=2082414173]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("39_hgurm")
+
+[node name="Cylinder_0018" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_007" unique_id=911420839]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("40_p6kk2")
+
+[node name="coge_8_small_008" type="Node3D" parent="cog_scene_background_01" unique_id=130182240]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.16134648, 0.7133221, 0.8232098)
+
+[node name="Cylinder_0029" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_008" unique_id=285509816]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_0019" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_008" unique_id=964540663]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("41_b7l7l")
+
+[node name="Cylinder_0019" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_008" unique_id=1529117462]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("42_8vfr0")
+
+[node name="coge_8_small_009" type="Node3D" parent="cog_scene_background_01" unique_id=1923734911]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.16469517, 0.1061728, 0.9100497)
+
+[node name="Cube_003" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_009" unique_id=1799561655]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("43_k63d4")
+
+[node name="Cylinder_006" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_009" unique_id=493450159]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("44_od0bl")
+
+[node name="Cylinder_007" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_009" unique_id=1030944370]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_010" type="Node3D" parent="cog_scene_background_01" unique_id=1073164734]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0.16469517, -0.015808046, 1.0888604)
+
+[node name="Cube_0032" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_010" unique_id=1675715886]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("46_haipl")
+
+[node name="Cylinder_0062" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_010" unique_id=53960799]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("47_re5qy")
+
+[node name="Cylinder_0072" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_010" unique_id=1363121414]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_011" type="Node3D" parent="cog_scene_background_01" unique_id=978481646]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.16469517, -0.19446671, 0.9711765)
+
+[node name="Cube_0033" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_011" unique_id=748103923]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("48_3bisn")
+
+[node name="Cylinder_0063" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_011" unique_id=563461922]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("49_b64xj")
+
+[node name="Cylinder_0073" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_011" unique_id=453163575]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_012" type="Node3D" parent="cog_scene_background_01" unique_id=2123253441]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0.18335947, 0.12112473, 0.2875556)
+
+[node name="Cylinder_00210" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_012" unique_id=326710857]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_00110" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_012" unique_id=2048035384]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("50_krtpt")
+
+[node name="Cylinder_00110" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_012" unique_id=1754520041]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("51_73ieg")
+
+[node name="coge_8_small_013" type="Node3D" parent="cog_scene_background_01" unique_id=494333721]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0.36406374, 0.12112473, 0.2875556)
+
+[node name="Cylinder_00211" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_013" unique_id=107582448]
+mesh = ExtResource("24_bh7d8")
+
+[node name="Cube_00111" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_013" unique_id=2116596427]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("52_37oud")
+
+[node name="Cylinder_00111" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_013" unique_id=2069231611]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("53_h53ev")
+
+[node name="coge_8_small_015" type="Node3D" parent="cog_scene_background_01" unique_id=1533640641]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.18302953, -0.09058858, 0.24316074)
+
+[node name="Cube_0034" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_015" unique_id=860588201]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("54_ll3ss")
+
+[node name="Cylinder_0064" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_015" unique_id=198123809]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("55_cjm2i")
+
+[node name="Cylinder_0074" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_015" unique_id=1939234348]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_016" type="Node3D" parent="cog_scene_background_01" unique_id=102384167]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, 0.4798516, 0, -0.4798516, -0.8773497, 0.18335947, -0.27311656, 0.357728)
+
+[node name="Cube_0035" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_016" unique_id=1410909003]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("56_bd2js")
+
+[node name="Cylinder_0065" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_016" unique_id=1407344470]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("57_btdc7")
+
+[node name="Cylinder_0075" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_016" unique_id=77492432]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_017" type="Node3D" parent="cog_scene_background_01" unique_id=431231829]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.18302953, -0.45293334, 0.2444366)
+
+[node name="Cube_0036" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_017" unique_id=1134137349]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("58_hjni7")
+
+[node name="Cylinder_0066" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_017" unique_id=1830651622]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("59_jwl62")
+
+[node name="Cylinder_0076" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_017" unique_id=1430947228]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_018" type="Node3D" parent="cog_scene_background_01" unique_id=965005866]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.36090904, 0.23205309, 0.4629016)
+
+[node name="Cube_0037" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_018" unique_id=896895014]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("60_ggl1h")
+
+[node name="Cylinder_0067" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_018" unique_id=1878950363]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("61_e526a")
+
+[node name="Cylinder_0077" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_018" unique_id=1591798879]
+mesh = ExtResource("45_3727f")
+
+[node name="coge_8_small_020" type="Node3D" parent="cog_scene_background_01" unique_id=414799996]
+transform = Transform3D(1, 0, 0, 0, -0.8773497, -0.4798516, 0, 0.4798516, -0.8773497, 0.36090904, 0.15106188, 1.0707409)
+
+[node name="Cube_0038" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_020" unique_id=608456997]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("62_osise")
+
+[node name="Cylinder_0068" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_020" unique_id=543819325]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("63_3j7gk")
+
+[node name="Cylinder_0078" type="MeshInstance3D" parent="cog_scene_background_01/coge_8_small_020" unique_id=1002901190]
+mesh = ExtResource("45_3727f")
+
+[node name="Cube_004" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=21835871]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 0.48613966, -0.21760622, 1.2625333, 0.32555234)
+mesh = ExtResource("64_knmf3")
+
+[node name="Cube_005" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1045340880]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 0.48613966, -0.2404315, 1.0688734, 0.43666866)
+mesh = ExtResource("65_in5q6")
+
+[node name="Cube_006" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=324494169]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 0.48613966, -0.20232245, 1.0434754, 0.6652508)
+mesh = ExtResource("66_jl7sn")
+
+[node name="Cube_007" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1144747479]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 0.48613966, -0.21911027, 0.8244175, 0.60810524)
+mesh = ExtResource("67_dt2lb")
+
+[node name="Cube_008" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1370792737]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 1.3114024, -0.2589757, 0.7069516, 0.32981354)
+mesh = ExtResource("68_23ms0")
+
+[node name="Cube_009" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=179236234]
+transform = Transform3D(0.48613966, 0, 0, 0, 0.48613966, 0, 0, 0, 0.48613966, -0.21911027, 0.4688452, 0.64937705)
+mesh = ExtResource("69_5lvia")
+
+[node name="Cube_010" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=497205998]
+transform = Transform3D(0.75517404, 0, 0, 0, 0.75517404, 0, 0, 0, 0.75517404, -0.25692326, 0.7164759, 0.84938645)
+mesh = ExtResource("70_ww4re")
+
+[node name="Cube_011" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1545673876]
+transform = Transform3D(0.48613966, 0, 0, 0, 1.4180702, 0, 0, 0, 1.4180702, -0.24012247, 0.118789285, 0.2788047)
+mesh = ExtResource("71_omfjo")
+
+[node name="Cube_012" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1802023456]
+transform = Transform3D(0.91537094, 0, 0, 0, 1.017002, 0, 0, 0, 1.017002, -0.5113963, 0.3237155, -0.2690211)
+mesh = ExtResource("72_f8nvp")
+
+[node name="Cube_013" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=875603886]
+transform = Transform3D(0.5496684, 0, 0, 0, 0.61069655, 0, 0, 0, 0.61069655, -0.22564854, -0.34777015, -0.041904666)
+mesh = ExtResource("73_4djxl")
+
+[node name="Cube_014" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1589721110]
+transform = Transform3D(0.5496683, 0, 0, 0, 1.089829, 0, 0, 0, 0.61069655, -0.29389253, -0.3899983, 0.2952364)
+mesh = ExtResource("74_17050")
+
+[node name="Cube_015" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=274113909]
+transform = Transform3D(0.40898743, 0, 0, 0, 0.81090057, 0, 0, 0, 0.45439625, -0.57511324, -0.3782837, 0.77805877)
+mesh = ExtResource("75_bn1tk")
+
+[node name="Cube_016" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=2109735902]
+transform = Transform3D(0.40898743, 0, 0, 0, 0.81090057, 0, 0, 0, 1.0942562, -0.41801062, -0.040406905, 0.880499)
+mesh = ExtResource("76_56nah")
+
+[node name="Cube_017" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1264077314]
+transform = Transform3D(0.40898743, 0, 0, 0, 0.533594, 0, 0, 0, 1.0942562, -0.36070716, 0.15634793, 0.98286736)
+mesh = ExtResource("77_a50cv")
+
+[node name="Cube_018" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1085826316]
+transform = Transform3D(0.85895044, 0, 0, 0, 0.4818635, 0, 0, 0, 0.4818635, -0.1880991, 0.44855946, 1.0188698)
+mesh = ExtResource("78_ejtqi")
+
+[node name="Cube_019" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=2011429729]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 0.48613966, 0, -0.48613966, 0, -0.6098074, 0.30807838, -0.7369267)
+mesh = ExtResource("79_a8jgk")
+
+[node name="Cube_020" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=707836625]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 0.48613966, 0, -0.48613966, 0, -0.6326327, 0.41919473, -0.5432668)
+mesh = ExtResource("80_43ckp")
+
+[node name="Cube_021" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=2072597056]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 0.48613966, 0, -0.48613966, 0, -0.5945236, 0.64777684, -0.51786876)
+mesh = ExtResource("81_rxf0v")
+
+[node name="Cube_022" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=398956747]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 0.48613966, 0, -0.48613966, 0, -0.61131144, 0.5906313, -0.2988108)
+mesh = ExtResource("82_gpk1e")
+
+[node name="Cube_023" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1202852433]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 1.3114024, 0, -0.48613966, 0, -0.65117687, 0.3123396, -0.18134499)
+mesh = ExtResource("83_5v0xx")
+
+[node name="Cube_024" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1674953843]
+transform = Transform3D(0.48613966, 0, 0, 0, 0, 0.48613966, 0, -0.48613966, 0, -0.61131144, 0.6319032, 0.056761444)
+mesh = ExtResource("84_u7s5i")
+
+[node name="Cube_025" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=843593973]
+transform = Transform3D(0.75517404, 0, 0, 0, -9.002376e-08, 0.75517404, 0, -0.75517404, -9.002376e-08, -0.6491244, 0.8319125, -0.19086924)
+mesh = ExtResource("85_h8lb8")
+
+[node name="Cube_026" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=2094706539]
+transform = Transform3D(0.48613966, 0, 0, 0, -1.6904714e-07, 1.4180702, 0, -1.4180702, -1.6904714e-07, -0.6323236, 0.26133075, 0.4068173)
+mesh = ExtResource("86_wb2q4")
+
+[node name="Cube_027" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=679830367]
+transform = Transform3D(0.91537094, 0, 0, 0, 0, 1.017002, 0, -1.017002, 0, -0.9035975, -0.28649506, 0.20189115)
+mesh = ExtResource("87_3bp8c")
+
+[node name="Cube_028" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1803724769]
+transform = Transform3D(0.5496684, 0, 0, 0, 0, 0.61069655, 0, -0.61069655, 0, -0.6178497, -0.059378646, 0.87337685)
+mesh = ExtResource("88_erwrl")
+
+[node name="Cube_029" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1876477436]
+transform = Transform3D(0.5496683, 0, 0, 0, 0, 0.61069655, 0, -1.089829, 0, -0.6860937, 0.27776247, 0.9156048)
+mesh = ExtResource("89_7a5g7")
+
+[node name="Cube_030" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1706919648]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, 0.45439625, 0, -0.81090057, 0, -0.5979089, 0.76058483, 0.9038904)
+mesh = ExtResource("90_6tcuc")
+
+[node name="Cube_031" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=977371238]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, 1.0942562, 0, -0.81090057, 0, -0.8102118, 0.86302507, 0.5660136)
+mesh = ExtResource("91_igm2t")
+
+[node name="Cube_032" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1440756877]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, 1.0942562, 0, -0.533594, 0, -0.75290835, 0.9653934, 0.36925873)
+mesh = ExtResource("92_u062q")
+
+[node name="Cube_033" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=899945654]
+transform = Transform3D(0.85895044, 0, 0, 0, 0, 0.4818635, 0, -0.4818635, 0, -0.5803003, 1.0013958, 0.0770472)
+mesh = ExtResource("93_h2mts")
+
+[node name="Cube_034" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=830215003]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, -0.45439625, 0, 0.81090057, 0, -0.43737638, -0.36925235, 0.4401375)
+mesh = ExtResource("94_5wkw2")
+
+[node name="Cube_035" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=632553777]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, -1.0942562, 0, 0.81090057, 0, -0.2802738, -0.4716926, 0.77801436)
+mesh = ExtResource("95_q1abf")
+
+[node name="Cube_036" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=1877092759]
+transform = Transform3D(0.40898743, 0, 0, 0, 0, -1.0942562, 0, 0.533594, 0, -0.22297037, -0.574061, 0.97476923)
+mesh = ExtResource("96_k35yv")
+
+[node name="Cube_037" type="MeshInstance3D" parent="cog_scene_background_01" unique_id=2042948713]
+transform = Transform3D(0.85895044, 0, 0, 0, 0, -0.4818635, 0, 0.4818635, 0, -0.23075287, -0.7712517, 1.0702342)
+mesh = ExtResource("97_yb13u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="cog_scene_background_01" unique_id=2025602365]
+libraries/ = SubResource("AnimationLibrary_p4nrx")
+
+[node name="AnimationTree" type="AnimationTree" parent="cog_scene_background_01" unique_id=2037767100]
+tree_root = SubResource("AnimationNodeBlendTree_fby3g")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Add2/add_amount = 1.0
+"parameters/Add2 2/add_amount" = 1.0
+"parameters/Add2 3/add_amount" = 1.0

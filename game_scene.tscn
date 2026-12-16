@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dy4vshukcim1q"]
 
-[ext_resource type="VideoStream" uid="uid://ceffv8vlfdgri" path="res://images/gear-antimation.ogv" id="1_mlf6e"]
 [ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
@@ -8,10 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="9_udeyl"]
 [ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="10_j5hk1"]
 [ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="10_miq82"]
+[ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="12_daj04"]
 [ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="12_ueiaa"]
 [ext_resource type="Texture2D" uid="uid://bnpp66irvlysw" path="res://material/thumb_cog_large_texture.tres" id="13_opqoc"]
 [ext_resource type="Texture2D" uid="uid://byi066vodmmk4" path="res://material/thumb_cog_texture.tres" id="14_bpcsf"]
 [ext_resource type="Texture2D" uid="uid://b3gf6jseu7bb0" path="res://material/thumb_cog_small_texture.tres" id="15_3d2pr"]
+
+[sub_resource type="Environment" id="Environment_bcaaa"]
+background_energy_multiplier = 0.0
 
 [node name="Game" type="Node" unique_id=610883291]
 
@@ -49,19 +52,22 @@ clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1445333225]
-light_mask = 512
-visibility_layer = 512
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1479415762]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("1_mlf6e")
-autoplay = true
-expand = true
-loop = true
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer" unique_id=903280963]
+size = Vector2i(1368, 896)
+
+[node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1826902774]
+transform = Transform3D(0.9406121, 0, 0.33948344, 0, 1, 0, -0.33948344, 0, 0.9406121, -0.69317305, 0, 1.1766596)
+environment = SubResource("Environment_bcaaa")
 
 [node name="MotorGearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=158602794 instance=ExtResource("3_mixcd")]
 layout_mode = 1
@@ -180,3 +186,5 @@ energy = 2.26
 texture = ExtResource("9_udeyl")
 texture_scale = 3.19
 height = 54.0
+
+[node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("12_daj04")]

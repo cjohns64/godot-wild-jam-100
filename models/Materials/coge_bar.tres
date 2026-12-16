@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqn6oqt8kv5mo"]
+
+[resource]
+resource_name = "coge_bar"
+cull_mode = 2
+albedo_color = Color(0.22151026, 0.1627133, 0.12625177, 1)
+metallic = 1.0

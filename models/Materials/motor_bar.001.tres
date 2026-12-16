@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hxcjr4c0vso7"]
+
+[resource]
+resource_name = "motor_bar.001"
+cull_mode = 2
+albedo_color = Color(0.088599674, 0.05193883, 0.025379926, 1)
+metallic = 1.0

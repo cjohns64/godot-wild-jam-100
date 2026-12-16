@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://8qrfovn6t0qc"]
+
+[ext_resource type="PackedScene" uid="uid://ebecusjlre6f" path="res://logo_object.tscn" id="1_7vrkn"]
+[ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="2_7vrkn"]
+[ext_resource type="Script" uid="uid://cxfkehuvqbhae" path="res://MainMenu/main_menu.gd" id="3_fu7sn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7vrkn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fu7sn"]
+sky_material = SubResource("ProceduralSkyMaterial_7vrkn")
+
+[sub_resource type="Environment" id="Environment_jix8l"]
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_fu7sn")
+glow_enabled = true
+
+[node name="MainMenu" type="Node3D" unique_id=220045801]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=290023380]
+environment = SubResource("Environment_jix8l")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1737011060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08397955, 1.562166)
+
+[node name="CognitionLogo" parent="." unique_id=1961795699 instance=ExtResource("1_7vrkn")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.799722, 0.49739993, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1772491528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46429628, 0.5707282, 0.32332623)
+light_color = Color(0.42000002, 0.6906667, 1, 1)
+light_energy = 4.612
+light_cull_mask = 4293918721
+shadow_enabled = true
+omni_range = 1.9435515
+
+[node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("2_7vrkn")]
+
+[node name="Control" type="Control" parent="." unique_id=476554827]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_fu7sn")
+
+[node name="Panel" type="Panel" parent="Control" unique_id=965883746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel" unique_id=388796449]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartButton" type="Button" parent="Control/Panel/VBoxContainer" unique_id=209402317]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Start Game"
+
+[node name="SettingsButton" type="Button" parent="Control/Panel/VBoxContainer" unique_id=566726577]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="CreditsButton" type="Button" parent="Control/Panel/VBoxContainer" unique_id=688725405]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="Control/Panel/VBoxContainer" unique_id=1003972907]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit
+"
+
+[node name="SettingsPanel" type="Panel" parent="Control" unique_id=774933042]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SettingsPanel" unique_id=1980124879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SettingsPanel/VBoxContainer" unique_id=1097325881]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClosePanelArea" type="HBoxContainer" parent="Control/SettingsPanel/VBoxContainer" unique_id=1339810203]
+layout_mode = 2
+
+[node name="Spacer" type="Panel" parent="Control/SettingsPanel/VBoxContainer/ClosePanelArea" unique_id=1112939219]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="ClosePanelButton" type="Button" parent="Control/SettingsPanel/VBoxContainer/ClosePanelArea" unique_id=497545357]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Done"
+
+[node name="CreditsPanel" type="Panel" parent="Control" unique_id=1949138716]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CreditsPanel" unique_id=954061793]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CreditsPanel/VBoxContainer" unique_id=1725851156]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClosePanelArea" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer" unique_id=1976419009]
+layout_mode = 2
+
+[node name="Spacer" type="Panel" parent="Control/CreditsPanel/VBoxContainer/ClosePanelArea" unique_id=1774774282]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="ClosePanelButton" type="Button" parent="Control/CreditsPanel/VBoxContainer/ClosePanelArea" unique_id=1776246021]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Done"
+
+[connection signal="pressed" from="Control/Panel/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
+[connection signal="pressed" from="Control/Panel/VBoxContainer/SettingsButton" to="Control" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Control/Panel/VBoxContainer/CreditsButton" to="Control" method="_on_credits_button_pressed"]
+[connection signal="pressed" from="Control/Panel/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Control/SettingsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="Control" method="_on_close_settings_panel_button_pressed"]
+[connection signal="pressed" from="Control/CreditsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="Control" method="_on_close_credits_panel_button_pressed"]
