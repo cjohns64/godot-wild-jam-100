@@ -3,19 +3,8 @@ class_name DamageAction
 
 @export var damage_amount : int = 0
 
-# Damage action contains a target (or multiple targets)
-# Damage action contains an amount of damage
-# Damage action with recorded targets get put onto ActionManager's queue
 
-func execute():
-	match targets:
-		TargetType.SINGLE:
-			pass
-		TargetType.ALL:
-			pass
-		TargetType.ALL_ENEMIES:
-			pass
-		TargetType.SELF:
-			pass
-		TargetType.NONE:
-			pass
+func execute() -> void:
+	print("Damage %d (%s)" % [damage_amount, TargetType.find_key(targets)])
+	if targets in [TargetType.SINGLE, TargetType.ALL_ENEMIES, TargetType.ALL]:
+		EnemyManager.damage_me(damage_amount)

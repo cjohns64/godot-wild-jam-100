@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 
 ActionManager="*uid://b2f0ubxxmyhy6"
 SignalBus="*uid://cule1280ropsi"
+PlayerManager="*uid://72b66mpt5og4"
+EnemyManager="*uid://cp80vd8rxso5y"
 
 [display]
 

@@ -3,15 +3,8 @@ class_name BlockAction
 
 @export var block_amount : int = 0
 
-func execute():
-	match targets:
-		TargetType.SINGLE:
-			pass
-		TargetType.ALL:
-			pass
-		TargetType.ALL_ENEMIES:
-			pass
-		TargetType.SELF:
-			pass
-		TargetType.NONE:
-			pass
+
+func execute() -> void:
+	print("Block %d (%s)" % [block_amount, TargetType.find_key(targets)])
+	if targets in [TargetType.SELF, TargetType.ALL]:
+		PlayerManager.block += block_amount

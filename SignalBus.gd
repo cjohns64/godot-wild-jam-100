@@ -1,53 +1,66 @@
 extends Node
 
-# At start of combat, create array of all gears in order that the player has
-# Do same for opponent
-# Subscribe to their signals
-#
+const ACTIVATION_SECONDS := 0.05
 
-var player_scene_manager : SceneManager = null
-var gears : Array[NSidedCard] = []
-var is_resolving : bool = false
-var pending_teeth : Array[CardSector] = []
+var gears: Array[NSidedCard] = []
+var is_resolving := false
+var pending_teeth: Array[CardSector] = []
+var _paused_tweens: Array[Tween] = []
 
 
-func subscribe_to_gears():
-	player_scene_manager = get_tree().root.find_child("PlayerSceneManager")
-	for gear in player_scene_manager.gear_chain:
-		var current_gear = gear.get_gear()
-		if current_gear != null:
-			gears.append(current_gear)
+func subscribe_to_gears(chain: Array[GearSlot]) -> void:
 	for gear in gears:
-		# subscribe to signal
-		gear.tooth_activated.connect(handle_tooth_activated)
+		if is_instance_valid(gear) and gear.tooth_activated.is_connected(handle_tooth_activated):
+			gear.tooth_activated.disconnect(handle_tooth_activated)
+	gears.clear()
+	for slot in chain:
+		var gear := slot.get_gear()
+		if gear != null and gear not in gears:
+			gears.append(gear)
+			gear.tooth_activated.connect(handle_tooth_activated)
 
 
-func pause_gears():
+func pause_gears() -> void:
 	for gear in gears:
-		if gear.rotation_tween:
-			gear.rotation_tween.pause()
+		if not is_instance_valid(gear):
+			continue
+		var tween := gear.rotation_tween
+		if tween != null and tween.is_valid() and tween.is_running():
+			tween.pause()
+			_paused_tweens.append(tween)
 
 
-func resume_gears():
-	for gear in gears:
-		if gear.rotation_tween:
-			gear.rotation_tween.play()
+func resume_gears() -> void:
+	for tween in _paused_tweens:
+		if tween.is_valid():
+			tween.play()
+	_paused_tweens.clear()
 
 
-func handle_tooth_activated(tooth : CardSector):
-	# Pass this over to ActionManager to be added to the queue
+func hold_motor(tween: Tween) -> void:
+	tween.pause()
+	_paused_tweens.erase(tween)
+
+
+func handle_tooth_activated(tooth: CardSector) -> void:
+	pending_teeth.append(tooth)
 	if is_resolving:
-		pending_teeth.push_back(tooth)
 		return
+
 	is_resolving = true
 	pause_gears()
-	ActionManager.push_action(tooth.tooth_action.duplicate())
-	ActionManager.process_queue.call_deferred()
-	
-	await ActionManager.queue_empty
-	
+	while not pending_teeth.is_empty():
+		var next_tooth: CardSector = pending_teeth.pop_front()
+		if not is_instance_valid(next_tooth) or next_tooth.tooth_action == null:
+			continue
+		next_tooth.set_activating(true)
+		var flash := get_tree().create_timer(ACTIVATION_SECONDS)
+		ActionManager.push_action(next_tooth.tooth_action.duplicate())
+		ActionManager.process_queue.call_deferred()
+		await ActionManager.queue_empty
+		if flash.time_left > 0.0:
+			await flash.timeout
+		if is_instance_valid(next_tooth):
+			next_tooth.set_activating(false)
 	is_resolving = false
-	if not pending_teeth.is_empty():
-		handle_tooth_activated(pending_teeth.pop_front())
-	else:
-		resume_gears()
+	resume_gears()

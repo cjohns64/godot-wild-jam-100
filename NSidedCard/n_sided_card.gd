@@ -78,46 +78,79 @@ func rotate_card_clockwise() -> void:
 func rotate_card_counter_clockwise() -> void:
 	rotate_card(false)
 
-func rotate_card(clockwise:bool) -> void:
-	if is_rotating: return
-	is_rotating = true
-	var angle:float = deg_to_rad(angle_step)
-	if clockwise:
-		active_sector_index = active_sector_index + 1
-	else:
-		active_sector_index = active_sector_index - 1
-	last_rotaton_theta = angle*active_sector_index - self.rotation
-	rotation_tween = get_tree().create_tween()
-	rotation_tween.tween_property(self, "rotation", angle*active_sector_index, rotation_delay)
-	rotation_tween.tween_callback(reset_rotation)
+func rotate_card(clockwise: bool, followers: Array[NSidedCard] = []) -> void:
+	var step := TAU / num_sides
+	_rotate_by(step if clockwise else -step, followers)
 
-func chain_rotation(last_gear:NSidedCard) -> void:
-	if is_rotating: return
-	is_rotating = true
-	var new_rotaton:float = (last_gear.sector_offset_from_center * last_gear.last_rotaton_theta) / self.sector_offset_from_center # r1*theta1 / r2 = theta2
-	last_rotaton_theta = -new_rotaton # connected gears spin in opposite directions
-	# find active sector
-	var activated_sectors:int = 0
-	var trigger_angle:float = deg_to_rad(angle_step)
-	var effective_sector:float = self.rotation / trigger_angle
-	var effective_sector_diff:float = -new_rotaton / trigger_angle
-	if effective_sector_diff < 0:
-		# active sector is decreasing
-		var tmp:float = floorf(effective_sector)
-		while tmp > effective_sector + effective_sector_diff:
-			tmp -= 1.0
-			activated_sectors += 1
-		active_sector_index -= activated_sectors
-	else:
-		# active sector is increasing
-		var tmp:float = ceilf(effective_sector)
-		while tmp < effective_sector + effective_sector_diff:
-			tmp += 1.0
-			activated_sectors += 1
-		active_sector_index += activated_sectors
-	rotation_tween = get_tree().create_tween()
-	rotation_tween.tween_property(self, "rotation", self.rotation - new_rotaton, rotation_delay)
-	rotation_tween.tween_callback(reset_rotation)
+
+func chain_rotation(last_gear: NSidedCard) -> void:
+	_rotate_by(_chained_angle(last_gear), [])
+
+
+func _chained_angle(previous: NSidedCard) -> float:
+	# Equal arc lengths, opposite directions.
+	if sector_offset_from_center <= 0.0:
+		push_warning("Cannot rotate a linked gear with a nonpositive radius.")
+		return 0.0
+	return -previous.last_rotaton_theta * previous.sector_offset_from_center / sector_offset_from_center
+
+
+func _rotate_by(theta: float, followers: Array[NSidedCard]) -> void:
+	var gears: Array[NSidedCard] = [self]
+	gears.append_array(followers)
+	for gear in gears:
+		if gear.is_rotating:
+			return
+
+	# All gears share one timeline. Callbacks at the same fraction run in chain order.
+	var crossings: Dictionary[float, Array] = {1.0: []}
+	var timeline := create_tween()
+	var previous: NSidedCard = null
+	for gear in gears:
+		gear.is_rotating = true
+		gear.rotation_tween = timeline
+		gear.last_rotaton_theta = theta if previous == null else gear._chained_angle(previous)
+		gear._collect_crossings(crossings)
+		previous = gear
+
+	var fractions := crossings.keys()
+	fractions.sort()
+	# Leave time for the end callbacks on the last frame of an exact-length turn.
+	var turn_duration := maxf(0.0, rotation_delay - 0.000001)
+	var start := 0.0
+	for fraction in fractions:
+		var duration: float = (fraction - start) * turn_duration
+		for gear in gears:
+			if gear != self:
+				timeline.parallel()
+			var target: float = gear.rotation + gear.last_rotaton_theta * fraction
+			timeline.tween_property(gear, "rotation", target, duration)
+		for activate in crossings[fraction]:
+			timeline.tween_callback(activate)
+		start = fraction
+	for gear in gears:
+		timeline.tween_callback(gear.reset_rotation)
+
+
+func _collect_crossings(crossings: Dictionary[float, Array]) -> void:
+	var step := TAU / num_sides
+	# Snap away small rotation errors. Exclude the start and include an exact landing.
+	var start := rotation / step
+	var end := start + last_rotaton_theta / step
+	if absf(start - roundf(start)) < 0.00001:
+		start = roundf(start)
+	if absf(end - roundf(end)) < 0.00001:
+		end = roundf(end)
+	var direction := 1 if end > start else -1
+	var index := floori(start) + 1 if direction > 0 else ceili(start) - 1
+	while (end - index) * direction >= 0:
+		# Opposite-facing gears can reach the same crossing a few float bits apart.
+		var fraction := snappedf((index - start) / (end - start), 0.000001)
+		if not crossings.has(fraction):
+			crossings[fraction] = []
+		crossings[fraction].append(activate_tooth.bind(index))
+		index += direction
+
 
 func get_visual_card() -> Control:
 	var c:Control = Control.new()
@@ -127,11 +160,10 @@ func get_visual_card() -> Control:
 	return c
 
 func reset_rotation() -> void:
-	if DEBUG: print(rad_to_deg(self.rotation))
+	rotation = fposmod(rotation, TAU)
+	if is_equal_approx(rotation, TAU) or is_zero_approx(rotation):
+		rotation = 0.0
 	is_rotating = false
-	if active_sector_index % num_sides == 0:
-		self.rotation = fmod(self.rotation, 2*PI)
-		active_sector_index = 0
-	elif active_sector_index < 0:
-		active_sector_index = active_sector_index % num_sides + num_sides
-		self.rotation = fmod(self.rotation, 2*PI) + 2*PI
+	rotation_tween = null
+	if DEBUG:
+		print(rad_to_deg(rotation))

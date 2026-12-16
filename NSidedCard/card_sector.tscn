@@ -2,12 +2,31 @@
 
 [ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_v3sld"]
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
+[ext_resource type="Resource" uid="uid://d4gn7rrjvnlro" path="res://Sandbox/Actions/FullToothQueueExample.tres" id="2_tooth"]
+
+[sub_resource type="CanvasItemMaterial" id="Unshaded"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="ActiveTooth"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 0.8, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(1, 0.65, 0.04, 0.95)
+shadow_size = 28
 
 [node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_xotls")
 sprite = NodePath("Sprite2D")
+tooth_action = ExtResource("2_tooth")
 
 [node name="Sprite2D" type="TextureRect" parent="." unique_id=143459902]
 light_mask = 2
@@ -25,5 +44,18 @@ offset_left = -63.0
 offset_top = -63.0
 offset_right = 63.0
 offset_bottom = 63.0
+
+[node name="ActivationGlow" type="Panel" parent="Button" unique_id=999405526]
+visible = false
+z_index = 1
+material = SubResource("Unshaded")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ActiveTooth")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

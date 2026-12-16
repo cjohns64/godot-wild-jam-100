@@ -8,10 +8,16 @@ var DEBUG:bool = true
 @export var large_gear_bag:GearBag
 @export var medium_gear_bag:GearBag
 @export var small_gear_bag:GearBag
+@export var enemy_health_label: Label
+@export var player_block_label: Label
 
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
 var gear_chain:Array[GearSlot] = []
 var belt_list:Array[Node] = []
+var motor_running := false
+var _enemy_defeated := false
+var _turn_gears: Array[NSidedCard] = []
+var _stopped_turn: Tween
 
 
 func _notification(what: int) -> void:
@@ -36,8 +42,30 @@ func on_gear_drop_from_bag(gear:NSidedCard) -> void:
 		small_gear_bag.remove_gear_item(gear)
 
 func _ready() -> void:
+	if player_block_label != null:
+		PlayerManager.block_changed.connect(_update_player_block)
+		_update_player_block(PlayerManager.block)
+	if enemy_health_label != null:
+		EnemyManager.health_changed.connect(_update_enemy_health)
+		EnemyManager.died.connect(_on_enemy_died)
+		EnemyManager.reset_health()
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)
+
+func _update_player_block(amount: int) -> void:
+	player_block_label.text = "Player Block  %d" % amount
+
+
+func _update_enemy_health(health: int) -> void:
+	enemy_health_label.text = "Enemy HP  %d / %d" % [health, EnemyManager.max_health]
+
+
+func _on_enemy_died() -> void:
+	_enemy_defeated = true
+	motor_running = false
+	SignalBus.pending_teeth.clear()
+	_cancel_turn()
+
 
 func connect_gear(gear:GearSlot) -> void:
 	if len(gear_chain) > 0:
@@ -66,38 +94,80 @@ func generate_gear_chain() -> void:
 				break
 	gear_chain = active_gear_slots
 
-func motor_rotation(clockwise:bool) -> void:
-	# clear all belts
+func toggle_motor() -> void:
+	if _enemy_defeated:
+		return
+	motor_running = not motor_running
+	if motor_running:
+		motor_rotation(true)
+		return
+
+	var motor := motor_slot.get_gear()
+	if motor != null and motor.is_rotating:
+		_stopped_turn = motor.rotation_tween
+		SignalBus.hold_motor(_stopped_turn)
+
+
+func _cancel_turn() -> void:
+	_stopped_turn = null
+	for gear in _turn_gears:
+		if is_instance_valid(gear) and gear.is_rotating:
+			if gear.rotation_tween != null and gear.rotation_tween.is_valid():
+				gear.rotation_tween.kill()
+			gear.reset_rotation()
+
+
+func _process(_delta: float) -> void:
+	if motor_running and not SignalBus.is_resolving:
+		var motor := motor_slot.get_gear()
+		if motor != null and (_stopped_turn != null or not motor.is_rotating):
+			motor_rotation(true)
+
+
+func motor_rotation(clockwise: bool) -> void:
+	if _enemy_defeated or SignalBus.is_resolving or ActionManager.is_active:
+		return
+	var motor := motor_slot.get_gear()
+	if motor == null or (motor.is_rotating and _stopped_turn == null):
+		return
+
+	var previous_slots := gear_chain
+	generate_gear_chain()
+	var gears: Array[NSidedCard] = []
+	for slot in gear_chain:
+		gears.append(slot.get_gear())
+
+	var changed := gears != _turn_gears or gear_chain != previous_slots
+	if _stopped_turn != null:
+		if clockwise and not changed and _stopped_turn.is_valid():
+			_stopped_turn.play()
+			_stopped_turn = null
+			return
+		_cancel_turn()
+	if changed:
+		_prepare_chain(gears)
+	motor.rotate_card(clockwise, gears.slice(1))
+
+
+func _prepare_chain(gears: Array[NSidedCard]) -> void:
+	_turn_gears = gears
 	for belt in belt_list:
 		belt.queue_free()
 	belt_list.clear()
-	# reset slot postions
 	for slot in gear_slots:
 		slot.position = slot.start_position
-	generate_gear_chain()
-	SignalBus.subscribe_to_gears()
-	var last_gear:NSidedCard = null
-	for gear in gear_chain:
-		var found_gear_on_shaft:bool = false
-		for c in gear.get_children():
-			if c is NSidedCard:
-				if last_gear == null: # motor
-					if clockwise:
-						c.rotate_card_clockwise()
-					else:
-						c.rotate_card_counter_clockwise()
-				else:
-					snap_to_gear_spacing(last_gear, c)
-					c.chain_rotation(last_gear)
-					belt_connect(last_gear.get_parent(),  gear)
-				last_gear = c
-				found_gear_on_shaft = true
-		if not found_gear_on_shaft:
-			return # broken chain
+
+	var previous := gears[0]
+	for gear in gears.slice(1):
+		snap_to_gear_spacing(previous, gear)
+		belt_connect(previous.get_parent(), gear.get_parent())
+		previous = gear
+
+	SignalBus.subscribe_to_gears(gear_chain)
+
 
 func _unhandled_input(event: InputEvent) -> void:
-	if DEBUG:
-		if event.is_action("RotateCCW"):
-			motor_rotation(false)
-		elif event.is_action("RotateCW"):
-			motor_rotation(true)
+	if event.is_action_pressed("RotateCW"):
+		toggle_motor()
+	elif DEBUG and not motor_running and event.is_action_pressed("RotateCCW"):
+		motor_rotation(false)
