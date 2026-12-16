@@ -9,17 +9,21 @@ signal from_bag_gear_dropped(gear:NSidedCard)
 
 func _process(_delta: float) -> void:
 	if has_gear:
-		for c in get_children():
-			if c is NSidedCard:
-				cog_shaft.rotation = c.rotation
-				break
+		var current_gear = get_gear()
+		cog_shaft.rotation = current_gear.rotation
 
 func set_start_position() -> void:
 	start_position = self.position
 
 func _ready() -> void:
 	set_start_position.call_deferred()
+	var current_gear = get_gear()
+	if current_gear != null:
+		has_gear = true
+
+
+func get_gear() -> NSidedCard:
 	for c in get_children():
 		if c is NSidedCard:
-			has_gear = true
-			break
+			return c
+	return null

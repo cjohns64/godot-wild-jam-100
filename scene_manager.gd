@@ -1,4 +1,5 @@
 extends Control
+class_name SceneManager
 var DEBUG:bool = true
 
 @export_category("Node Dependencies")
@@ -74,6 +75,7 @@ func motor_rotation(clockwise:bool) -> void:
 	for slot in gear_slots:
 		slot.position = slot.start_position
 	generate_gear_chain()
+	SignalBus.subscribe_to_gears()
 	var last_gear:NSidedCard = null
 	for gear in gear_chain:
 		var found_gear_on_shaft:bool = false

@@ -11,12 +11,15 @@ enum gear_class {Large, Medium, Small}
 
 @export var background_image: TextureRect
 
+signal tooth_activated(tooth : CardSector)
+
 var sector_list:Dictionary[int, CardSector] = {}
 var active_sector_index:int = 0
 var dead_teeth:Dictionary[int, CardSector] = {}
 var is_rotating:bool = false
 var angle_step:float = 360.0
 var last_rotaton_theta:float = 0.0
+var rotation_tween : Tween = null
 
 func _ready() -> void:
 	setup_card(num_sides)
@@ -40,6 +43,15 @@ func setup_card(num_sectors:int) -> void:
 		self.add_child(sector)
 		var loc:Vector2 = Vector2(sector_offset_from_center*sin(angle), sector_offset_from_center*cos(angle))
 		sector.position = loc
+
+func activate_tooth(index : int) -> void:
+	active_sector_index = posmod(index, num_sides)
+	var tooth : CardSector = get_active_tooth()
+	if tooth == null:
+		return
+	if tooth.tooth_action == null:
+		return
+	tooth_activated.emit(tooth)
 
 func kill_tooth(index:int) -> bool:
 	if index >=0 and index < num_sides:
@@ -70,14 +82,14 @@ func rotate_card(clockwise:bool) -> void:
 	if is_rotating: return
 	is_rotating = true
 	var angle:float = deg_to_rad(angle_step)
-	var tween = get_tree().create_tween()
 	if clockwise:
 		active_sector_index = active_sector_index + 1
 	else:
 		active_sector_index = active_sector_index - 1
 	last_rotaton_theta = angle*active_sector_index - self.rotation
-	tween.tween_property(self, "rotation", angle*active_sector_index, rotation_delay)
-	tween.tween_callback(reset_rotation)
+	rotation_tween = get_tree().create_tween()
+	rotation_tween.tween_property(self, "rotation", angle*active_sector_index, rotation_delay)
+	rotation_tween.tween_callback(reset_rotation)
 
 func chain_rotation(last_gear:NSidedCard) -> void:
 	if is_rotating: return
@@ -103,9 +115,9 @@ func chain_rotation(last_gear:NSidedCard) -> void:
 			tmp += 1.0
 			activated_sectors += 1
 		active_sector_index += activated_sectors
-	var tween = get_tree().create_tween()
-	tween.tween_property(self, "rotation", self.rotation - new_rotaton, rotation_delay)
-	tween.tween_callback(reset_rotation)
+	rotation_tween = get_tree().create_tween()
+	rotation_tween.tween_property(self, "rotation", self.rotation - new_rotaton, rotation_delay)
+	rotation_tween.tween_callback(reset_rotation)
 
 func get_visual_card() -> Control:
 	var c:Control = Control.new()
