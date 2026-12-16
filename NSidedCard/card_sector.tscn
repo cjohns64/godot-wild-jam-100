@@ -24,6 +24,7 @@ shadow_size = 28
 [node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite")]
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1_xotls")
 sprite = NodePath("Sprite2D")
 tooth_action = ExtResource("2_tooth")
@@ -36,6 +37,7 @@ offset_top = -64.0
 offset_right = 64.0
 offset_bottom = 64.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
 texture = ExtResource("1_v3sld")
 
 [node name="Button" type="Button" parent="." unique_id=1363817835]
@@ -44,6 +46,7 @@ offset_left = -63.0
 offset_top = -63.0
 offset_right = 63.0
 offset_bottom = 63.0
+mouse_filter = 2
 
 [node name="ActivationGlow" type="Panel" parent="Button" unique_id=999405526]
 visible = false
@@ -57,5 +60,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("ActiveTooth")
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
