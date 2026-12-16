@@ -52,6 +52,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 			drag_to_parent.remove_gear_item(data)
 		
 		drag_to_parent.add_child(bag_item)
+		drag_to_parent.show()
 
 func remove_gear_item(gear:NSidedCard) -> void:
 	for c in self.get_children():

@@ -1,0 +1,32 @@
+[gd_resource type="Theme" format=3 uid="uid://ccb56g0kkv2on"]
+
+[ext_resource type="FontFile" uid="uid://v548m58a2pck" path="res://Font/JackOfGears-YzD1v.ttf" id="1_yl42h"]
+
+[resource]
+default_font = ExtResource("1_yl42h")
+default_font_size = 36
+Button/colors/font_color = Color(1, 0.5176471, 0, 1)
+Button/colors/font_disabled_color = Color(0.38856447, 0.18576407, 0, 1)
+Button/colors/font_focus_color = Color(1, 0.81666666, 0, 1)
+Button/colors/font_hover_color = Color(1, 0.81666666, 0, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.2166667, 0, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_disabled_color = Color(0.07, 0.063326664, 0.054599997, 1)
+Button/colors/icon_focus_color = Color(0.32146105, 0.26817665, 0.19857958, 1)
+Button/colors/icon_hover_color = Color(0.32146105, 0.26817665, 0.19857958, 1)
+Button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 36
+Button/fonts/font = ExtResource("1_yl42h")
+Button/styles/disabled = null
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/normal = null
+Button/styles/pressed = null
+Panel/styles/panel = null

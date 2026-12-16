@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqx6wkh4byjl"
+path="res://.godot/imported/X (Intro) - The Artifice of War.mp3-8773f65a5bedc12fb23bb0805f1b4a6e.mp3str"
+
+[deps]
+
+source_file="res://Music/X (Intro) - The Artifice of War.mp3"
+dest_files=["res://.godot/imported/X (Intro) - The Artifice of War.mp3-8773f65a5bedc12fb23bb0805f1b4a6e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

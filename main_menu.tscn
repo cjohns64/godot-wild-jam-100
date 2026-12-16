@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ebecusjlre6f" path="res://logo_object.tscn" id="1_7vrkn"]
 [ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="2_7vrkn"]
 [ext_resource type="Script" uid="uid://cxfkehuvqbhae" path="res://MainMenu/main_menu.gd" id="3_fu7sn"]
+[ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="3_jix8l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7vrkn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -44,19 +45,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_jix8l")
 script = ExtResource("3_fu7sn")
 
 [node name="Panel" type="Panel" parent="Control" unique_id=965883746]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -400.0
-offset_right = 200.0
-offset_bottom = -50.0
+anchor_left = 0.35
+anchor_top = 0.5
+anchor_right = 0.65
+anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -137,7 +135,7 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CreditsPanel" unique_id=954061793]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -146,6 +144,121 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CreditsPanel/VBoxContainer" unique_id=1725851156]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=1409996447]
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=730810905]
+layout_mode = 2
+
+[node name="Credit2" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=2056158507]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit2" unique_id=1436677478]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit2" unique_id=2110689242]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Design, Programing, Action System"
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit2" unique_id=280078573]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Axiomata"
+
+[node name="Credit4" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=30128085]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit4" unique_id=761464944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit4" unique_id=618732160]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Design"
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit4" unique_id=1354434636]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jacob Pry"
+
+[node name="Credit" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=153634183]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit" unique_id=2080126219]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit" unique_id=1287356565]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music"
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit" unique_id=729560144]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Micah \"Rook\" Berg"
+
+[node name="Credit3" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=1009710186]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit3" unique_id=1169597726]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit3" unique_id=2056223432]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Art, Programing, UI"
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit3" unique_id=1326407947]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PituophisCatenifer"
+
+[node name="HSeparator2" type="HSeparator" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=1383001994]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=1272250461]
+layout_mode = 2
+text = "Assets"
+horizontal_alignment = 1
+
+[node name="Credit5" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer" unique_id=611900034]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=810850781]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.55
+
+[node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=1381581233]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Font:JackOFGears"
+
+[node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=1688532047]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Designed by Michael W. Moss
+https://michaelwmoss.com
+Copyright: Creative Commons
+Attribution 4.0 International License"
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=337743312]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
 
 [node name="ClosePanelArea" type="HBoxContainer" parent="Control/CreditsPanel/VBoxContainer" unique_id=1976419009]
 layout_mode = 2

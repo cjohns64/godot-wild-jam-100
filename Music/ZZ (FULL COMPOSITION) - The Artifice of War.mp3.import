@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://q6pf4xeg3u48"
+path="res://.godot/imported/ZZ (FULL COMPOSITION) - The Artifice of War.mp3-aa560b6a552e3edf89478c03aec40e70.mp3str"
+
+[deps]
+
+source_file="res://Music/ZZ (FULL COMPOSITION) - The Artifice of War.mp3"
+dest_files=["res://.godot/imported/ZZ (FULL COMPOSITION) - The Artifice of War.mp3-aa560b6a552e3edf89478c03aec40e70.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

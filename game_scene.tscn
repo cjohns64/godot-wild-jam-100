@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dy4vshukcim1q"]
 
+[ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_daj04"]
 [ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
@@ -25,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_daj04")
 
 [node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "player_block_label")]
 anchors_preset = 0
@@ -71,7 +73,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer" unique_id=903280963]
 handle_input_locally = false
-size = Vector2i(1368, 874)
+size = Vector2i(1368, 896)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1826902774]
