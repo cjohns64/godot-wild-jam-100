@@ -245,7 +245,7 @@ size_flags_stretch_ratio = 0.55
 [node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=1381581233]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Font:JackOFGears"
+text = "Font: JackOFGears"
 
 [node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit5" unique_id=1688532047]
 layout_mode = 2

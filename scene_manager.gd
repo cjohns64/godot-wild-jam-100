@@ -12,6 +12,7 @@ var DEBUG:bool = false
 @export var player_block_label: Label
 @export var end_turn_button: Button
 
+const MAIN_MENU = preload("res://main_menu.tscn")
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
 var gear_chain:Array[GearSlot] = []
 var belt_list:Array[Node] = []
@@ -184,3 +185,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_end_turn_button_pressed() -> void:
 	end_turn_button.disabled = true
 	toggle_motor()
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().change_scene_to_packed(MAIN_MENU)

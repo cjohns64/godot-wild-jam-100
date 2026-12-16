@@ -45,7 +45,7 @@ large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gea
 medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
 small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
 enemy_health_label = NodePath("../HBoxContainer/EnemyZone/EnemyHealth")
-player_block_label = NodePath("../HBoxContainer/VBoxContainer/PlayerBlock")
+player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerBlock")
 end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
@@ -60,8 +60,16 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer" unique_id=1802413191]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer" unique_id=1781467609]
 layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=149415403]
+layout_mode = 2
+text = "Exit To Menu"
+
+[node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802413191]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Player Block  0"
 horizontal_alignment = 1
 
@@ -82,7 +90,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer" unique_id=903280963]
 handle_input_locally = false
-size = Vector2i(1368, 862)
+size = Vector2i(1368, 854)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1826902774]
@@ -219,4 +227,5 @@ height = 54.0
 
 [node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("12_daj04")]
 
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]
