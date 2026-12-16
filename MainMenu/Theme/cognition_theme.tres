@@ -1,6 +1,38 @@
 [gd_resource type="Theme" format=3 uid="uid://ccb56g0kkv2on"]
 
 [ext_resource type="FontFile" uid="uid://v548m58a2pck" path="res://Font/JackOfGears-YzD1v.ttf" id="1_yl42h"]
+[ext_resource type="StyleBox" uid="uid://b30avqbo4tprt" path="res://MainMenu/Theme/cognition_panel.tres" id="2_hudc8"]
+[ext_resource type="StyleBox" uid="uid://c85p6s7w1p6my" path="res://MainMenu/Theme/cognition_disabled.tres" id="3_05hra"]
+[ext_resource type="StyleBox" uid="uid://dotd5bquh4o4d" path="res://MainMenu/Theme/cognition_focused.tres" id="4_ajp4q"]
+[ext_resource type="StyleBox" uid="uid://cpqho6hqmkrq7" path="res://MainMenu/Theme/cognition_selected.tres" id="5_s2l55"]
+[ext_resource type="StyleBox" uid="uid://bwpw67y1xnd1e" path="res://MainMenu/Theme/cognition_unselected.tres" id="6_egpx7"]
+[ext_resource type="Texture2D" uid="uid://bbhbh1r6pfwya" path="res://MainMenu/Theme/gear_tile_texture.tres" id="7_05hra"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_05hra"]
+color = Color(0.14, 0.07233333, 0, 0.7019608)
+grow_begin = -5.0
+grow_end = -5.0
+thickness = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05hra"]
+content_margin_left = 30.0
+content_margin_top = 15.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+texture = ExtResource("7_05hra")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.3515629, 0.3515629, 0.35156286, 0.74509805)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gmno3"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_05hra")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.77, 0.70378, 0.4389, 0.7647059)
 
 [resource]
 default_font = ExtResource("1_yl42h")
@@ -24,9 +56,54 @@ Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
 Button/font_sizes/font_size = 36
 Button/fonts/font = ExtResource("1_yl42h")
-Button/styles/disabled = null
-Button/styles/focus = null
-Button/styles/hover = null
-Button/styles/normal = null
-Button/styles/pressed = null
-Panel/styles/panel = null
+Button/styles/disabled = ExtResource("3_05hra")
+Button/styles/focus = ExtResource("4_ajp4q")
+Button/styles/hover = ExtResource("4_ajp4q")
+Button/styles/normal = ExtResource("2_hudc8")
+Button/styles/pressed = ExtResource("5_s2l55")
+HSeparator/constants/separation = 21
+HSeparator/styles/separator = SubResource("StyleBoxLine_05hra")
+Label/colors/font_color = Color(1, 0.5176471, 0, 1)
+Label/colors/font_outline_color = Color(1, 0.81666666, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/line_spacing = 0
+Label/constants/outline_size = 1
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 0
+Label/constants/shadow_outline_size = 0
+Label/font_sizes/font_size = 36
+Label/fonts/font = ExtResource("1_yl42h")
+Label/styles/focus = null
+Label/styles/normal = null
+Panel/styles/panel = ExtResource("2_hudc8")
+PanelContainer/styles/panel = ExtResource("2_hudc8")
+TabContainer/colors/drop_mark_color = Color(1, 0.5176471, 0, 1)
+TabContainer/colors/font_disabled_color = Color(0.32146105, 0.26817665, 0.19857958, 1)
+TabContainer/colors/font_hovered_color = Color(1, 0.2166667, 0, 1)
+TabContainer/colors/font_outline_color = Color(1, 0.81666666, 0, 1)
+TabContainer/colors/font_selected_color = Color(1, 0.2166667, 0, 1)
+TabContainer/colors/font_unselected_color = Color(1, 0.5176471, 0, 1)
+TabContainer/colors/icon_disabled_color = Color(0, 0, 0, 1)
+TabContainer/colors/icon_hovered_color = Color(0, 0, 0, 1)
+TabContainer/colors/icon_selected_color = Color(0, 0, 0, 1)
+TabContainer/colors/icon_unselected_color = Color(0, 0, 0, 1)
+TabContainer/constants/icon_max_width = 0
+TabContainer/constants/icon_separation = 0
+TabContainer/constants/outline_size = 0
+TabContainer/constants/side_margin = 6
+TabContainer/font_sizes/font_size = 36
+TabContainer/fonts/font = ExtResource("1_yl42h")
+TabContainer/icons/decrement = null
+TabContainer/icons/decrement_highlight = null
+TabContainer/icons/drop_mark = null
+TabContainer/icons/increment = null
+TabContainer/icons/increment_highlight = null
+TabContainer/icons/menu = null
+TabContainer/icons/menu_highlight = null
+TabContainer/styles/panel = SubResource("StyleBoxTexture_05hra")
+TabContainer/styles/tab_disabled = ExtResource("3_05hra")
+TabContainer/styles/tab_focus = ExtResource("4_ajp4q")
+TabContainer/styles/tab_hovered = ExtResource("4_ajp4q")
+TabContainer/styles/tab_selected = ExtResource("5_s2l55")
+TabContainer/styles/tab_unselected = ExtResource("6_egpx7")
+TabContainer/styles/tabbar_background = SubResource("StyleBoxTexture_gmno3")

@@ -1,0 +1,12 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dotd5bquh4o4d"]
+
+[ext_resource type="Texture2D" uid="uid://bbhbh1r6pfwya" path="res://MainMenu/Theme/gear_tile_texture.tres" id="1_speky"]
+
+[resource]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+texture = ExtResource("1_speky")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

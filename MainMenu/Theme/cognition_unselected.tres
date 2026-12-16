@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bwpw67y1xnd1e"]
+
+[ext_resource type="Texture2D" uid="uid://bbhbh1r6pfwya" path="res://MainMenu/Theme/gear_tile_texture.tres" id="1_nbwai"]
+
+[resource]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+texture = ExtResource("1_nbwai")
+modulate_color = Color(0.34, 0.34, 0.34, 1)

@@ -28,6 +28,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_daj04")
 
+[node name="background_color" type="Panel" parent="Control" unique_id=840766864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "player_block_label", "end_turn_button")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
@@ -188,11 +196,6 @@ texture_override = ExtResource("15_3d2pr")
 [node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=173809897 instance=ExtResource("12_ueiaa")]
 layout_mode = 2
 texture_override = ExtResource("15_3d2pr")
-
-[node name="Belts" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1044391442]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 3
 
 [node name="EnemyZone" type="PanelContainer" parent="Control/HBoxContainer" unique_id=695290024]
 custom_minimum_size = Vector2(500, 0)

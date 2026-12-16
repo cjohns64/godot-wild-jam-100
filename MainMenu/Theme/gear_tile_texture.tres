@@ -1,0 +1,9 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://bbhbh1r6pfwya"]
+
+[ext_resource type="Texture2D" uid="uid://w0kxxby304yi" path="res://images/gear-tile-render.png" id="1_cwe0v"]
+[ext_resource type="Texture2D" uid="uid://d11tcfdxryjqg" path="res://images/gear_tile_normal.png" id="2_q8t15"]
+
+[resource]
+diffuse_texture = ExtResource("1_cwe0v")
+normal_texture = ExtResource("2_q8t15")
+texture_repeat = 2
