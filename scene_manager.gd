@@ -1,6 +1,6 @@
 extends Control
 class_name SceneManager
-var DEBUG:bool = true
+var DEBUG:bool = false
 
 @export_category("Node Dependencies")
 @export var motor_slot:GearSlot
@@ -10,6 +10,7 @@ var DEBUG:bool = true
 @export var small_gear_bag:GearBag
 @export var enemy_health_label: Label
 @export var player_block_label: Label
+@export var end_turn_button: Button
 
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
 var gear_chain:Array[GearSlot] = []
@@ -51,6 +52,7 @@ func _ready() -> void:
 		EnemyManager.reset_health()
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)
+	SignalBus.player_scene_manager = self
 
 func _update_player_block(amount: int) -> void:
 	player_block_label.text = "Player Block  %d" % amount
@@ -148,6 +150,12 @@ func motor_rotation(clockwise: bool) -> void:
 		_prepare_chain(gears)
 	motor.rotate_card(clockwise, gears.slice(1))
 
+func recalculate_gear_chain() -> void:
+	generate_gear_chain()
+	var gears: Array[NSidedCard] = []
+	for slot in gear_chain:
+		gears.append(slot.get_gear())
+	_prepare_chain(gears)
 
 func _prepare_chain(gears: Array[NSidedCard]) -> void:
 	_turn_gears = gears
@@ -167,7 +175,12 @@ func _prepare_chain(gears: Array[NSidedCard]) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("RotateCW"):
+	if DEBUG and event.is_action_pressed("RotateCW"):
 		toggle_motor()
 	elif DEBUG and not motor_running and event.is_action_pressed("RotateCCW"):
 		motor_rotation(false)
+
+
+func _on_end_turn_button_pressed() -> void:
+	end_turn_button.disabled = true
+	toggle_motor()

@@ -21,3 +21,4 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 		gear_slot.add_child(data)
 		data.show()
 		gear_slot.has_gear = true
+		SignalBus.on_gear_moved()

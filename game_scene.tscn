@@ -28,7 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_daj04")
 
-[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "player_block_label")]
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "player_block_label", "end_turn_button")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
@@ -38,6 +38,7 @@ medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium G
 small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
 enemy_health_label = NodePath("../HBoxContainer/EnemyZone/EnemyHealth")
 player_block_label = NodePath("../HBoxContainer/VBoxContainer/PlayerBlock")
+end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
 layout_mode = 1
@@ -73,7 +74,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer" unique_id=903280963]
 handle_input_locally = false
-size = Vector2i(1368, 896)
+size = Vector2i(1368, 862)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1826902774]
@@ -127,6 +128,16 @@ energy = 2.26
 texture = ExtResource("9_udeyl")
 texture_scale = 3.19
 height = 54.0
+
+[node name="EndTurnButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=19572093]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 1218.0
+offset_top = 817.0
+offset_right = 1368.0
+offset_bottom = 862.0
+size_flags_horizontal = 3
+text = "End Turn"
 
 [node name="TabContainer" type="TabContainer" parent="Control/HBoxContainer/VBoxContainer" unique_id=2076467025 node_paths=PackedStringArray("large_gear_bag", "medium_gear_bag", "small_gear_bag")]
 custom_minimum_size = Vector2(0, 50)
@@ -204,3 +215,5 @@ texture_scale = 3.19
 height = 54.0
 
 [node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("12_daj04")]
+
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]

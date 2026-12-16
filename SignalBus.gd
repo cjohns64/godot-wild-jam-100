@@ -6,6 +6,7 @@ var gears: Array[NSidedCard] = []
 var is_resolving := false
 var pending_teeth: Array[CardSector] = []
 var _paused_tweens: Array[Tween] = []
+var player_scene_manager:SceneManager
 
 
 func subscribe_to_gears(chain: Array[GearSlot]) -> void:
@@ -64,3 +65,6 @@ func handle_tooth_activated(tooth: CardSector) -> void:
 			next_tooth.set_activating(false)
 	is_resolving = false
 	resume_gears()
+
+func on_gear_moved() -> void:
+	player_scene_manager.recalculate_gear_chain()
