@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_daj04"]
 [ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
+[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_opqoc"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="5_udeyl"]
 [ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="9_udeyl"]
@@ -68,11 +69,24 @@ layout_mode = 2
 layout_mode = 2
 text = "Exit To Menu"
 
-[node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802413191]
+[node name="spacer" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1707650719]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1027344152]
+self_modulate = Color(1, 0.81666666, 0, 1)
+layout_mode = 2
+texture = ExtResource("3_opqoc")
+expand_mode = 3
+
+[node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802413191]
+layout_mode = 2
 text = "Player Block  0"
 horizontal_alignment = 1
+
+[node name="spacer2" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=494205869]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer" unique_id=1682472281]
 clip_contents = true

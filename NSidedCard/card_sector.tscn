@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://6n858hmsbt30"]
 
-[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_v3sld"]
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
 [ext_resource type="Resource" uid="uid://d4gn7rrjvnlro" path="res://Sandbox/Actions/FullToothQueueExample.tres" id="2_tooth"]
+[ext_resource type="Texture2D" uid="uid://cf3pa5ddywscw" path="res://images/tooth_icons/combo_01.svg" id="3_7e8q3"]
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]
 light_mode = 1
@@ -26,19 +26,8 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_xotls")
-sprite = NodePath("Sprite2D")
+sprite = NodePath("Button/Sprite2D")
 tooth_action = ExtResource("2_tooth")
-
-[node name="Sprite2D" type="TextureRect" parent="." unique_id=143459902]
-light_mask = 2
-layout_mode = 0
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
-texture = ExtResource("1_v3sld")
 
 [node name="Button" type="Button" parent="." unique_id=1363817835]
 layout_mode = 0
@@ -60,3 +49,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("ActiveTooth")
+
+[node name="Sprite2D" type="TextureRect" parent="Button" unique_id=143459902]
+self_modulate = Color(1, 0.81666666, 0, 1)
+light_mask = 2
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 127.0
+offset_bottom = 127.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_7e8q3")
