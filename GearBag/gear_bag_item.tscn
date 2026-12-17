@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://yljv11aigpni" path="res://GearBag/gear_bag_item.gd" id="1_6wlnf"]
 [ext_resource type="Texture2D" uid="uid://bnpp66irvlysw" path="res://material/thumb_cog_large_texture.tres" id="1_324hr"]
 
-[node name="GearBagItem" type="TextureRect" unique_id=1228944696]
+[node name="GearBagItem" type="TextureRect" unique_id=1320931732]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(75, 75)
 offset_right = 50.0
 offset_bottom = 50.0
 texture = ExtResource("1_324hr")
+expand_mode = 1
 script = ExtResource("1_6wlnf")

@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="DamageAction" format=3]
-
-[ext_resource type="Script" path="res://Actions/DamageAction/DamageAction.gd" id="1_damage"]
-
-[resource]
-resource_name = "Area damage"
-script = ExtResource("1_damage")
-damage_amount = 5
-targets = 2

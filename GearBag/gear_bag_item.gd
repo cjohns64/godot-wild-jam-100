@@ -1,12 +1,17 @@
 extends TextureRect
 class_name GearBagItem
 
-@export var stored_item:NSidedCard
-@export var texture_override:Texture2D
+var stored_item:NSidedCard
 
+# preload invetory with GeaBag Items and place desired stored_item as child
 func _ready() -> void:
-	if texture_override:
-		self.texture = texture_override
+	self.size = Vector2(75, 75)
+	for c in self.get_children():
+		if c is NSidedCard:
+			if not stored_item: stored_item = c
+			remove_child(c)
+			break
+	self.add_child(stored_item.get_bag_icon())
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	# create and assgin the drag preview

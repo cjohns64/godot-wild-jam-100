@@ -10,6 +10,7 @@ anchors_preset = 0
 script = ExtResource("1_6frw8")
 card_sector_res = Array[PackedScene]([ExtResource("2_jcbku")])
 num_sides = 1
+rotation_delay = 4.0
 sector_offset_from_center = 50.0
 background_image = NodePath("TextureRect")
 

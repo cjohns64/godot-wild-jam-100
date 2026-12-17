@@ -10,6 +10,7 @@ enum gear_class {Large, Medium, Small}
 @export var gear_size:gear_class
 
 @export var background_image: TextureRect
+@export var _bag_icon: PackedScene
 
 signal tooth_activated(tooth : CardSector)
 
@@ -20,6 +21,14 @@ var is_rotating:bool = false
 var angle_step:float = 360.0
 var last_rotaton_theta:float = 0.0
 var rotation_tween : Tween = null
+
+func get_bag_icon() -> Control:
+	var icon:Control = _bag_icon.instantiate()
+	var effect_icon:TextureRect = icon.find_child("effect_icon") as TextureRect
+	var base_effect_icon:TextureRect = self.find_child("overlay") as TextureRect
+	effect_icon.texture = base_effect_icon.texture
+	effect_icon.self_modulate = base_effect_icon.self_modulate
+	return icon
 
 func _ready() -> void:
 	setup_card(num_sides)

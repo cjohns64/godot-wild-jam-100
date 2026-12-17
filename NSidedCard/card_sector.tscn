@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://6n858hmsbt30"]
 
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
-[ext_resource type="Resource" uid="uid://d4gn7rrjvnlro" path="res://Sandbox/Actions/FullToothQueueExample.tres" id="2_tooth"]
 [ext_resource type="Texture2D" uid="uid://cf3pa5ddywscw" path="res://images/tooth_icons/combo_01.svg" id="3_7e8q3"]
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]
@@ -21,13 +20,13 @@ corner_radius_bottom_left = 8
 shadow_color = Color(1, 0.65, 0.04, 0.95)
 shadow_size = 28
 
-[node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite")]
+[node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite", "label")]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_xotls")
 sprite = NodePath("Button/Sprite2D")
-tooth_action = ExtResource("2_tooth")
+label = NodePath("Button/Label")
 
 [node name="Button" type="Button" parent="." unique_id=1363817835]
 layout_mode = 0
@@ -61,3 +60,13 @@ offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("3_7e8q3")
+
+[node name="Label" type="Label" parent="Button" unique_id=768060758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

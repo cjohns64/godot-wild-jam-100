@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bakmif5wvtxto"]
+
+[ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_nfvc0"]
+[ext_resource type="Script" uid="uid://d8b5xnis3nbf" path="res://Actions/BlockAction/BlockAction.gd" id="2_nfvc0"]
+[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_nfvc0"]
+
+[sub_resource type="Resource" id="Resource_ft5ud"]
+script = ExtResource("2_nfvc0")
+block_amount = 5
+targets = 3
+metadata/_custom_type_script = "uid://d8b5xnis3nbf"
+
+[sub_resource type="CanvasItemMaterial" id="Unshaded"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="ActiveTooth"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 0.8, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(1, 0.65, 0.04, 0.95)
+shadow_size = 28
+
+[node name="Block5Sector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite", "label")]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_nfvc0")
+sprite = NodePath("Button/Sprite2D")
+tooth_action = SubResource("Resource_ft5ud")
+label = NodePath("Button/Label")
+
+[node name="Button" type="Button" parent="." unique_id=1363817835]
+layout_mode = 0
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+mouse_filter = 2
+
+[node name="ActivationGlow" type="Panel" parent="Button" unique_id=999405526]
+visible = false
+z_index = 1
+material = SubResource("Unshaded")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ActiveTooth")
+
+[node name="Sprite2D" type="TextureRect" parent="Button" unique_id=143459902]
+self_modulate = Color(0, 0.7166667, 1, 1)
+light_mask = 2
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 127.0
+offset_bottom = 127.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_nfvc0")
+
+[node name="Label" type="Label" parent="Button" unique_id=768060758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

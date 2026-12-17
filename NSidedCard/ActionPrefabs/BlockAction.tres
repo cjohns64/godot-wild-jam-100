@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockAction" format=3 uid="uid://djchls3lx01b8"]
+
+[ext_resource type="Script" uid="uid://d8b5xnis3nbf" path="res://Actions/BlockAction/BlockAction.gd" id="1_hgxt4"]
+
+[resource]
+script = ExtResource("1_hgxt4")
+block_amount = 6
+metadata/_custom_type_script = "uid://d8b5xnis3nbf"

@@ -3,6 +3,10 @@ class_name CardSector
 @export var sprite: TextureRect
 
 @export var tooth_action : AbstractAction
+@export var label: Label
+
+func _ready() -> void:
+	label.text = tooth_action.get_label_text()
 
 func set_activating(active: bool) -> void:
 	$Button/ActivationGlow.visible = active

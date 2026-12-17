@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bl8mcr4i1ka7n"]
+
+[ext_resource type="Texture2D" uid="uid://byi066vodmmk4" path="res://material/thumb_cog_texture.tres" id="1_6ydnn"]
+[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="2_g5ulm"]
+
+[node name="MediumGear_icon" type="Control" unique_id=1525401751]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=473565665]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_6ydnn")
+
+[node name="effect_icon" type="TextureRect" parent="." unique_id=1083236066]
+self_modulate = Color(0, 0.7166667, 1, 1)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 42.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("2_g5ulm")
+expand_mode = 1

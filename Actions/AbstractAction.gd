@@ -10,3 +10,7 @@ var target_array : Array = []
 func execute():
 	# Meant to be overridden
 	pass
+
+func get_label_text() -> String:
+	# Meant to be overridden
+	return ""
