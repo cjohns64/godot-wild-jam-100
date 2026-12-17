@@ -1,0 +1,124 @@
+extends Node
+class_name MusicManager
+
+
+@onready var loop_start: AudioStreamPlayer = $LoopStart
+@onready var loop_start_overlap: AudioStreamPlayer = $LoopStart_overlap
+@onready var loop_midgame: AudioStreamPlayer = $LoopMidgame
+@onready var loop_midgame_overlap: AudioStreamPlayer = $LoopMidgame_overlap
+@onready var battle_start: AudioStreamPlayer = $BattleStart
+@onready var win: AudioStreamPlayer = $Win
+@onready var loss: AudioStreamPlayer = $Loss
+
+# Verse/Bridge (Scores A-B, E-F): 25s:260ms
+# Chorus (Score C-D, G-H) 27s:790ms
+# I have my DAW clock set at 95 BPM.  Please note that this may differ.  I can alter the format if necessary
+#
+# Scores will have reverb, which programatically may be a little hard to work with, but the end result once timed
+# as expected is a WAV loop in which sections flow together with that little bit of overlap reverb so it all feels and sounds organic.
+#
+# Intro and Outro (Scores I-K) remain, as well as any requests to be fulfilled
+# Current composition:
+# BATTLE START: Score X
+# Immediate progression into A-D on a loop
+# Near-Win/Loss transitions to E-H on a loop
+# Win finishes loop with J, Loss with K
+
+@export var loop_pos:float = 52.52
+var is_start_loop:bool = true
+var is_midgame_loop:bool = false
+var is_fade_in:bool = false
+var is_fade_out:bool = false
+var local_volume:float = 1.0
+var update_volume:bool = false
+
+func _ready() -> void:
+	SignalBus.music_manager = self
+
+func _process(_delta: float) -> void:
+	if is_fade_in or is_fade_out:
+		return
+	if local_volume != SignalBus.global_volume:
+		local_volume = SignalBus.global_volume
+		update_volume = true
+	if is_start_loop:
+		play_loop()
+	elif is_midgame_loop:
+		play_midgame_loop()
+
+func _fade_out_stream(target_stream:AudioStreamPlayer, fade_out_delay:float=1.0) -> void:
+	is_fade_out = true
+	var tween:Tween = get_tree().create_tween()
+	tween.tween_method(_set_stream_volume.bind(target_stream), SignalBus.global_volume, 0.0, fade_out_delay)
+	tween.tween_callback(_fadeout_done.bind(target_stream))
+
+func _fade_in_stream(target_stream:AudioStreamPlayer, fade_in_delay:float=1.0) -> void:
+	is_fade_in = true
+	var tween:Tween = get_tree().create_tween()
+	tween.tween_method(_set_stream_volume.bind(target_stream), 0.0, SignalBus.global_volume, fade_in_delay)
+	tween.tween_callback(_fadein_done)
+
+func _set_stream_volume(volume:float, target_stream:AudioStreamPlayer) -> void:
+	target_stream.volume_linear = volume
+
+func _fadeout_done(stop_stream:AudioStreamPlayer) -> void:
+	is_fade_out = false
+	stop_stream.stop()
+
+func _fadein_done() -> void:
+	is_fade_in = false
+
+func play_loop() -> void:
+	loop_exchange(loop_start, loop_start_overlap, loop_pos)
+
+func play_midgame_loop() -> void:
+	if not is_midgame_loop:
+		is_midgame_loop = true
+		is_start_loop = false
+	if loop_start.playing or loop_start_overlap.playing:
+		# fade out loop start
+		# fade in at offset
+		var current:AudioStreamPlayer = loop_start if loop_start.playing else loop_start_overlap
+		_fade_out_stream(current)
+		loop_midgame.play(current.get_playback_position())
+		_fade_in_stream(loop_midgame)
+	else:
+		loop_exchange(loop_midgame, loop_midgame_overlap, loop_pos)
+
+func loop_exchange(primary_player:AudioStreamPlayer, overlap_player:AudioStreamPlayer, transition_position:float) -> void:
+	if primary_player.playing:
+		if update_volume:
+			primary_player.volume_linear = SignalBus.global_volume
+			update_volume = false
+		if primary_player.get_playback_position() > transition_position:
+			# fade out loop start
+			_fade_out_stream(primary_player)
+			overlap_player.play()
+			_fade_in_stream(overlap_player)
+	elif overlap_player.playing:
+		if update_volume:
+			overlap_player.volume_linear = SignalBus.global_volume
+			update_volume = false
+		if overlap_player.get_playback_position() > transition_position:
+			# fade out loop start overlap
+			_fade_out_stream(overlap_player)
+			primary_player.play()
+			_fade_in_stream(primary_player)
+	else:
+		primary_player.play()
+		_fade_in_stream(primary_player)
+
+func play_battle_start() -> void:
+	battle_start.play()
+
+func play_win() -> void:
+	win.play()
+
+func play_loss() -> void:
+	loss.play()
+
+func play_click() -> void:
+	pass
+
+func play_gear_effect() -> void:
+	pass

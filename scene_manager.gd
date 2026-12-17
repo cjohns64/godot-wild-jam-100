@@ -183,6 +183,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_end_turn_button_pressed() -> void:
+	SignalBus.music_manager.play_battle_start()
 	end_turn_button.disabled = true
 	toggle_motor()
 

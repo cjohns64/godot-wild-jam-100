@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="12_ueiaa"]
 [ext_resource type="Texture2D" uid="uid://bnpp66irvlysw" path="res://material/thumb_cog_large_texture.tres" id="13_opqoc"]
 [ext_resource type="Texture2D" uid="uid://byi066vodmmk4" path="res://material/thumb_cog_texture.tres" id="14_bpcsf"]
+[ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="14_mlphb"]
 [ext_resource type="Texture2D" uid="uid://b3gf6jseu7bb0" path="res://material/thumb_cog_small_texture.tres" id="15_3d2pr"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
@@ -226,6 +227,8 @@ texture_scale = 3.19
 height = 54.0
 
 [node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("12_daj04")]
+
+[node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("14_mlphb")]
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]

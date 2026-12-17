@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c87ujdjexgnw0"]
+
+[ext_resource type="Script" uid="uid://cka4joym1l5yy" path="res://Music/MusicManager.gd" id="1_i2cd0"]
+[ext_resource type="AudioStream" uid="uid://6d8o5ftwjyur" path="res://Music/ABCD - The Artifice of War.wav" id="2_fcqp3"]
+[ext_resource type="AudioStream" uid="uid://dowajwimn423j" path="res://Music/EFGH - The Artifice of War.wav" id="3_gk1wp"]
+[ext_resource type="AudioStream" uid="uid://bqx6wkh4byjl" path="res://Music/X (Intro) - The Artifice of War.mp3" id="4_abgr7"]
+[ext_resource type="AudioStream" uid="uid://brgp400bh8k3e" path="res://Music/J - The Artifice of War.mp3" id="5_hmwfa"]
+[ext_resource type="AudioStream" uid="uid://dgmiwq55ygffh" path="res://Music/K - The Artifice of War.wav" id="6_g3hw8"]
+
+[node name="MusicManager" type="Node" unique_id=1660007506]
+script = ExtResource("1_i2cd0")
+
+[node name="LoopStart" type="AudioStreamPlayer" parent="." unique_id=5015573]
+stream = ExtResource("2_fcqp3")
+
+[node name="LoopStart_overlap" type="AudioStreamPlayer" parent="." unique_id=1958587902]
+stream = ExtResource("2_fcqp3")
+
+[node name="LoopMidgame" type="AudioStreamPlayer" parent="." unique_id=705711797]
+stream = ExtResource("3_gk1wp")
+
+[node name="LoopMidgame_overlap" type="AudioStreamPlayer" parent="." unique_id=842692974]
+stream = ExtResource("3_gk1wp")
+
+[node name="BattleStart" type="AudioStreamPlayer" parent="." unique_id=1942577256]
+stream = ExtResource("4_abgr7")
+
+[node name="Win" type="AudioStreamPlayer" parent="." unique_id=761676923]
+stream = ExtResource("5_hmwfa")
+
+[node name="Loss" type="AudioStreamPlayer" parent="." unique_id=319397196]
+stream = ExtResource("6_g3hw8")

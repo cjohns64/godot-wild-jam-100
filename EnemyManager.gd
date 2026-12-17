@@ -21,6 +21,11 @@ func damage_me(damage_amount: float) -> void:
 	if debug:
 		print("	Enemy health before damage:", health)
 	health = maxi(0, health - damage)
+	
+	@warning_ignore("integer_division")
+	if health < max_health / 2:
+		SignalBus.music_manager.play_midgame_loop()
+		
 	health_changed.emit(health)
 	if debug:
 		print("	Enemy health after damage:", health)
@@ -31,3 +36,4 @@ func damage_me(damage_amount: float) -> void:
 func kill_me():
 	print("Enemy has died")
 	died.emit()
+	SignalBus.music_manager.play_win()

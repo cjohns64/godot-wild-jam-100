@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="2_7vrkn"]
 [ext_resource type="Script" uid="uid://cxfkehuvqbhae" path="res://MainMenu/main_menu.gd" id="3_fu7sn"]
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="3_jix8l"]
+[ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="5_glbon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7vrkn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -109,6 +110,39 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="MasterVolume" type="HBoxContainer" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer" unique_id=1629389848]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=339288393]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=428764755]
+layout_mode = 2
+text = "Volume: "
+
+[node name="HSlider" type="HSlider" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=982430093]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.1
+value = 50.0
+
+[node name="current_value" type="Label" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=1356098049]
+layout_mode = 2
+text = "--"
+
+[node name="percent_sign" type="Label" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=169360488]
+layout_mode = 2
+text = "%"
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume" unique_id=1373894538]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
 [node name="ClosePanelArea" type="HBoxContainer" parent="Control/SettingsPanel/VBoxContainer" unique_id=1339810203]
 layout_mode = 2
 
@@ -124,6 +158,7 @@ size_flags_horizontal = 3
 text = "Done"
 
 [node name="CreditsPanel" type="Panel" parent="Control" unique_id=1949138716]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
@@ -274,9 +309,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Done"
 
+[node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("5_glbon")]
+
 [connection signal="pressed" from="Control/Panel/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/SettingsButton" to="Control" method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/CreditsButton" to="Control" method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="Control/SettingsPanel/VBoxContainer/VBoxContainer/MasterVolume/HSlider" to="Control" method="_on_master_volume_slider_changed"]
 [connection signal="pressed" from="Control/SettingsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="Control" method="_on_close_settings_panel_button_pressed"]
 [connection signal="pressed" from="Control/CreditsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="Control" method="_on_close_credits_panel_button_pressed"]
