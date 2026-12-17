@@ -5,7 +5,7 @@ enum gear_class {Large, Medium, Small}
 # resource array for each side of the card
 @export var card_sector_res:Array[PackedScene]
 @export_range(1,100) var num_sides:int = 2
-@export var rotation_delay:float = 0.5
+var rotation_delay:float = 0.5
 @export var sector_offset_from_center:float = 150.0
 @export var gear_size:gear_class
 @export var type_name:String
@@ -34,6 +34,7 @@ func get_bag_icon() -> Control:
 	return icon
 
 func _ready() -> void:
+	self.rotation_delay = SignalBus.gear_rate
 	setup_card(num_sides)
 
 func clear_sectors() -> void:

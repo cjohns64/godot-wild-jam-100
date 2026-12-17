@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bc74g0dpb8vfn"]
 
-[ext_resource type="Script" path="res://Settings/settings_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://dmuce54p2ce01" path="res://Settings/settings_menu.gd" id="1_menu"]
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="2_theme"]
 
-[node name="SettingsMenu" type="ColorRect"]
+[node name="SettingsMenu" type="ColorRect" unique_id=447952129]
 z_index = 10
 anchors_preset = 15
 anchor_right = 1.0
@@ -141,6 +141,46 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 
+[node name="HSeparator" type="HSeparator" parent="SettingsPanel/VBoxContainer/VBoxContainer" unique_id=618319322]
+layout_mode = 2
+
+[node name="GameSpeed" type="HBoxContainer" parent="SettingsPanel/VBoxContainer/VBoxContainer" unique_id=1745852585]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=1537736511]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=1497376949]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "Game Speed: "
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=336137235]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 800.0
+step = 10.0
+value = 100.0
+
+[node name="current_value" type="Label" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=2012156262]
+layout_mode = 2
+text = "--"
+
+[node name="percent_sign" type="Label" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=1793496226]
+layout_mode = 2
+text = "%"
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed" unique_id=637622459]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
 [node name="ClosePanelArea" type="HBoxContainer" parent="SettingsPanel/VBoxContainer" unique_id=1339810203]
 layout_mode = 2
 
@@ -155,4 +195,5 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Done"
 
+[connection signal="value_changed" from="SettingsPanel/VBoxContainer/VBoxContainer/GameSpeed/HSlider" to="." method="_on_game_speed_slider_value_changed"]
 [connection signal="pressed" from="SettingsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="." method="close"]

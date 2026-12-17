@@ -4,6 +4,7 @@ const ACTIVATION_SECONDS := 0.05
 
 var gears: Array[NSidedCard] = []
 var is_resolving := false
+var gear_rate:float = 4.0
 var pending_teeth: Array[CardSector] = []
 var _paused_tweens: Array[Tween] = []
 var player_scene_manager:SceneManager

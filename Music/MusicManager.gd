@@ -90,19 +90,19 @@ func play_midgame_loop() -> void:
 		loop_exchange(loop_midgame, loop_midgame_overlap, loop_pos)
 
 func loop_exchange(primary_player:AudioStreamPlayer, overlap_player:AudioStreamPlayer, transition_position:float) -> void:
-	if primary_player.playing:
+	if primary_player.playing and not primary_player.stream_paused:
 		if primary_player.get_playback_position() > transition_position:
 			# fade out loop start
 			_fade_out_stream(primary_player)
 			overlap_player.play()
 			_fade_in_stream(overlap_player)
-	elif overlap_player.playing:
+	elif overlap_player.playing and not overlap_player.stream_paused:
 		if overlap_player.get_playback_position() > transition_position:
 			# fade out loop start overlap
 			_fade_out_stream(overlap_player)
 			primary_player.play()
 			_fade_in_stream(primary_player)
-	else:
+	elif not primary_player.stream_paused and not overlap_player.stream_paused:
 		primary_player.play()
 		_fade_in_stream(primary_player)
 
@@ -110,10 +110,19 @@ func play_battle_start() -> void:
 	battle_start.play()
 
 func play_win() -> void:
+	endgame_loop_volume_lower()
 	win.play()
 
 func play_loss() -> void:
+	endgame_loop_volume_lower()
 	loss.play()
+
+func endgame_loop_volume_lower() -> void:
+	var current:AudioStreamPlayer = loop_midgame if loop_midgame.playing else loop_midgame_overlap
+	current.stream_paused = true
+	await get_tree().create_timer(5).timeout
+	current.stream_paused = false
+	_fade_in_stream(current)
 
 func play_click() -> void:
 	pass
