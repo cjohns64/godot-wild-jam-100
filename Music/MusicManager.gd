@@ -9,6 +9,7 @@ class_name MusicManager
 @onready var battle_start: AudioStreamPlayer = $BattleStart
 @onready var win: AudioStreamPlayer = $Win
 @onready var loss: AudioStreamPlayer = $Loss
+@onready var loop_menu: AudioStreamPlayer = $LoopMenu
 
 # Verse/Bridge (Scores A-B, E-F): 25s:260ms
 # Chorus (Score C-D, G-H) 27s:790ms
@@ -25,6 +26,7 @@ class_name MusicManager
 # Win finishes loop with J, Loss with K
 
 @export var loop_pos:float = 52.52
+@export var is_main_menu:bool = false
 var is_start_loop:bool = true
 var is_midgame_loop:bool = false
 var is_fade_in:bool = false
@@ -34,8 +36,12 @@ var update_volume:bool = false
 
 func _ready() -> void:
 	SignalBus.music_manager = self
+	if is_main_menu:
+		loop_menu.play()
 
 func _process(_delta: float) -> void:
+	if is_main_menu:
+		return
 	if is_fade_in or is_fade_out:
 		return
 	if local_volume != SignalBus.global_volume:

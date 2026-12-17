@@ -310,6 +310,7 @@ size_flags_horizontal = 3
 text = "Done"
 
 [node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("5_glbon")]
+is_main_menu = true
 
 [connection signal="pressed" from="Control/Panel/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/SettingsButton" to="Control" method="_on_settings_button_pressed"]
