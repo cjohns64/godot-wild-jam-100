@@ -2,6 +2,8 @@ extends Control
 class_name SceneManager
 var DEBUG:bool = false
 
+enum TargetType {PLAYER, ENEMY}
+
 @export_category("Node Dependencies")
 @export var motor_slot:GearSlot
 @export var gear_slots:Array[GearSlot]

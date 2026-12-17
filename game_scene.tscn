@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://byi066vodmmk4" path="res://material/thumb_cog_texture.tres" id="14_bpcsf"]
 [ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="14_mlphb"]
 [ext_resource type="Texture2D" uid="uid://b3gf6jseu7bb0" path="res://material/thumb_cog_small_texture.tres" id="15_3d2pr"]
+[ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
 background_energy_multiplier = 0.0
@@ -87,6 +88,10 @@ horizontal_alignment = 1
 [node name="spacer2" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=494205869]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1419594654]
+layout_mode = 2
+text = "Settings"
 
 [node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer" unique_id=1682472281]
 clip_contents = true
@@ -231,6 +236,11 @@ layout_mode = 2
 text = "Enemy HP  100 / 100"
 horizontal_alignment = 1
 
+[node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("16_settings")]
+visible = false
+layout_mode = 1
+color = Color(0, 0, 0, 0.65)
+
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=952546756]
 position = Vector2(532.745, 187.74512)
 scale = Vector2(27.120983, 17.481485)
@@ -245,4 +255,5 @@ height = 54.0
 [node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("14_mlphb")]
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/SettingsButton" to="Control/SettingsMenu" method="open"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]

@@ -8,7 +8,10 @@ var pending_teeth: Array[CardSector] = []
 var _paused_tweens: Array[Tween] = []
 var player_scene_manager:SceneManager
 var music_manager:MusicManager
-var global_volume:float = 1.0
+# Session settings are linear levels, matching the sliders' 50% starting values.
+var global_volume:float = 0.5
+var music_volume:float = 0.5
+var sfx_volume:float = 0.5
 
 func subscribe_to_gears(chain: Array[GearSlot]) -> void:
 	for gear in gears:

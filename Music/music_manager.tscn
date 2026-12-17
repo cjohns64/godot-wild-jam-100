@@ -13,24 +13,32 @@ script = ExtResource("1_i2cd0")
 
 [node name="LoopStart" type="AudioStreamPlayer" parent="." unique_id=5015573]
 stream = ExtResource("2_fcqp3")
+bus = &"Music"
 
 [node name="LoopMenu" type="AudioStreamPlayer" parent="." unique_id=280979662]
 stream = ExtResource("3_fcqp3")
+bus = &"Music"
 
 [node name="LoopStart_overlap" type="AudioStreamPlayer" parent="." unique_id=1958587902]
 stream = ExtResource("2_fcqp3")
+bus = &"Music"
 
 [node name="LoopMidgame" type="AudioStreamPlayer" parent="." unique_id=705711797]
 stream = ExtResource("3_gk1wp")
+bus = &"Music"
 
 [node name="LoopMidgame_overlap" type="AudioStreamPlayer" parent="." unique_id=842692974]
 stream = ExtResource("3_gk1wp")
+bus = &"Music"
 
 [node name="BattleStart" type="AudioStreamPlayer" parent="." unique_id=1942577256]
 stream = ExtResource("4_abgr7")
+bus = &"Music"
 
 [node name="Win" type="AudioStreamPlayer" parent="." unique_id=761676923]
 stream = ExtResource("5_hmwfa")
+bus = &"Music"
 
 [node name="Loss" type="AudioStreamPlayer" parent="." unique_id=319397196]
 stream = ExtResource("6_g3hw8")
+bus = &"Music"

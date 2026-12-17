@@ -31,8 +31,6 @@ var is_start_loop:bool = true
 var is_midgame_loop:bool = false
 var is_fade_in:bool = false
 var is_fade_out:bool = false
-var local_volume:float = 1.0
-var update_volume:bool = false
 
 func _ready() -> void:
 	SignalBus.music_manager = self
@@ -44,9 +42,6 @@ func _process(_delta: float) -> void:
 		return
 	if is_fade_in or is_fade_out:
 		return
-	if local_volume != SignalBus.global_volume:
-		local_volume = SignalBus.global_volume
-		update_volume = true
 	if is_start_loop:
 		play_loop()
 	elif is_midgame_loop:
@@ -55,13 +50,13 @@ func _process(_delta: float) -> void:
 func _fade_out_stream(target_stream:AudioStreamPlayer, fade_out_delay:float=1.0) -> void:
 	is_fade_out = true
 	var tween:Tween = get_tree().create_tween()
-	tween.tween_method(_set_stream_volume.bind(target_stream), SignalBus.global_volume, 0.0, fade_out_delay)
+	tween.tween_method(_set_stream_volume.bind(target_stream), target_stream.volume_linear, 0.0, fade_out_delay)
 	tween.tween_callback(_fadeout_done.bind(target_stream))
 
 func _fade_in_stream(target_stream:AudioStreamPlayer, fade_in_delay:float=1.0) -> void:
 	is_fade_in = true
 	var tween:Tween = get_tree().create_tween()
-	tween.tween_method(_set_stream_volume.bind(target_stream), 0.0, SignalBus.global_volume, fade_in_delay)
+	tween.tween_method(_set_stream_volume.bind(target_stream), 0.0, 1.0, fade_in_delay)
 	tween.tween_callback(_fadein_done)
 
 func _set_stream_volume(volume:float, target_stream:AudioStreamPlayer) -> void:
@@ -93,18 +88,12 @@ func play_midgame_loop() -> void:
 
 func loop_exchange(primary_player:AudioStreamPlayer, overlap_player:AudioStreamPlayer, transition_position:float) -> void:
 	if primary_player.playing:
-		if update_volume:
-			primary_player.volume_linear = SignalBus.global_volume
-			update_volume = false
 		if primary_player.get_playback_position() > transition_position:
 			# fade out loop start
 			_fade_out_stream(primary_player)
 			overlap_player.play()
 			_fade_in_stream(overlap_player)
 	elif overlap_player.playing:
-		if update_volume:
-			overlap_player.volume_linear = SignalBus.global_volume
-			update_volume = false
 		if overlap_player.get_playback_position() > transition_position:
 			# fade out loop start overlap
 			_fade_out_stream(overlap_player)
