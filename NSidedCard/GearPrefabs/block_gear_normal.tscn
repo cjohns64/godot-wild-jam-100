@@ -17,6 +17,7 @@ card_sector_res = Array[PackedScene]([ExtResource("2_72ppp"), ExtResource("3_8pg
 num_sides = 3
 sector_offset_from_center = 100.0
 gear_size = 1
+type_name = "Block Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("5_8pgx6")
 

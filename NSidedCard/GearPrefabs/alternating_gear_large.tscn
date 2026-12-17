@@ -17,6 +17,7 @@ anchors_preset = 0
 script = ExtResource("1_krocr")
 card_sector_res = Array[PackedScene]([ExtResource("2_v3v2d"), ExtResource("3_n38sb"), ExtResource("3_5h31t"), ExtResource("5_lavfp"), ExtResource("4_n38sb")])
 num_sides = 5
+type_name = "Alternating Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("7_5h31t")
 

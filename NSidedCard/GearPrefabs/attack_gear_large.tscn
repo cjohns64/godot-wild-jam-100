@@ -15,6 +15,7 @@ anchors_preset = 0
 script = ExtResource("1_4hvn6")
 card_sector_res = Array[PackedScene]([ExtResource("2_o81do"), ExtResource("2_o81do"), ExtResource("3_1xv6x"), ExtResource("3_1xv6x"), ExtResource("4_llafb")])
 num_sides = 5
+type_name = "Attack Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("5_llafb")
 

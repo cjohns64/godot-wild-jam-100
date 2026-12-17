@@ -8,6 +8,7 @@ enum gear_class {Large, Medium, Small}
 @export var rotation_delay:float = 0.5
 @export var sector_offset_from_center:float = 150.0
 @export var gear_size:gear_class
+@export var type_name:String
 
 @export var background_image: TextureRect
 @export var _bag_icon: PackedScene
@@ -26,6 +27,8 @@ func get_bag_icon() -> Control:
 	var icon:Control = _bag_icon.instantiate()
 	var effect_icon:TextureRect = icon.find_child("effect_icon") as TextureRect
 	var base_effect_icon:TextureRect = self.find_child("overlay") as TextureRect
+	var icon_label:Label = icon.find_child("Label") as Label
+	icon_label.text = self.type_name
 	effect_icon.texture = base_effect_icon.texture
 	effect_icon.self_modulate = base_effect_icon.self_modulate
 	return icon

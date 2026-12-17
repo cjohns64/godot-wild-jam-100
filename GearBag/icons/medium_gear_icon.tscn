@@ -29,3 +29,14 @@ offset_bottom = 42.0
 mouse_filter = 2
 texture = ExtResource("2_g5ulm")
 expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=154856584]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 0
+offset_top = 43.0
+offset_right = 50.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 16
+text = "Name"
+horizontal_alignment = 1
+autowrap_mode = 2
