@@ -186,6 +186,7 @@ script = ExtResource("10_j5hk1")
 large_gear_bag = NodePath("Large Gears")
 medium_gear_bag = NodePath("Medium Gears")
 small_gear_bag = NodePath("Small Gears")
+base_gear_bag_item = ExtResource("12_ueiaa")
 
 [node name="Large Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1037838716]
 layout_mode = 2
@@ -198,10 +199,6 @@ layout_mode = 2
 [node name="AttackGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem" unique_id=904342287 instance=ExtResource("10_mlphb")]
 visible = false
 layout_mode = 0
-offset_left = -30.0
-offset_top = -58.0
-offset_right = -30.0
-offset_bottom = -58.0
 
 [node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=208683438 instance=ExtResource("12_ueiaa")]
 layout_mode = 2

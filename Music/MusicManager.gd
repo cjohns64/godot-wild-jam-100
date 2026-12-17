@@ -80,8 +80,11 @@ func play_midgame_loop() -> void:
 		# fade out loop start
 		# fade in at offset
 		var current:AudioStreamPlayer = loop_start if loop_start.playing else loop_start_overlap
-		_fade_out_stream(current)
-		loop_midgame.play(current.get_playback_position())
+		#_fade_out_stream(current)
+		var pos:float = current.get_playback_position()
+		current.stop()
+		print("midgame transition")
+		loop_midgame.play(pos)
 		_fade_in_stream(loop_midgame)
 	else:
 		loop_exchange(loop_midgame, loop_midgame_overlap, loop_pos)
