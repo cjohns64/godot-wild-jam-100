@@ -40,7 +40,7 @@ func _on_volume_changed(percent: float, bus: StringName, label: Label) -> void:
 
 
 func open() -> void:
-	previous_focus = get_viewport().gui_get_focus_owner()
+	#previous_focus = get_viewport().gui_get_focus_owner()
 	show()
 	opened.emit()
 	first_slider.grab_focus()
@@ -49,8 +49,8 @@ func open() -> void:
 func close() -> void:
 	hide()
 	closed.emit()
-	if is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree():
-		previous_focus.grab_focus()
+	#if is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree():
+		#previous_focus.grab_focus()
 
 
 func _input(event: InputEvent) -> void:

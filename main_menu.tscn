@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cxfkehuvqbhae" path="res://MainMenu/main_menu.gd" id="3_fu7sn"]
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="3_jix8l"]
 [ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="5_glbon"]
-[ext_resource type="PackedScene" path="res://Settings/settings_menu.tscn" id="16_settings"]
+[ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7vrkn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -89,7 +89,7 @@ size_flags_vertical = 3
 text = "Quit
 "
 
-[node name="SettingsMenu" parent="Control" instance=ExtResource("16_settings")]
+[node name="SettingsMenu" parent="Control" unique_id=796577336 instance=ExtResource("16_settings")]
 visible = false
 layout_mode = 1
 
@@ -250,8 +250,8 @@ is_main_menu = true
 
 [connection signal="pressed" from="Control/Panel/VBoxContainer/StartButton" to="Control" method="_on_start_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/SettingsButton" to="Control/SettingsMenu" method="open"]
-[connection signal="opened" from="Control/SettingsMenu" to="Control/Panel" method="hide"]
-[connection signal="closed" from="Control/SettingsMenu" to="Control/Panel" method="show"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/CreditsButton" to="Control" method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Control/Panel/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]
+[connection signal="closed" from="Control/SettingsMenu" to="Control/Panel" method="show"]
+[connection signal="opened" from="Control/SettingsMenu" to="Control/Panel" method="hide"]
 [connection signal="pressed" from="Control/CreditsPanel/VBoxContainer/ClosePanelArea/ClosePanelButton" to="Control" method="_on_close_credits_panel_button_pressed"]

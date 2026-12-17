@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dbeagx5dar2ug"]
 
 [ext_resource type="Script" uid="uid://b012y1franydb" path="res://Motor/motor_gear_small.gd" id="1_6frw8"]
-[ext_resource type="PackedScene" uid="uid://6n858hmsbt30" path="res://NSidedCard/card_sector.tscn" id="2_jcbku"]
+[ext_resource type="PackedScene" uid="uid://45jx0wte2a41" path="res://NSidedCard/ToothPrefabs/null_sector.tscn" id="2_6frw8"]
 [ext_resource type="Texture2D" uid="uid://c5guduqnavpec" path="res://material/cog_gear_small_texture.tres" id="3_1cn7a"]
 
 [node name="motor_gear_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_6frw8")
-card_sector_res = Array[PackedScene]([ExtResource("2_jcbku")])
+card_sector_res = Array[PackedScene]([ExtResource("2_6frw8")])
 num_sides = 1
 rotation_delay = 4.0
 sector_offset_from_center = 50.0
