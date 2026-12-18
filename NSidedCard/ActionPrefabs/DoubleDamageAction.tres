@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DoubleDamageAction" format=3 uid="uid://ywq0frcvquby"]
+
+[ext_resource type="Script" uid="uid://cseobygktrr6r" path="res://Actions/UniqueActions/DoubleDamageAction.gd" id="1_33254"]
+
+[resource]
+script = ExtResource("1_33254")
+metadata/_custom_type_script = "uid://cseobygktrr6r"

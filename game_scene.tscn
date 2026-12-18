@@ -16,7 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="12_ueiaa"]
 [ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/statikk_gear_normal.tscn" id="14_3d2pr"]
 [ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="14_mlphb"]
+[ext_resource type="PackedScene" uid="uid://daikgygtdln5l" path="res://NSidedCard/GearPrefabs/taunt_gear_normal.tscn" id="15_78j2m"]
+[ext_resource type="PackedScene" uid="uid://ysbeaq7houcl" path="res://NSidedCard/GearPrefabs/punishing_gear_small.tscn" id="16_na8jj"]
 [ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
+[ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="17_jv0we"]
 [ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/Enemy.tscn" id="17_opponent"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
@@ -236,12 +239,30 @@ layout_mode = 2
 [node name="StatikkGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem2" unique_id=134932234 instance=ExtResource("14_3d2pr")]
 layout_mode = 0
 
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1806641519 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+
+[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem3" unique_id=501795802 instance=ExtResource("15_78j2m")]
+layout_mode = 0
+
 [node name="Small Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=2084350324]
 visible = false
 layout_mode = 2
 script = ExtResource("10_miq82")
 gear_class = 2
 metadata/_tab_index = 2
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=1704187990 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+
+[node name="PunishingGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem2" unique_id=402271687 instance=ExtResource("16_na8jj")]
+layout_mode = 0
+
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=137568356 instance=ExtResource("12_ueiaa")]
+layout_mode = 2
+
+[node name="VolatileGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem3" unique_id=1366828018 instance=ExtResource("17_jv0we")]
+layout_mode = 0
 
 [node name="EnemyZone" parent="Control/HBoxContainer" unique_id=695290024 instance=ExtResource("17_opponent")]
 layout_mode = 2

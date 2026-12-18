@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GuardAction" format=3 uid="uid://dqj45vgje2hfa"]
+
+[ext_resource type="Script" uid="uid://c7unajc3eas1n" path="res://Actions/UniqueActions/GuardAction.gd" id="1_b0ghu"]
+
+[resource]
+script = ExtResource("1_b0ghu")
+metadata/_custom_type_script = "uid://c7unajc3eas1n"

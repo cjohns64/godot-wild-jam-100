@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StatikkAction" format=3 uid="uid://dpyldwkg7bnj8"]
+
+[ext_resource type="Script" uid="uid://c5xk03owadsao" path="res://Actions/UniqueActions/StatikkAction.gd" id="1_rr3a8"]
+
+[resource]
+script = ExtResource("1_rr3a8")
+metadata/_custom_type_script = "uid://c5xk03owadsao"

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ysbeaq7houcl"]
+
+[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_lbqd0"]
+[ext_resource type="PackedScene" uid="uid://dbo4tu42jdxkh" path="res://NSidedCard/ToothPrefabs/attack_15_sector.tscn" id="2_8cvxa"]
+[ext_resource type="Texture2D" uid="uid://c5guduqnavpec" path="res://material/cog_gear_small_texture.tres" id="3_8cvxa"]
+[ext_resource type="PackedScene" uid="uid://dl7h6qnkx7wb6" path="res://NSidedCard/ToothPrefabs/self_attack_3_sector.tscn" id="3_ytwhp"]
+[ext_resource type="PackedScene" uid="uid://dynj72wk41btx" path="res://GearBag/icons/small_gear_icon.tscn" id="4_e5511"]
+[ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="4_ytwhp"]
+[ext_resource type="Texture2D" uid="uid://dmdikimfeflow" path="res://images/tooth_icons/damage_01.svg" id="5_e5511"]
+
+[node name="PunishingGear_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_lbqd0")
+card_sector_res = Array[PackedScene]([ExtResource("2_8cvxa"), ExtResource("3_ytwhp")])
+sector_offset_from_center = 50.0
+gear_size = 2
+type_name = "Punishing Gear"
+background_image = NodePath("cog_gear")
+_bag_icon = ExtResource("4_e5511")
+
+[node name="cog_gear" type="TextureRect" parent="." unique_id=8779706]
+layout_mode = 0
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_8cvxa")
+
+[node name="overlay" type="TextureRect" parent="." unique_id=1908736568]
+self_modulate = Color(1, 0.81666666, 0, 1)
+light_mask = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.75
+offset_top = -80.75
+offset_right = 80.75
+offset_bottom = 80.75
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_e5511")
+
+[node name="drag_target" type="ColorRect" parent="." unique_id=481679888]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(210, 210)
+color = Color(1, 1, 1, 0)
+script = ExtResource("4_ytwhp")

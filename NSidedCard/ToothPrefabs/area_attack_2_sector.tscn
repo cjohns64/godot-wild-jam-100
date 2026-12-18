@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_5kpe0"]
 [ext_resource type="Script" uid="uid://bw6501g1oncsr" path="res://Actions/DamageAction/DamageAction.gd" id="2_5kpe0"]
-[ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="3_5kpe0"]
+[ext_resource type="Texture2D" uid="uid://bprgs8ag7ug4p" path="res://images/tooth_icons/damage_all_01.svg" id="3_5kpe0"]
 
 [sub_resource type="Resource" id="Resource_3d5i1"]
 script = ExtResource("2_5kpe0")
@@ -58,7 +58,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("ActiveTooth")
 
 [node name="Sprite2D" type="TextureRect" parent="Button" unique_id=143459902]
-self_modulate = Color(1, 0.81666666, 0, 1)
+self_modulate = Color(1, 0.2166667, 0, 1)
 light_mask = 2
 layout_mode = 0
 offset_left = -1.0

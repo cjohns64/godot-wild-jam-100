@@ -120,7 +120,7 @@ func play_loss() -> void:
 func endgame_loop_volume_lower() -> void:
 	var current:AudioStreamPlayer = loop_midgame if loop_midgame.playing else loop_midgame_overlap
 	current.stream_paused = true
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(3).timeout
 	current.stream_paused = false
 	_fade_in_stream(current)
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b30r2fmcm0mgw"]
 
 [ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_4mciq"]
-[ext_resource type="PackedScene" uid="uid://bomqjiyo0lq0t" path="res://NSidedCard/ToothPrefabs/area_attack_2_sector.tscn" id="2_a3v87"]
+[ext_resource type="PackedScene" uid="uid://bstkhjbb3ycrh" path="res://NSidedCard/ToothPrefabs/statikk_sector.tscn" id="2_a3v87"]
 [ext_resource type="PackedScene" uid="uid://ciwvb7nl3g3p6" path="res://NSidedCard/ToothPrefabs/attack_1_sector.tscn" id="3_4mciq"]
 [ext_resource type="PackedScene" uid="uid://bl8mcr4i1ka7n" path="res://GearBag/icons/medium_gear_icon.tscn" id="4_a3v87"]
 [ext_resource type="Texture2D" uid="uid://cmdfo8nd2s4fi" path="res://material/cog_gear_texture.tres" id="6_13mj1"]
