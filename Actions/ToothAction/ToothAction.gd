@@ -9,4 +9,6 @@ func execute() -> void:
 	for index in range(action_array.size() - 1, -1, -1):
 		var child := action_array[index]
 		if child != null:
-			ActionManager.push_action_top(child.duplicate())
+			var action: AbstractAction = child.duplicate()
+			action.source = source
+			ActionManager.push_action_top(action)

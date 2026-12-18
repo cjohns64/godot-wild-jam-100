@@ -22,6 +22,7 @@ var is_rotating:bool = false
 var angle_step:float = 360.0
 var last_rotaton_theta:float = 0.0
 var rotation_tween : Tween = null
+var action_source: Node = PlayerManager
 
 func get_bag_icon() -> Control:
 	var icon:Control = _bag_icon.instantiate()
@@ -91,9 +92,9 @@ func rotate_card_clockwise() -> void:
 func rotate_card_counter_clockwise() -> void:
 	rotate_card(false)
 
-func rotate_card(clockwise: bool, followers: Array[NSidedCard] = []) -> void:
+func rotate_card(clockwise: bool, followers: Array[NSidedCard] = [], parallel_chain: Array[NSidedCard] = []) -> void:
 	var step := TAU / num_sides
-	_rotate_by(step if clockwise else -step, followers)
+	_rotate_by(step if clockwise else -step, followers, parallel_chain)
 
 
 func chain_rotation(last_gear: NSidedCard) -> void:
@@ -108,9 +109,10 @@ func _chained_angle(previous: NSidedCard) -> float:
 	return -previous.last_rotaton_theta * previous.sector_offset_from_center / sector_offset_from_center
 
 
-func _rotate_by(theta: float, followers: Array[NSidedCard]) -> void:
+func _rotate_by(theta: float, followers: Array[NSidedCard], parallel_chain: Array[NSidedCard] = []) -> void:
 	var gears: Array[NSidedCard] = [self]
 	gears.append_array(followers)
+	gears.append_array(parallel_chain)
 	for gear in gears:
 		if gear.is_rotating:
 			return
@@ -122,7 +124,13 @@ func _rotate_by(theta: float, followers: Array[NSidedCard]) -> void:
 	for gear in gears:
 		gear.is_rotating = true
 		gear.rotation_tween = timeline
-		gear.last_rotaton_theta = theta if previous == null else gear._chained_angle(previous)
+		# A second motor starts a fresh ratio chain on the same timeline.
+		if gear == self:
+			gear.last_rotaton_theta = theta
+		elif not parallel_chain.is_empty() and gear == parallel_chain[0]:
+			gear.last_rotaton_theta = signf(theta) * TAU / gear.num_sides
+		else:
+			gear.last_rotaton_theta = gear._chained_angle(previous)
 		gear._collect_crossings(crossings)
 		previous = gear
 

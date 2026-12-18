@@ -7,20 +7,27 @@ enum TargetType {PLAYER, ENEMY}
 @export_category("Node Dependencies")
 @export var motor_slot:GearSlot
 @export var gear_slots:Array[GearSlot]
+@export var opponent_slots: Array[GearSlot]
 @export var large_gear_bag:GearBag
 @export var medium_gear_bag:GearBag
 @export var small_gear_bag:GearBag
 @export var enemy_health_label: Label
+@export var enemy_block_label: Label
+@export var player_health_label: Label
 @export var player_block_label: Label
 @export var end_turn_button: Button
+
+@export_category("Battle")
+@export_range(0, 100, 1, "or_greater") var enemy_starting_block := 0
 
 const MAIN_MENU = preload("res://main_menu.tscn")
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
 var gear_chain:Array[GearSlot] = []
 var belt_list:Array[Node] = []
 var motor_running := false
-var _enemy_defeated := false
+var _battle_over := false
 var _turn_gears: Array[NSidedCard] = []
+var _opponent_gears: Array[NSidedCard] = []
 var _stopped_turn: Tween
 
 
@@ -46,29 +53,50 @@ func on_gear_drop_from_bag(gear:NSidedCard) -> void:
 		small_gear_bag.remove_gear_item(gear)
 
 func _ready() -> void:
+	for slot in opponent_slots:
+		var gear := slot.get_gear()
+		gear.action_source = EnemyManager
+		_opponent_gears.append(gear)
+	if player_health_label != null:
+		PlayerManager.health_changed.connect(_update_player_health)
 	if player_block_label != null:
 		PlayerManager.block_changed.connect(_update_player_block)
-		_update_player_block(PlayerManager.block)
+	if enemy_block_label != null:
+		EnemyManager.block_changed.connect(_update_enemy_block)
 	if enemy_health_label != null:
 		EnemyManager.health_changed.connect(_update_enemy_health)
-		EnemyManager.died.connect(_on_enemy_died)
-		EnemyManager.reset_health()
+	PlayerManager.died.connect(_on_battle_ended)
+	EnemyManager.died.connect(_on_battle_ended)
+	PlayerManager.reset_health()
+	EnemyManager.reset_health(enemy_starting_block)
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)
 	SignalBus.player_scene_manager = self
+	generate_gear_chain()
+	SignalBus.subscribe_to_gears(gear_chain + opponent_slots)
+
+
+func _update_player_health(health: int) -> void:
+	player_health_label.text = "Player HP  %d / %d" % [health, PlayerManager.max_health]
+
 
 func _update_player_block(amount: int) -> void:
 	player_block_label.text = "Player Block  %d" % amount
+
+
+func _update_enemy_block(amount: int) -> void:
+	enemy_block_label.text = "Block  %d" % amount
 
 
 func _update_enemy_health(health: int) -> void:
 	enemy_health_label.text = "Enemy HP  %d / %d" % [health, EnemyManager.max_health]
 
 
-func _on_enemy_died() -> void:
-	_enemy_defeated = true
+func _on_battle_ended() -> void:
+	_battle_over = true
 	motor_running = false
 	SignalBus.pending_teeth.clear()
+	ActionManager.action_queue.clear()
 	_cancel_turn()
 
 
@@ -100,7 +128,7 @@ func generate_gear_chain() -> void:
 	gear_chain = active_gear_slots
 
 func toggle_motor() -> void:
-	if _enemy_defeated:
+	if _battle_over:
 		return
 	motor_running = not motor_running
 	if motor_running:
@@ -115,7 +143,7 @@ func toggle_motor() -> void:
 
 func _cancel_turn() -> void:
 	_stopped_turn = null
-	for gear in _turn_gears:
+	for gear in _turn_gears + _opponent_gears:
 		if is_instance_valid(gear) and gear.is_rotating:
 			if gear.rotation_tween != null and gear.rotation_tween.is_valid():
 				gear.rotation_tween.kill()
@@ -130,7 +158,7 @@ func _process(_delta: float) -> void:
 
 
 func motor_rotation(clockwise: bool) -> void:
-	if _enemy_defeated or SignalBus.is_resolving or ActionManager.is_active:
+	if _battle_over or SignalBus.is_resolving or ActionManager.is_active:
 		return
 	var motor := motor_slot.get_gear()
 	if motor == null or (motor.is_rotating and _stopped_turn == null):
@@ -151,7 +179,7 @@ func motor_rotation(clockwise: bool) -> void:
 		_cancel_turn()
 	if changed:
 		_prepare_chain(gears)
-	motor.rotate_card(clockwise, gears.slice(1))
+	motor.rotate_card(clockwise, gears.slice(1), _opponent_gears)
 
 func recalculate_gear_chain() -> void:
 	generate_gear_chain()
@@ -174,7 +202,7 @@ func _prepare_chain(gears: Array[NSidedCard]) -> void:
 		belt_connect(previous.get_parent(), gear.get_parent())
 		previous = gear
 
-	SignalBus.subscribe_to_gears(gear_chain)
+	SignalBus.subscribe_to_gears(gear_chain + opponent_slots)
 
 
 func _unhandled_input(event: InputEvent) -> void:

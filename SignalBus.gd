@@ -61,7 +61,10 @@ func handle_tooth_activated(tooth: CardSector) -> void:
 			continue
 		next_tooth.set_activating(true)
 		var flash := get_tree().create_timer(ACTIVATION_SECONDS)
-		ActionManager.push_action(next_tooth.tooth_action.duplicate())
+		var action: AbstractAction = next_tooth.tooth_action.duplicate()
+		var gear := next_tooth.get_parent() as NSidedCard
+		action.source = gear.action_source if gear != null else PlayerManager
+		ActionManager.push_action(action)
 		ActionManager.process_queue.call_deferred()
 		await ActionManager.queue_empty
 		if flash.time_left > 0.0:

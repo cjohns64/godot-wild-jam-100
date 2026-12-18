@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/statikk_gear_normal.tscn" id="14_3d2pr"]
 [ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="14_mlphb"]
 [ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
+[ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/Enemy.tscn" id="17_opponent"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
 background_energy_multiplier = 0.0
@@ -40,17 +41,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "player_block_label", "end_turn_button")]
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "opponent_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "enemy_block_label", "player_health_label", "player_block_label", "end_turn_button")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
 gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
+opponent_slots = [NodePath("../HBoxContainer/EnemyZone/Board/MotorGearSlot"), NodePath("../HBoxContainer/EnemyZone/Board/GearSlot")]
 large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gears")
 medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
 small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
-enemy_health_label = NodePath("../HBoxContainer/EnemyZone/EnemyHealth")
+enemy_health_label = NodePath("../HBoxContainer/EnemyZone/Stats/EnemyHealth")
+enemy_block_label = NodePath("../HBoxContainer/EnemyZone/Stats/EnemyBlock")
+player_health_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerHealth")
 player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerBlock")
 end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
+enemy_starting_block = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
 layout_mode = 1
@@ -74,6 +79,10 @@ text = "Exit To Menu"
 [node name="spacer" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1707650719]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="PlayerHealth" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1765616909]
+layout_mode = 2
+text = "Player HP  100 / 100"
 
 [node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1027344152]
 self_modulate = Color(1, 0.81666666, 0, 1)
@@ -234,16 +243,10 @@ script = ExtResource("10_miq82")
 gear_class = 2
 metadata/_tab_index = 2
 
-[node name="EnemyZone" type="PanelContainer" parent="Control/HBoxContainer" unique_id=695290024]
-custom_minimum_size = Vector2(500, 0)
+[node name="EnemyZone" parent="Control/HBoxContainer" unique_id=695290024 instance=ExtResource("17_opponent")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
-
-[node name="EnemyHealth" type="Label" parent="Control/HBoxContainer/EnemyZone" unique_id=1662548257]
-layout_mode = 2
-text = "Enemy HP  100 / 100"
-horizontal_alignment = 1
 
 [node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("16_settings")]
 visible = false

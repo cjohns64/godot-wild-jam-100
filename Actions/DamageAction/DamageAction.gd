@@ -6,8 +6,8 @@ class_name DamageAction
 
 func execute() -> void:
 	print("Damage %d (%s)" % [damage_amount, TargetType.find_key(targets)])
-	if targets in [TargetType.SINGLE, TargetType.ALL_ENEMIES, TargetType.ALL]:
-		EnemyManager.damage_me(damage_amount)
+	for target in combat_targets():
+		target.damage_me(damage_amount)
 
 func get_label_text() -> String:
 	return "%d" % [damage_amount]
