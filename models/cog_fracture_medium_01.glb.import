@@ -1,0 +1,280 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cp5mw6dh550ob"
+path="res://.godot/imported/cog_fracture_medium_01.glb-361c003789fe971909892957107ad4d2.scn"
+
+[deps]
+
+source_file="res://models/cog_fracture_medium_01.glb"
+dest_files=["res://.godot/imported/cog_fracture_medium_01.glb-361c003789fe971909892957107ad4d2.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"coge": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/Materials/coge.tres",
+"use_external/path": "uid://cj5lrnwxvdvib"
+}
+},
+"meshes": {
+"cog_fracture_medium_01_cog_solid_001_cell_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_001.res",
+"save_to_file/path": "uid://bgixpxijcs8nq"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_002.res",
+"save_to_file/path": "uid://majkor8x577e"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_003.res",
+"save_to_file/path": "uid://cn3pflrmjswhi"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_004.res",
+"save_to_file/path": "uid://8ibmdhe8kf7x"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_005.res",
+"save_to_file/path": "uid://dwg6yfd72ftdf"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_006.res",
+"save_to_file/path": "uid://cswouulrim0fw"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_007.res",
+"save_to_file/path": "uid://5on6bfmxjx4r"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_008": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_008.res",
+"save_to_file/path": "uid://d8x04xi5bv7y"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_009": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_009.res",
+"save_to_file/path": "uid://dwmmkv6lvfcsa"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_010": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_010.res",
+"save_to_file/path": "uid://hlpypstfmn4o"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_011": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_011.res",
+"save_to_file/path": "uid://b1nyr6xsbaqwd"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_012": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_012.res",
+"save_to_file/path": "uid://cyjcopmb4uquv"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_013": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_013.res",
+"save_to_file/path": "uid://ct2vgxu4qtdeh"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_014": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_014.res",
+"save_to_file/path": "uid://shfw2lapgrkp"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_015": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_015.res",
+"save_to_file/path": "uid://bo0whlkiwo2fq"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_016": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_016.res",
+"save_to_file/path": "uid://disaemrrrl4k8"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_017": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_017.res",
+"save_to_file/path": "uid://c5gr2mgnmvwyu"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_018": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_018.res",
+"save_to_file/path": "uid://corvth8kh50d8"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_019": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_019.res",
+"save_to_file/path": "uid://cantam0dikf4a"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_020": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_020.res",
+"save_to_file/path": "uid://d4at2qgr356h6"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_021": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_021.res",
+"save_to_file/path": "uid://cknemsi5gu7mt"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_022": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_022.res",
+"save_to_file/path": "uid://dygilysthtvt5"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_023": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_023.res",
+"save_to_file/path": "uid://de4qqfp6o0mt0"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_025": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_025.res",
+"save_to_file/path": "uid://dfus8rv2nx8mq"
+},
+"cog_fracture_medium_01_cog_solid_001_cell_026": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/cog_fracture/medium/cog_fracture_medium_01_cog_solid_001_cell_026.res",
+"save_to_file/path": "uid://dwuwactb0shx"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

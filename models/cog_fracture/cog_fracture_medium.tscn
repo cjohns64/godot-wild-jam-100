@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dn4jwag2f8ec8"]
+
+[ext_resource type="Script" uid="uid://bopo70f7ym7um" path="res://models/cog_fracture/cog_fracture_explode.gd" id="1_js3u2"]
+[ext_resource type="PackedScene" uid="uid://cp5mw6dh550ob" path="res://models/cog_fracture_medium_01.glb" id="2_4sqvb"]
+
+[node name="cog_fracture_medium" type="Node3D" unique_id=724031443]
+script = ExtResource("1_js3u2")
+
+[node name="cog_fracture_medium_01" parent="." unique_id=1821152234 instance=ExtResource("2_4sqvb")]

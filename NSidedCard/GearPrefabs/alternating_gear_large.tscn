@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://dkqweb1uxh4gv" path="res://GearBag/icons/large_gear_icon.tscn" id="7_5h31t"]
 [ext_resource type="Texture2D" uid="uid://cf3pa5ddywscw" path="res://images/tooth_icons/combo_01.svg" id="7_krocr"]
 [ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="8_weqah"]
+[ext_resource type="PackedScene" uid="uid://bg07vgivs780m" path="res://Effects/gear_explosion_animation_large.tscn" id="11_n38sb"]
 
-[node name="AlternatingGear_large" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+[node name="AlternatingGear_large" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_krocr")
@@ -20,6 +21,7 @@ num_sides = 5
 type_name = "Alternating Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("7_5h31t")
+explosion_animated_texture = NodePath("Gear_Explosion_Animation")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=993778338]
 layout_mode = 0
@@ -64,3 +66,13 @@ grow_vertical = 2
 pivot_offset = Vector2(210, 210)
 color = Color(1, 1, 1, 0)
 script = ExtResource("8_weqah")
+
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("11_n38sb")]
+visible = false
+layout_mode = 0
+offset_left = -1107.0
+offset_top = -1110.0
+offset_right = 1110.0
+offset_bottom = 1107.0
+pivot_offset = Vector2(1107, 1110)
+mouse_filter = 2

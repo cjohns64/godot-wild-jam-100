@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://bl8mcr4i1ka7n" path="res://GearBag/icons/medium_gear_icon.tscn" id="4_a3v87"]
 [ext_resource type="Texture2D" uid="uid://cmdfo8nd2s4fi" path="res://material/cog_gear_texture.tres" id="6_13mj1"]
 [ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="6_uk4gt"]
+[ext_resource type="PackedScene" uid="uid://r4qn4biukb8j" path="res://Effects/gear_explosion_animation_medium.tscn" id="8_4mciq"]
 [ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="8_bh48c"]
 
-[node name="StatikkGear_normal" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+[node name="StatikkGear_normal" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_4mciq")
@@ -19,6 +20,7 @@ gear_size = 1
 type_name = "Statikk Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("4_a3v87")
+explosion_animated_texture = NodePath("Gear_Explosion_Animation")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=1301675012]
 layout_mode = 0
@@ -63,3 +65,12 @@ grow_vertical = 2
 pivot_offset = Vector2(210, 210)
 color = Color(1, 1, 1, 0)
 script = ExtResource("8_bh48c")
+
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("8_4mciq")]
+visible = false
+layout_mode = 0
+offset_left = -1148.0
+offset_top = -1145.0
+offset_right = 1147.0
+offset_bottom = 1150.0
+pivot_offset = Vector2(1148, 1145)

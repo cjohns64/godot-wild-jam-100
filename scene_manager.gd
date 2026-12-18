@@ -16,6 +16,8 @@ enum TargetType {PLAYER, ENEMY}
 @export var player_health_label: Label
 @export var player_block_label: Label
 @export var end_turn_button: Button
+@export var victory_label: Label
+@export var defeat_label: Label
 
 @export_category("Battle")
 @export_range(0, 100, 1, "or_greater") var enemy_starting_block := 0
@@ -65,8 +67,8 @@ func _ready() -> void:
 		EnemyManager.block_changed.connect(_update_enemy_block)
 	if enemy_health_label != null:
 		EnemyManager.health_changed.connect(_update_enemy_health)
-	PlayerManager.died.connect(_on_battle_ended)
-	EnemyManager.died.connect(_on_battle_ended)
+	PlayerManager.died.connect(_on_battle_ended_loss)
+	EnemyManager.died.connect(_on_battle_ended_win)
 	PlayerManager.reset_health()
 	EnemyManager.reset_health(enemy_starting_block)
 	for s in gear_slots:
@@ -74,6 +76,8 @@ func _ready() -> void:
 	SignalBus.player_scene_manager = self
 	generate_gear_chain()
 	SignalBus.subscribe_to_gears(gear_chain + opponent_slots)
+	victory_label.hide()
+	defeat_label.hide()
 
 
 func _update_player_health(health: int) -> void:
@@ -91,6 +95,20 @@ func _update_enemy_block(amount: int) -> void:
 func _update_enemy_health(health: int) -> void:
 	enemy_health_label.text = "Enemy HP  %d / %d" % [health, EnemyManager.max_health]
 
+
+func _on_battle_ended_win() -> void:
+	_on_battle_ended()
+	victory_label.show()
+	for gear_slot in opponent_slots:
+		var gear:NSidedCard = gear_slot.get_gear()
+		if gear: gear.kill_gear()
+
+func _on_battle_ended_loss() -> void:
+	_on_battle_ended()
+	defeat_label.show()
+	for gear_slot in gear_slots:
+		var gear:NSidedCard = gear_slot.get_gear()
+		if gear: gear.kill_gear()
 
 func _on_battle_ended() -> void:
 	_battle_over = true

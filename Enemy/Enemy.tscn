@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="1_fkela"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="2_d2k2y"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="3_jd4ap"]
-[ext_resource type="PackedScene" uid="uid://brm74qdvlqxvg" path="res://NSidedCard/GearPrefabs/attack_gear_large.tscn" id="4_1ypri"]
+[ext_resource type="PackedScene" uid="uid://byn5n3oukju3y" path="res://NSidedCard/GearPrefabs/deathtoll_gear_large.tscn" id="4_fkela"]
 [ext_resource type="PackedScene" uid="uid://mqadm65xti6w" path="res://Belt/basic_belt.tscn" id="5_uxjip"]
 
 [node name="Opponent" type="PanelContainer" unique_id=1978157329]
@@ -47,7 +47,7 @@ layout_mode = 1
 offset_top = 90.0
 offset_bottom = 90.0
 
-[node name="AttackGear_large" parent="Board/GearSlot" unique_id=1712386987 instance=ExtResource("4_1ypri")]
+[node name="DeathtollGear_large" parent="Board/GearSlot" unique_id=12122888 instance=ExtResource("4_fkela")]
 layout_mode = 0
 
 [node name="Belt" parent="Board" unique_id=1648909206 instance=ExtResource("5_uxjip")]
@@ -66,3 +66,19 @@ grow_vertical = 2
 rotation = 1.5707964
 pivot_offset = Vector2(50, 50)
 offset_transform_enabled = false
+
+[node name="NameLabel" type="Label" parent="Board" unique_id=36558310]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Death-Toll"
+horizontal_alignment = 1

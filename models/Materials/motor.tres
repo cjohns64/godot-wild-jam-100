@@ -1,8 +1,11 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://hhxfbqk30gv3"]
 
+[ext_resource type="Texture2D" uid="uid://dpy26hh50g7fx" path="res://material/noise_texture_2d.tres" id="1_r0jt7"]
+
 [resource]
 resource_name = "motor"
 cull_mode = 2
 albedo_color = Color(0.22150859, 0.15512756, 0.10238598, 1)
+albedo_texture = ExtResource("1_r0jt7")
 metallic = 1.0
 roughness = 1.0999999

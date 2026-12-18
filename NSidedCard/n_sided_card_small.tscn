@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_8linx"]
 [ext_resource type="PackedScene" uid="uid://6n858hmsbt30" path="res://NSidedCard/card_sector.tscn" id="2_joak5"]
+[ext_resource type="PackedScene" uid="uid://dynj72wk41btx" path="res://GearBag/icons/small_gear_icon.tscn" id="3_5a8et"]
 [ext_resource type="Texture2D" uid="uid://c5guduqnavpec" path="res://material/cog_gear_small_texture.tres" id="3_8linx"]
 [ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="4_ko565"]
+[ext_resource type="PackedScene" uid="uid://4e17bvseth2t" path="res://Effects/gear_explosion_animation_small.tscn" id="5_joak5"]
 
-[node name="NSidedCard_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+[node name="NSidedCard_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_8linx")
@@ -13,6 +15,8 @@ card_sector_res = Array[PackedScene]([ExtResource("2_joak5")])
 sector_offset_from_center = 50.0
 gear_size = 2
 background_image = NodePath("cog_gear")
+_bag_icon = ExtResource("3_5a8et")
+explosion_animated_texture = NodePath("Gear_Explosion_Animation")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=8779706]
 layout_mode = 0
@@ -39,3 +43,12 @@ grow_vertical = 2
 pivot_offset = Vector2(210, 210)
 color = Color(1, 1, 1, 0)
 script = ExtResource("4_ko565")
+
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("5_joak5")]
+visible = false
+layout_mode = 0
+offset_left = -1085.0
+offset_top = -1087.0
+offset_right = 1084.0
+offset_bottom = 1082.0
+pivot_offset = Vector2(1085, 1087)

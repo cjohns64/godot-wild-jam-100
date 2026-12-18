@@ -1,7 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://bqn6oqt8kv5mo"]
 
+[ext_resource type="Texture2D" uid="uid://dpy26hh50g7fx" path="res://material/noise_texture_2d.tres" id="1_rehbo"]
+
 [resource]
 resource_name = "coge_bar"
 cull_mode = 2
 albedo_color = Color(0.22151026, 0.1627133, 0.12625177, 1)
+albedo_texture = ExtResource("1_rehbo")
 metallic = 1.0

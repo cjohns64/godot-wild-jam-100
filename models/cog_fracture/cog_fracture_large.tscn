@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bpqilfh0588nx"]
+
+[ext_resource type="PackedScene" uid="uid://b3t0td7jwpnds" path="res://models/cog_fracture_large_01.glb" id="1_rdtut"]
+[ext_resource type="Script" uid="uid://bopo70f7ym7um" path="res://models/cog_fracture/cog_fracture_explode.gd" id="1_t5hxb"]
+
+[node name="cog_fracture_large" type="Node3D" unique_id=1684249603]
+script = ExtResource("1_t5hxb")
+
+[node name="cog_fracture_large_01" parent="." unique_id=2081387875 instance=ExtResource("1_rdtut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23054877, 0)

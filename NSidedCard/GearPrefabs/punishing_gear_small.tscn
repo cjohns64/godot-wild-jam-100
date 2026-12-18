@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://dynj72wk41btx" path="res://GearBag/icons/small_gear_icon.tscn" id="4_e5511"]
 [ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="4_ytwhp"]
 [ext_resource type="Texture2D" uid="uid://dmdikimfeflow" path="res://images/tooth_icons/damage_01.svg" id="5_e5511"]
+[ext_resource type="PackedScene" uid="uid://4e17bvseth2t" path="res://Effects/gear_explosion_animation_small.tscn" id="8_e5511"]
 
-[node name="PunishingGear_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+[node name="PunishingGear_small" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_lbqd0")
@@ -18,6 +19,7 @@ gear_size = 2
 type_name = "Punishing Gear"
 background_image = NodePath("cog_gear")
 _bag_icon = ExtResource("4_e5511")
+explosion_animated_texture = NodePath("Gear_Explosion_Animation")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=8779706]
 layout_mode = 0
@@ -62,3 +64,12 @@ grow_vertical = 2
 pivot_offset = Vector2(210, 210)
 color = Color(1, 1, 1, 0)
 script = ExtResource("4_ytwhp")
+
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("8_e5511")]
+visible = false
+layout_mode = 0
+offset_left = -1085.0
+offset_top = -1087.0
+offset_right = 1084.0
+offset_bottom = 1082.0
+pivot_offset = Vector2(1085, 1087)

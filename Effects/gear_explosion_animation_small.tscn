@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://4e17bvseth2t"]
+
+[ext_resource type="Texture2D" uid="uid://4y7wb8npa6jm" path="res://images/gear_explosion/small/small_01.png" id="1_3dy44"]
+[ext_resource type="Texture2D" uid="uid://cncjdykc72qeh" path="res://images/gear_explosion/small/small_02.png" id="2_tmkfc"]
+[ext_resource type="Texture2D" uid="uid://cp5w76sskjcfd" path="res://images/gear_explosion/small/small_11.png" id="3_b8yd8"]
+[ext_resource type="Texture2D" uid="uid://co8ytp4tbuugo" path="res://images/gear_explosion/small/small_12.png" id="4_7mx7b"]
+[ext_resource type="Texture2D" uid="uid://x5ywsgcyt5xv" path="res://images/gear_explosion/small/small_13.png" id="5_tul6u"]
+[ext_resource type="Texture2D" uid="uid://jd2hbk00joxf" path="res://images/gear_explosion/small/small_14.png" id="6_lo3gm"]
+[ext_resource type="Texture2D" uid="uid://bwdokjs1jvgvv" path="res://images/gear_explosion/small/small_15.png" id="7_palko"]
+[ext_resource type="Texture2D" uid="uid://bv1ttqs13acp3" path="res://images/gear_explosion/small/small_16.png" id="8_ab5h0"]
+[ext_resource type="Texture2D" uid="uid://cew8og2gpd51b" path="res://images/gear_explosion/small/small_17.png" id="9_1k44o"]
+[ext_resource type="Texture2D" uid="uid://dg5y172xvwkwr" path="res://images/gear_explosion/small/small_18.png" id="10_02edy"]
+[ext_resource type="Texture2D" uid="uid://ck7txjcv8vw15" path="res://images/gear_explosion/small/small_19.png" id="11_7uqyk"]
+[ext_resource type="Texture2D" uid="uid://crujmtwh0bcj0" path="res://images/gear_explosion/small/small_20.png" id="12_f3cp0"]
+[ext_resource type="Texture2D" uid="uid://cld6dm8v52yhi" path="res://images/gear_explosion/small/small_03.png" id="13_07o85"]
+[ext_resource type="Texture2D" uid="uid://c12vtftx33x1q" path="res://images/gear_explosion/small/small_04.png" id="14_f4gea"]
+[ext_resource type="Texture2D" uid="uid://xhg3kcupebqm" path="res://images/gear_explosion/small/small_05.png" id="15_4xwt3"]
+[ext_resource type="Texture2D" uid="uid://c8c68nyoq11nk" path="res://images/gear_explosion/small/small_06.png" id="16_dlm3c"]
+[ext_resource type="Texture2D" uid="uid://clg3w0kp2jwix" path="res://images/gear_explosion/small/small_07.png" id="17_k6i1d"]
+[ext_resource type="Texture2D" uid="uid://b5kxthqkei5oa" path="res://images/gear_explosion/small/small_08.png" id="18_65laf"]
+[ext_resource type="Texture2D" uid="uid://8fdi0tfpo43h" path="res://images/gear_explosion/small/small_09.png" id="19_230f2"]
+[ext_resource type="Texture2D" uid="uid://damvdcoem5r1t" path="res://images/gear_explosion/small/small_10.png" id="20_w3pnk"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_cfq8k"]
+frames = 20
+one_shot = true
+frame_0/texture = ExtResource("1_3dy44")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("2_tmkfc")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("13_07o85")
+frame_2/duration = 0.1
+frame_3/texture = ExtResource("14_f4gea")
+frame_3/duration = 0.1
+frame_4/texture = ExtResource("15_4xwt3")
+frame_4/duration = 0.1
+frame_5/texture = ExtResource("16_dlm3c")
+frame_5/duration = 0.1
+frame_6/texture = ExtResource("17_k6i1d")
+frame_6/duration = 0.1
+frame_7/texture = ExtResource("18_65laf")
+frame_7/duration = 0.1
+frame_8/texture = ExtResource("19_230f2")
+frame_8/duration = 0.1
+frame_9/texture = ExtResource("20_w3pnk")
+frame_9/duration = 0.1
+frame_10/texture = ExtResource("3_b8yd8")
+frame_10/duration = 0.1
+frame_11/texture = ExtResource("4_7mx7b")
+frame_11/duration = 0.1
+frame_12/texture = ExtResource("5_tul6u")
+frame_12/duration = 0.1
+frame_13/texture = ExtResource("6_lo3gm")
+frame_13/duration = 0.1
+frame_14/texture = ExtResource("7_palko")
+frame_14/duration = 0.1
+frame_15/texture = ExtResource("8_ab5h0")
+frame_15/duration = 0.1
+frame_16/texture = ExtResource("9_1k44o")
+frame_16/duration = 0.1
+frame_17/texture = ExtResource("10_02edy")
+frame_17/duration = 0.1
+frame_18/texture = ExtResource("11_7uqyk")
+frame_18/duration = 0.1
+frame_19/texture = ExtResource("12_f3cp0")
+frame_19/duration = 0.1
+
+[node name="Gear_Explosion_Animation" type="TextureRect" unique_id=561940349]
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+pivot_offset = Vector2(256, 256)
+texture = SubResource("AnimatedTexture_cfq8k")

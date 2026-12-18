@@ -44,7 +44,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "opponent_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "enemy_block_label", "player_health_label", "player_block_label", "end_turn_button")]
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "opponent_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "enemy_block_label", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
@@ -58,6 +58,8 @@ enemy_block_label = NodePath("../HBoxContainer/EnemyZone/Stats/EnemyBlock")
 player_health_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerHealth")
 player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerBlock")
 end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
+victory_label = NodePath("../VictoryLabel")
+defeat_label = NodePath("../DefeatLabel")
 enemy_starting_block = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
@@ -163,6 +165,7 @@ offset_right = 123.0
 offset_bottom = 174.0
 
 [node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("5_udeyl")]
+visible = false
 layout_mode = 1
 offset_left = 367.0
 offset_top = -152.0
@@ -273,6 +276,40 @@ size_flags_stretch_ratio = 0.4
 visible = false
 layout_mode = 1
 color = Color(0, 0, 0, 0.65)
+
+[node name="VictoryLabel" type="Label" parent="Control" unique_id=324263348]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 200
+text = "Victory"
+
+[node name="DefeatLabel" type="Label" parent="Control" unique_id=1042875684]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 200
+text = "Defeat"
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=952546756]
 position = Vector2(532.745, 187.74512)

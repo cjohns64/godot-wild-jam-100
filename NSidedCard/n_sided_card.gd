@@ -12,6 +12,7 @@ var rotation_delay:float = 0.5
 
 @export var background_image: TextureRect
 @export var _bag_icon: PackedScene
+@export var explosion_animated_texture: TextureRect
 
 signal tooth_activated(tooth : CardSector)
 
@@ -188,3 +189,15 @@ func reset_rotation() -> void:
 	rotation_tween = null
 	if DEBUG:
 		print(rad_to_deg(rotation))
+
+func kill_gear() -> void:
+	if not explosion_animated_texture: return
+	background_image.hide()
+	var overlay:Control = find_child("overlay", false)
+	if overlay: overlay.hide()
+	explosion_animated_texture.show()
+	var anim_tex: AnimatedTexture = explosion_animated_texture.texture
+	anim_tex.current_frame = 0
+	await get_tree().create_timer(3).timeout
+	get_parent().has_gear = false
+	self.queue_free()

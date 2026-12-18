@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cgo77wcmcolsw"]
+
+[node name="Node3D" type="Node3D" unique_id=520029397]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=492793233]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 2.165
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=508090301]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, 0)
+projection = 1
+size = 1.963

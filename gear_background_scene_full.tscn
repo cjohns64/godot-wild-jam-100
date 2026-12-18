@@ -67,3 +67,7 @@ light_color = Color(0.83869755, 0.6265725, 0.42753068, 1)
 [node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1035542003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4581013, 1.9630239, -0.8434603)
 light_color = Color(0.83869755, 0.6265725, 0.42753068, 1)
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=1655068122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8826797, 0.77853775, -0.84345984)
+light_color = Color(0.2584, 0.33135998, 0.38, 1)

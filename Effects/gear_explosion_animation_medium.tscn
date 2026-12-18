@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://r4qn4biukb8j"]
+
+[ext_resource type="Texture2D" uid="uid://b50i2rb5g0svu" path="res://Effects/medium_gear/medium_gear_explosion_animated_texture.tres" id="1_pse68"]
+
+[node name="Gear_Explosion_Animation" type="TextureRect" unique_id=561940349]
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+pivot_offset = Vector2(256, 256)
+texture = ExtResource("1_pse68")
