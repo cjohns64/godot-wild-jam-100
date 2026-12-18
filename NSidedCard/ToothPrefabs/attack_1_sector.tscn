@@ -65,7 +65,7 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "On Activate: 1 Damage to Enemy"
 texture = ExtResource("3_3jgit")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]

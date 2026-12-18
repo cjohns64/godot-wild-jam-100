@@ -56,6 +56,7 @@ func setup_card(num_sectors:int) -> void:
 		sector_list[i] = sector
 		sector.rotation = sector.rotation - angle
 		self.add_child(sector)
+		sector.gear = self
 		var loc:Vector2 = Vector2(sector_offset_from_center*sin(angle), sector_offset_from_center*cos(angle))
 		sector.position = loc
 

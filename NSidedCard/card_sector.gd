@@ -4,6 +4,7 @@ class_name CardSector
 
 @export var tooth_action : AbstractAction
 @export var label: Label
+var gear:NSidedCard
 
 func _ready() -> void:
 	label.text = tooth_action.get_label_text()

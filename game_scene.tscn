@@ -60,7 +60,8 @@ player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/Play
 end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
 victory_label = NodePath("../VictoryLabel")
 defeat_label = NodePath("../DefeatLabel")
-enemy_starting_block = 4
+enemy_starting_block = 10
+enemy_starting_health = 200
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
 layout_mode = 1

@@ -20,16 +20,19 @@ func reset_health(starting_block: int = 0) -> void:
 	health_changed.emit(health)
 
 
-func damage_me(damage_amount: float) -> void:
+func damage_me(damage_amount: float, bypass_block:bool=false) -> void:
 	var damage := floori(damage_amount)
 	if health <= 0 or damage <= 0:
 		return
 
 	var absorbed := mini(block, damage)
-	if absorbed > 0:
-		block -= absorbed
-	if absorbed == damage:
-		return
+	if bypass_block:
+		absorbed = 0
+	else:
+		if absorbed > 0:
+			block -= absorbed
+		if absorbed == damage:
+			return
 
 	var previous := health
 	health = maxi(0, health - (damage - absorbed))

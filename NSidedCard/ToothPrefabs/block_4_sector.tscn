@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_qbmlj"]
 [ext_resource type="Script" uid="uid://d8b5xnis3nbf" path="res://Actions/BlockAction/BlockAction.gd" id="2_qbmlj"]
 [ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_qbmlj"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="4_iosrp"]
 
 [sub_resource type="Resource" id="Resource_iosrp"]
 script = ExtResource("2_qbmlj")
@@ -66,8 +67,9 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "On Activate: Add 4 Block to Self"
 texture = ExtResource("3_qbmlj")
+script = ExtResource("4_iosrp")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1

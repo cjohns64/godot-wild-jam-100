@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6n858hmsbt30"]
 
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_xotls"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="3_2mlsh"]
 [ext_resource type="Texture2D" uid="uid://cf3pa5ddywscw" path="res://images/tooth_icons/combo_01.svg" id="3_7e8q3"]
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]
@@ -23,7 +24,8 @@ shadow_size = 28
 [node name="CardSector" type="Control" unique_id=1253590813 node_paths=PackedStringArray("sprite", "label")]
 layout_mode = 3
 anchors_preset = 0
-mouse_filter = 2
+tooltip_text = "Card sector tooltip"
+mouse_filter = 1
 script = ExtResource("1_xotls")
 sprite = NodePath("Button/Sprite2D")
 label = NodePath("Button/Label")
@@ -60,6 +62,7 @@ offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("3_7e8q3")
+script = ExtResource("3_2mlsh")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_r65gm"]
 [ext_resource type="Script" uid="uid://cseobygktrr6r" path="res://Actions/UniqueActions/DoubleDamageAction.gd" id="2_fpw83"]
 [ext_resource type="Texture2D" uid="uid://baew1srnw38ga" path="res://images/tooth_icons/reduction_01.svg" id="3_ppvv3"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="4_fpw83"]
 
 [sub_resource type="Resource" id="Resource_8y5cv"]
 script = ExtResource("2_fpw83")
@@ -65,8 +66,9 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "On Activate: The next Hit deals Double damage to Self"
 texture = ExtResource("3_ppvv3")
+script = ExtResource("4_fpw83")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1

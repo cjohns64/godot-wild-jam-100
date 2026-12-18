@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_t4pwx"]
 [ext_resource type="Script" uid="uid://d8b5xnis3nbf" path="res://Actions/BlockAction/BlockAction.gd" id="2_8bx5d"]
 [ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_t4pwx"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="4_8bx5d"]
 
 [sub_resource type="Resource" id="Resource_iosrp"]
 script = ExtResource("2_8bx5d")
@@ -64,8 +65,9 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "Does nothing, but still takes space"
 texture = ExtResource("3_t4pwx")
+script = ExtResource("4_8bx5d")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1

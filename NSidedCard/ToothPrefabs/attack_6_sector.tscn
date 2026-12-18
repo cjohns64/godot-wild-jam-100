@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_wkxk1"]
 [ext_resource type="Script" uid="uid://bw6501g1oncsr" path="res://Actions/DamageAction/DamageAction.gd" id="2_4n0t8"]
 [ext_resource type="Texture2D" uid="uid://dmdikimfeflow" path="res://images/tooth_icons/damage_01.svg" id="3_4n0t8"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="4_r47ki"]
 
 [sub_resource type="Resource" id="Resource_r47ki"]
 script = ExtResource("2_4n0t8")
@@ -65,8 +66,9 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "On Activate: 6 Damage to Enemy"
 texture = ExtResource("3_4n0t8")
+script = ExtResource("4_r47ki")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1

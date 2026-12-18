@@ -21,6 +21,7 @@ enum TargetType {PLAYER, ENEMY}
 
 @export_category("Battle")
 @export_range(0, 100, 1, "or_greater") var enemy_starting_block := 0
+@export_range(0, 100, 1, "or_greater") var enemy_starting_health := 100
 
 const MAIN_MENU = preload("res://main_menu.tscn")
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
@@ -70,6 +71,7 @@ func _ready() -> void:
 	PlayerManager.died.connect(_on_battle_ended_loss)
 	EnemyManager.died.connect(_on_battle_ended_win)
 	PlayerManager.reset_health()
+	EnemyManager.max_health = enemy_starting_health
 	EnemyManager.reset_health(enemy_starting_block)
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mxg8xbxdh20h" path="res://NSidedCard/card_sector.gd" id="1_msvl2"]
 [ext_resource type="Resource" uid="uid://dpyldwkg7bnj8" path="res://NSidedCard/ActionPrefabs/StatikkAction.tres" id="2_msvl2"]
 [ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="3_2magg"]
+[ext_resource type="Script" uid="uid://i3aq7p306fv6" path="res://NSidedCard/sector_drag_fix.gd" id="4_h1p1e"]
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]
 light_mode = 1
@@ -60,8 +61,9 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 2
+tooltip_text = "On Activate: The next Attack ignores Enemy block"
 texture = ExtResource("3_2magg")
+script = ExtResource("4_h1p1e")
 
 [node name="Label" type="Label" parent="Button" unique_id=768060758]
 layout_mode = 1
