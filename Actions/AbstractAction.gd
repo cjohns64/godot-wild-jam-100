@@ -3,11 +3,11 @@ class_name AbstractAction
 
 enum TargetType {SINGLE, ALL, ALL_ENEMIES, SELF, NONE}
 @export var targets : TargetType
-var source = null
+var source:Combatant = null
 var target_array : Array = []
 
 
-func combat_targets() -> Array:
+func combat_targets() -> Array[Combatant]:
 	# player is default
 	var actor = source if source != null else PlayerManager
 	var opponent = PlayerManager if actor == EnemyManager else EnemyManager

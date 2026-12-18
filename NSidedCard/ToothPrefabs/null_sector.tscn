@@ -7,6 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_iosrp"]
 script = ExtResource("2_8bx5d")
+targets = 3
 metadata/_custom_type_script = "uid://d8b5xnis3nbf"
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]

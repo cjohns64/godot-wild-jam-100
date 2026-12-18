@@ -10,4 +10,8 @@ func execute() -> void:
 		target.block += block_amount
 
 func get_label_text() -> String:
-	return "%d" % [block_amount]
+	var bonus:int = 0
+	for target in combat_targets():
+		bonus = target.bonus_block
+		break
+	return "%d" % [block_amount + bonus]

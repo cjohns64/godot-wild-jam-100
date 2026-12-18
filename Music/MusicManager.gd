@@ -1,7 +1,7 @@
 extends Node
 class_name MusicManager
 
-
+enum GearSFX {Grinding, Explode, Move, HalfDamage, DoubleDamage, IgnoreDamage, PierceDamage}
 @onready var loop_start: AudioStreamPlayer = $LoopStart
 @onready var loop_start_overlap: AudioStreamPlayer = $LoopStart_overlap
 @onready var loop_midgame: AudioStreamPlayer = $LoopMidgame
@@ -127,5 +127,19 @@ func endgame_loop_volume_lower() -> void:
 func play_click() -> void:
 	pass
 
-func play_gear_effect() -> void:
-	pass
+func play_gear_effect(sfx_type:GearSFX) -> void:
+	match  sfx_type:
+		GearSFX.Grinding:
+			pass
+		GearSFX.Explode:
+			pass
+		GearSFX.Move:
+			pass
+		GearSFX.HalfDamage:
+			pass
+		GearSFX.DoubleDamage:
+			pass
+		GearSFX.IgnoreDamage:
+			pass
+		GearSFX.PierceDamage:
+			pass

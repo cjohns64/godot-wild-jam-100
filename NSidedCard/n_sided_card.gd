@@ -45,6 +45,10 @@ func clear_sectors() -> void:
 	sector_list.clear()
 	dead_teeth.clear()
 
+func update_sector_labels() -> void:
+	for sk in sector_list.keys():
+		sector_list[sk].update_label()
+
 func setup_card(num_sectors:int) -> void:
 	clear_sectors()
 	num_sides = num_sectors # in _ready() num_sides is num_sectors, but this allows num_sides to change if setup_card is called later

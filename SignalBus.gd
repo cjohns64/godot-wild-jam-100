@@ -76,3 +76,6 @@ func handle_tooth_activated(tooth: CardSector) -> void:
 
 func on_gear_moved() -> void:
 	player_scene_manager.recalculate_gear_chain()
+
+func on_gear_stat_change() -> void:
+	player_scene_manager.update_all_bonus_on_labels() # also updates enemey labels

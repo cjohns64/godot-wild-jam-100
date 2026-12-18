@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="HalveDamageAction" format=3 uid="uid://bj4kb6uxupnx4"]
-
-[ext_resource type="Script" uid="uid://dy51uwddpm0qa" path="res://Actions/UniqueActions/HalveDamageAction.gd" id="1_7rw46"]
-
-[resource]
-script = ExtResource("1_7rw46")
-metadata/_custom_type_script = "uid://dy51uwddpm0qa"

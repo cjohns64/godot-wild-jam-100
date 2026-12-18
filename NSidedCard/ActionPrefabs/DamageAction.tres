@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="DamageAction" format=3 uid="uid://52p0dyhkmys7"]
-
-[ext_resource type="Script" uid="uid://bw6501g1oncsr" path="res://Actions/DamageAction/DamageAction.gd" id="1_a2vdr"]
-
-[resource]
-script = ExtResource("1_a2vdr")
-damage_amount = 1
-metadata/_custom_type_script = "uid://bw6501g1oncsr"

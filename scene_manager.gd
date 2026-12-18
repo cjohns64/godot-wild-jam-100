@@ -237,6 +237,14 @@ func _on_end_turn_button_pressed() -> void:
 	end_turn_button.disabled = true
 	toggle_motor()
 
+func update_all_bonus_on_labels():
+	for gear_slot in gear_slots:
+		var gear:NSidedCard = gear_slot.get_gear()
+		if gear: gear.update_sector_labels()
+	for gear_slot in opponent_slots:
+		var gear:NSidedCard = gear_slot.get_gear()
+		if gear: gear.update_sector_labels()
+		
 
 func _on_exit_button_pressed() -> void:
 	get_tree().change_scene_to_packed(MAIN_MENU)

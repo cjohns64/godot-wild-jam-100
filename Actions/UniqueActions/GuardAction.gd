@@ -3,7 +3,5 @@ class_name GuardAction
 
 
 func execute():
-	for action in ActionManager.action_queue:
-		if action is DamageAction:
-			action.damage_amount = 0
-			return
+	for target in combat_targets():
+		target.ignore_next_hit = true

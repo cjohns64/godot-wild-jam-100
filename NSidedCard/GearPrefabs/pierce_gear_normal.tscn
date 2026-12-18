@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://b30r2fmcm0mgw"]
 
-[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_4mciq"]
-[ext_resource type="PackedScene" uid="uid://bstkhjbb3ycrh" path="res://NSidedCard/ToothPrefabs/statikk_sector.tscn" id="2_a3v87"]
-[ext_resource type="PackedScene" uid="uid://ciwvb7nl3g3p6" path="res://NSidedCard/ToothPrefabs/attack_1_sector.tscn" id="3_4mciq"]
-[ext_resource type="PackedScene" uid="uid://bl8mcr4i1ka7n" path="res://GearBag/icons/medium_gear_icon.tscn" id="4_a3v87"]
-[ext_resource type="Texture2D" uid="uid://cmdfo8nd2s4fi" path="res://material/cog_gear_texture.tres" id="6_13mj1"]
-[ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="6_uk4gt"]
-[ext_resource type="PackedScene" uid="uid://r4qn4biukb8j" path="res://Effects/gear_explosion_animation_medium.tscn" id="8_4mciq"]
-[ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="8_bh48c"]
+[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_tp3hu"]
+[ext_resource type="PackedScene" uid="uid://bstkhjbb3ycrh" path="res://NSidedCard/ToothPrefabs/pierce_sector.tscn" id="2_45wk4"]
+[ext_resource type="PackedScene" uid="uid://ciwvb7nl3g3p6" path="res://NSidedCard/ToothPrefabs/attack_1_sector.tscn" id="3_3oqja"]
+[ext_resource type="PackedScene" uid="uid://bl8mcr4i1ka7n" path="res://GearBag/icons/medium_gear_icon.tscn" id="4_70r3e"]
+[ext_resource type="Texture2D" uid="uid://cmdfo8nd2s4fi" path="res://material/cog_gear_texture.tres" id="5_r862m"]
+[ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="6_ym38w"]
+[ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="7_37cvx"]
+[ext_resource type="PackedScene" uid="uid://r4qn4biukb8j" path="res://Effects/gear_explosion_animation_medium.tscn" id="8_ogf5m"]
 
 [node name="StatikkGear_normal" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_4mciq")
-card_sector_res = Array[PackedScene]([ExtResource("2_a3v87"), ExtResource("3_4mciq"), ExtResource("3_4mciq")])
+script = ExtResource("1_tp3hu")
+card_sector_res = Array[PackedScene]([ExtResource("2_45wk4"), ExtResource("3_3oqja"), ExtResource("3_3oqja")])
 num_sides = 3
 sector_offset_from_center = 100.0
 gear_size = 1
 type_name = "Piercing Gear"
 background_image = NodePath("cog_gear")
-_bag_icon = ExtResource("4_a3v87")
+_bag_icon = ExtResource("4_70r3e")
 explosion_animated_texture = NodePath("Gear_Explosion_Animation")
 
 [node name="cog_gear" type="TextureRect" parent="." unique_id=1301675012]
@@ -29,7 +29,7 @@ offset_top = -270.0
 offset_right = 270.0
 offset_bottom = 270.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("6_13mj1")
+texture = ExtResource("5_r862m")
 
 [node name="overlay" type="TextureRect" parent="." unique_id=1219047677]
 self_modulate = Color(1, 0.81666666, 0, 1)
@@ -47,7 +47,7 @@ offset_bottom = 80.75
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("6_uk4gt")
+texture = ExtResource("6_ym38w")
 
 [node name="drag_target" type="ColorRect" parent="." unique_id=481679888]
 layout_mode = 1
@@ -64,9 +64,9 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(210, 210)
 color = Color(1, 1, 1, 0)
-script = ExtResource("8_bh48c")
+script = ExtResource("7_37cvx")
 
-[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("8_4mciq")]
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("8_ogf5m")]
 visible = false
 layout_mode = 0
 offset_left = -1148.0

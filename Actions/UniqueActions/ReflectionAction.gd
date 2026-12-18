@@ -1,5 +1,5 @@
 extends AbstractAction
-class_name GearStatUpAction
+class_name ReflectionAction
 
 
 func execute():
