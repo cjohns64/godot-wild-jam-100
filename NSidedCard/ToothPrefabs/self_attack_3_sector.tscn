@@ -67,7 +67,7 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "On Activate: Does 3 Damage to Self"
+tooltip_text = "On Activate: Does 3 Damage to Your gears"
 texture = ExtResource("3_w1phr")
 script = ExtResource("4_gy23u")
 

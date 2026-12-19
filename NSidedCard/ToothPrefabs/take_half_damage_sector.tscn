@@ -66,7 +66,7 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "On Activate: The next Hit deals Half damage to Self"
+tooltip_text = "On Activate: The next Hit deals Half damage to Your gears"
 texture = ExtResource("3_yjwgw")
 script = ExtResource("4_70skd")
 

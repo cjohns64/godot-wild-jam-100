@@ -67,7 +67,7 @@ offset_top = -1.0
 offset_right = 127.0
 offset_bottom = 127.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "On Activate: Add 4 Block to Self"
+tooltip_text = "On Activate: Increase Block by 4"
 texture = ExtResource("3_qbmlj")
 script = ExtResource("4_iosrp")
 
