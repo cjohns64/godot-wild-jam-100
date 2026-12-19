@@ -46,24 +46,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "opponent_slots", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "enemy_health_label", "enemy_block_label", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "enemy_config", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
 gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
-opponent_slots = [NodePath("../HBoxContainer/EnemyZone/Board/MotorGearSlot"), NodePath("../HBoxContainer/EnemyZone/Board/GearSlot")]
+enemy_config = NodePath("../HBoxContainer/EnemyZone")
 large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gears")
 medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
 small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
-enemy_health_label = NodePath("../HBoxContainer/EnemyZone/Stats/EnemyHealth")
-enemy_block_label = NodePath("../HBoxContainer/EnemyZone/Stats/EnemyBlock")
 player_health_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerHealth")
 player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerBlock")
 end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
 victory_label = NodePath("../VictoryLabel")
 defeat_label = NodePath("../DefeatLabel")
-enemy_starting_block = 10
-enemy_starting_health = 200
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
 layout_mode = 1

@@ -61,6 +61,7 @@ func setup_card(num_sectors:int) -> void:
 		sector.rotation = sector.rotation - angle
 		self.add_child(sector)
 		sector.gear = self
+		sector.tooth_action.source = action_source
 		var loc:Vector2 = Vector2(sector_offset_from_center*sin(angle), sector_offset_from_center*cos(angle))
 		sector.position = loc
 
@@ -200,6 +201,8 @@ func kill_gear() -> void:
 	background_image.hide()
 	var overlay:Control = find_child("overlay", false)
 	if overlay: overlay.hide()
+	for sk in sector_list.keys():
+		sector_list[sk].hide()
 	explosion_animated_texture.show()
 	var anim_tex: AnimatedTexture = explosion_animated_texture.texture
 	anim_tex.current_frame = 0

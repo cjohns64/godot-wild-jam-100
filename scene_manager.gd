@@ -7,21 +7,16 @@ enum TargetType {PLAYER, ENEMY}
 @export_category("Node Dependencies")
 @export var motor_slot:GearSlot
 @export var gear_slots:Array[GearSlot]
-@export var opponent_slots: Array[GearSlot]
+@export var enemy_config: EnemyConfig
 @export var large_gear_bag:GearBag
 @export var medium_gear_bag:GearBag
 @export var small_gear_bag:GearBag
-@export var enemy_health_label: Label
-@export var enemy_block_label: Label
 @export var player_health_label: Label
 @export var player_block_label: Label
 @export var end_turn_button: Button
 @export var victory_label: Label
 @export var defeat_label: Label
 
-@export_category("Battle")
-@export_range(0, 100, 1, "or_greater") var enemy_starting_block := 0
-@export_range(0, 100, 1, "or_greater") var enemy_starting_health := 100
 
 const MAIN_MENU = preload("res://main_menu.tscn")
 const BASIC_BELT = preload("res://Belt/basic_belt.tscn")
@@ -56,7 +51,7 @@ func on_gear_drop_from_bag(gear:NSidedCard) -> void:
 		small_gear_bag.remove_gear_item(gear)
 
 func _ready() -> void:
-	for slot in opponent_slots:
+	for slot in enemy_config.opponent_slots:
 		var gear := slot.get_gear()
 		gear.action_source = EnemyManager
 		_opponent_gears.append(gear)
@@ -64,20 +59,20 @@ func _ready() -> void:
 		PlayerManager.health_changed.connect(_update_player_health)
 	if player_block_label != null:
 		PlayerManager.block_changed.connect(_update_player_block)
-	if enemy_block_label != null:
+	if enemy_config.enemy_block_label != null:
 		EnemyManager.block_changed.connect(_update_enemy_block)
-	if enemy_health_label != null:
+	if enemy_config.enemy_health_label != null:
 		EnemyManager.health_changed.connect(_update_enemy_health)
 	PlayerManager.died.connect(_on_battle_ended_loss)
 	EnemyManager.died.connect(_on_battle_ended_win)
 	PlayerManager.reset_health()
-	EnemyManager.max_health = enemy_starting_health
-	EnemyManager.reset_health(enemy_starting_block)
+	EnemyManager.max_health = enemy_config.enemy_starting_health
+	EnemyManager.reset_health(enemy_config.enemy_starting_block)
 	for s in gear_slots:
 		s.from_bag_gear_dropped.connect(on_gear_drop_from_bag)
 	SignalBus.player_scene_manager = self
 	generate_gear_chain()
-	SignalBus.subscribe_to_gears(gear_chain + opponent_slots)
+	SignalBus.subscribe_to_gears(gear_chain + enemy_config.opponent_slots)
 	victory_label.hide()
 	defeat_label.hide()
 
@@ -91,17 +86,17 @@ func _update_player_block(amount: int) -> void:
 
 
 func _update_enemy_block(amount: int) -> void:
-	enemy_block_label.text = "Block  %d" % amount
+	enemy_config.enemy_block_label.text = "Block  %d" % amount
 
 
 func _update_enemy_health(health: int) -> void:
-	enemy_health_label.text = "Enemy HP  %d / %d" % [health, EnemyManager.max_health]
+	enemy_config.enemy_health_label.text = "Enemy HP  %d / %d" % [health, EnemyManager.max_health]
 
 
 func _on_battle_ended_win() -> void:
 	_on_battle_ended()
 	victory_label.show()
-	for gear_slot in opponent_slots:
+	for gear_slot in enemy_config.opponent_slots:
 		var gear:NSidedCard = gear_slot.get_gear()
 		if gear: gear.kill_gear()
 
@@ -141,10 +136,8 @@ func snap_to_gear_spacing(last_gear:NSidedCard, snap_gear:NSidedCard, gear_margi
 func generate_gear_chain() -> void:
 	var active_gear_slots:Array[GearSlot] = [motor_slot]
 	for slot in gear_slots:
-		for c in slot.get_children():
-			if c is NSidedCard:
-				active_gear_slots.append(slot)
-				break
+		var gear:NSidedCard = slot.get_gear()
+		if gear: active_gear_slots.append(slot)
 	gear_chain = active_gear_slots
 
 func toggle_motor() -> void:
@@ -222,7 +215,7 @@ func _prepare_chain(gears: Array[NSidedCard]) -> void:
 		belt_connect(previous.get_parent(), gear.get_parent())
 		previous = gear
 
-	SignalBus.subscribe_to_gears(gear_chain + opponent_slots)
+	SignalBus.subscribe_to_gears(gear_chain + enemy_config.opponent_slots)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -241,7 +234,7 @@ func update_all_bonus_on_labels():
 	for gear_slot in gear_slots:
 		var gear:NSidedCard = gear_slot.get_gear()
 		if gear: gear.update_sector_labels()
-	for gear_slot in opponent_slots:
+	for gear_slot in enemy_config.opponent_slots:
 		var gear:NSidedCard = gear_slot.get_gear()
 		if gear: gear.update_sector_labels()
 		
