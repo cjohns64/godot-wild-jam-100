@@ -172,7 +172,7 @@ size_flags_stretch_ratio = 0.5
 [node name="Label" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit" unique_id=1287356565]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Music"
+text = "Music, SFX"
 
 [node name="Label2" type="Label" parent="Control/CreditsPanel/VBoxContainer/VBoxContainer/Credit" unique_id=729560144]
 layout_mode = 2
