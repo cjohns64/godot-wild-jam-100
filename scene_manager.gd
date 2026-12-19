@@ -177,7 +177,8 @@ func motor_rotation(clockwise: bool) -> void:
 	var motor := motor_slot.get_gear()
 	if motor == null or (motor.is_rotating and _stopped_turn == null):
 		return
-
+	#if is_instance_valid(SignalBus.music_manager):
+		#SignalBus.music_manager.play_gear_effect(SignalBus.music_manager.GearSFX.Grinding)
 	var previous_slots := gear_chain
 	generate_gear_chain()
 	var gears: Array[NSidedCard] = []

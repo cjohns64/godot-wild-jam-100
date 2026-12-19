@@ -75,6 +75,8 @@ func handle_tooth_activated(tooth: CardSector) -> void:
 	resume_gears()
 
 func on_gear_moved() -> void:
+	if is_instance_valid(music_manager):
+		music_manager.play_gear_effect(music_manager.GearSFX.Move)
 	player_scene_manager.recalculate_gear_chain()
 
 func on_gear_stat_change() -> void:

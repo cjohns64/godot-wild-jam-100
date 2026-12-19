@@ -50,7 +50,7 @@ grow_vertical = 2
 anchors_preset = 0
 script = ExtResource("2_ulu3c")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
-gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
+gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot5")]
 enemy_config = NodePath("../HBoxContainer/Opponent")
 large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gears")
 medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
@@ -158,10 +158,10 @@ offset_bottom = 167.0
 
 [node name="GearSlot3" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1970674460 instance=ExtResource("6_6v2wh")]
 layout_mode = 1
-offset_left = 123.0
-offset_top = 174.0
-offset_right = 123.0
-offset_bottom = 174.0
+offset_left = 73.0
+offset_top = 218.0
+offset_right = 73.0
+offset_bottom = 218.0
 
 [node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("6_6v2wh")]
 layout_mode = 1
@@ -169,6 +169,13 @@ offset_left = 367.0
 offset_top = -152.0
 offset_right = 367.0
 offset_bottom = -152.0
+
+[node name="GearSlot5" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1214493342 instance=ExtResource("6_6v2wh")]
+layout_mode = 1
+offset_left = 437.0
+offset_top = 110.0
+offset_right = 437.0
+offset_bottom = 110.0
 
 [node name="PointLight2D" type="PointLight2D" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1144939260]
 position = Vector2(532.745, 187.74512)

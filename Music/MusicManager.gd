@@ -2,6 +2,7 @@ extends Node
 class_name MusicManager
 
 enum GearSFX {Grinding, Explode, Move, HalfDamage, DoubleDamage, IgnoreDamage, PierceDamage}
+
 @onready var loop_start: AudioStreamPlayer = $LoopStart
 @onready var loop_start_overlap: AudioStreamPlayer = $LoopStart_overlap
 @onready var loop_midgame: AudioStreamPlayer = $LoopMidgame
@@ -10,6 +11,15 @@ enum GearSFX {Grinding, Explode, Move, HalfDamage, DoubleDamage, IgnoreDamage, P
 @onready var win: AudioStreamPlayer = $Win
 @onready var loss: AudioStreamPlayer = $Loss
 @onready var loop_menu: AudioStreamPlayer = $LoopMenu
+@onready var sfx_prang_random: AudioStreamPlayer = $sfx_prang_random
+@onready var sfx_gear_grinding_1: AudioStreamPlayer = $sfx_GearGrinding_1
+@onready var sfx_gear_move: AudioStreamPlayer = $sfx_GearMove
+@onready var sfx_gear_explosion: AudioStreamPlayer = $sfx_GearExplosion
+@onready var sfx_half_damage: AudioStreamPlayer = $sfx_HalfDamage
+@onready var sfx_double_damage: AudioStreamPlayer = $sfx_DoubleDamage
+@onready var sfx_ignore_damage: AudioStreamPlayer = $sfx_IgnoreDamage
+@onready var sfx_pierce_damage: AudioStreamPlayer = $sfx_PierceDamage
+
 
 # Verse/Bridge (Scores A-B, E-F): 25s:260ms
 # Chorus (Score C-D, G-H) 27s:790ms
@@ -125,21 +135,25 @@ func endgame_loop_volume_lower() -> void:
 	_fade_in_stream(current)
 
 func play_click() -> void:
-	pass
+	sfx_prang_random.play()
 
 func play_gear_effect(sfx_type:GearSFX) -> void:
 	match  sfx_type:
 		GearSFX.Grinding:
-			pass
+			sfx_gear_grinding_1.play()
 		GearSFX.Explode:
-			pass
+			sfx_gear_explosion.play()
 		GearSFX.Move:
-			pass
+			sfx_gear_move.play()
 		GearSFX.HalfDamage:
 			pass
+			#sfx_half_damage.play()
 		GearSFX.DoubleDamage:
 			pass
+			#sfx_double_damage.play()
 		GearSFX.IgnoreDamage:
 			pass
+			#sfx_ignore_damage.play()
 		GearSFX.PierceDamage:
 			pass
+			#sfx_pierce_damage.play()

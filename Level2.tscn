@@ -309,7 +309,6 @@ theme_override_font_sizes/font_size = 200
 text = "Victory"
 
 [node name="NextSceneButton" type="Button" parent="Control/VictoryLabel" unique_id=1256260739]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
