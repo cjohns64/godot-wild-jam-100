@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_fx3gb"]
 [ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_mgfd6"]
 [ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_a454t"]
+[ext_resource type="PackedScene" uid="uid://c0mqxtrb40nn2" path="res://Level3.tscn" id="3_mgfd6"]
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="4_jdfxr"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="5_36n3i"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="6_kfb7d"]
@@ -49,6 +50,7 @@ grow_vertical = 2
 [node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "enemy_config", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
 anchors_preset = 0
 script = ExtResource("2_mgfd6")
+next_level = ExtResource("3_mgfd6")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
 gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
 enemy_config = NodePath("../HBoxContainer/Opponent")
@@ -164,7 +166,6 @@ offset_right = 123.0
 offset_bottom = 174.0
 
 [node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("6_kfb7d")]
-visible = false
 layout_mode = 1
 offset_left = 367.0
 offset_top = -152.0
@@ -280,8 +281,10 @@ layout_mode = 2
 layout_mode = 0
 
 [node name="Opponent" parent="Control/HBoxContainer" unique_id=1978157329 instance=ExtResource("20_fx3gb")]
+clip_contents = true
 layout_mode = 2
 size_flags_stretch_ratio = 0.4
+enemy_starting_block = 100
 
 [node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("21_apgbi")]
 visible = false
@@ -306,6 +309,7 @@ theme_override_font_sizes/font_size = 200
 text = "Victory"
 
 [node name="NextSceneButton" type="Button" parent="Control/VictoryLabel" unique_id=1256260739]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

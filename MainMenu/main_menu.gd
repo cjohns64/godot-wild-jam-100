@@ -1,5 +1,5 @@
 extends Control
-const GAME_SCENE = preload("res://game_scene.tscn")
+const GAME_SCENE = preload("res://Level1.tscn")
 @onready var panel: Panel = $Panel
 @onready var credits_panel: Panel = $CreditsPanel
 

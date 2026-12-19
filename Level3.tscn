@@ -1,0 +1,373 @@
+[gd_scene format=3 uid="uid://c0mqxtrb40nn2"]
+
+[ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_20yf3"]
+[ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_ulu3c"]
+[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_jr02t"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="4_6xfkj"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="5_0n564"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="6_6v2wh"]
+[ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="7_qbl2b"]
+[ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="8_larcy"]
+[ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="9_ayhma"]
+[ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="10_jnvkq"]
+[ext_resource type="PackedScene" uid="uid://brm74qdvlqxvg" path="res://NSidedCard/GearPrefabs/attack_gear_large.tscn" id="11_fer6g"]
+[ext_resource type="PackedScene" uid="uid://c8c1lt0xr5yam" path="res://NSidedCard/GearPrefabs/alternating_gear_large.tscn" id="12_q1bdk"]
+[ext_resource type="PackedScene" uid="uid://bo5m37rdewkps" path="res://NSidedCard/GearPrefabs/burning_gear_large.tscn" id="13_poju7"]
+[ext_resource type="PackedScene" uid="uid://dhif3hpod20b4" path="res://NSidedCard/GearPrefabs/block_gear_normal.tscn" id="14_2mspy"]
+[ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/pierce_gear_normal.tscn" id="15_n276p"]
+[ext_resource type="PackedScene" uid="uid://daikgygtdln5l" path="res://NSidedCard/GearPrefabs/taunt_gear_normal.tscn" id="16_e621j"]
+[ext_resource type="PackedScene" uid="uid://dh402vnevkwop" path="res://NSidedCard/GearPrefabs/bubble_gear_normal.tscn" id="17_l24hh"]
+[ext_resource type="PackedScene" uid="uid://ysbeaq7houcl" path="res://NSidedCard/GearPrefabs/punishing_gear_small.tscn" id="18_to7ic"]
+[ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="19_3sjbc"]
+[ext_resource type="PackedScene" uid="uid://dpjg2mw3flfyo" path="res://Enemy/DragonsBreath.tscn" id="20_fg4yq"]
+[ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="21_5kepd"]
+[ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="22_7kk2n"]
+[ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="23_owmfk"]
+
+[sub_resource type="Environment" id="Environment_bcaaa"]
+background_energy_multiplier = 0.0
+
+[node name="Game" type="Node" unique_id=610883291]
+
+[node name="Control" type="Control" parent="." unique_id=437394239]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_20yf3")
+
+[node name="background_color" type="Panel" parent="Control" unique_id=840766864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "enemy_config", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
+anchors_preset = 0
+script = ExtResource("2_ulu3c")
+motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
+gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
+enemy_config = NodePath("../HBoxContainer/Opponent")
+large_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Large Gears")
+medium_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Medium Gears")
+small_gear_bag = NodePath("../HBoxContainer/VBoxContainer/TabContainer/Small Gears")
+player_health_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerHealth")
+player_block_label = NodePath("../HBoxContainer/VBoxContainer/HBoxContainer/PlayerBlock")
+end_turn_button = NodePath("../HBoxContainer/VBoxContainer/Panel/EndTurnButton")
+victory_label = NodePath("../VictoryLabel")
+defeat_label = NodePath("../DefeatLabel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1631616598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=856246337]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer" unique_id=1781467609]
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=149415403]
+layout_mode = 2
+text = "Exit To Menu"
+
+[node name="spacer" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1707650719]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerHealth" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1765616909]
+layout_mode = 2
+text = "Player HP  100 / 100"
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1027344152]
+self_modulate = Color(1, 0.81666666, 0, 1)
+layout_mode = 2
+texture = ExtResource("3_jr02t")
+expand_mode = 3
+
+[node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802413191]
+layout_mode = 2
+text = "Player Block  0"
+horizontal_alignment = 1
+
+[node name="spacer2" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=494205869]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1419594654]
+layout_mode = 2
+text = "Settings"
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer" unique_id=1682472281]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1479415762]
+light_mask = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer" unique_id=903280963]
+handle_input_locally = false
+size = Vector2i(1416, 854)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/VBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=1826902774]
+transform = Transform3D(0.9406121, 0, 0.33948344, 0, 1, 0, -0.33948344, 0, 0.9406121, -0.69317305, 0, 1.1766596)
+environment = SubResource("Environment_bcaaa")
+
+[node name="MotorGearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=158602794 instance=ExtResource("4_6xfkj")]
+layout_mode = 1
+offset_left = -518.0
+offset_top = -301.0
+offset_right = -518.0
+offset_bottom = -301.0
+
+[node name="motor_gear_small" parent="Control/HBoxContainer/VBoxContainer/Panel/MotorGearSlot" unique_id=12122888 instance=ExtResource("5_0n564")]
+layout_mode = 0
+sector_offset_from_center = 40.0
+
+[node name="GearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1786128567 instance=ExtResource("6_6v2wh")]
+layout_mode = 1
+offset_left = -92.0
+offset_top = -180.0
+offset_right = -92.0
+offset_bottom = -180.0
+
+[node name="GearSlot2" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1327611480 instance=ExtResource("6_6v2wh")]
+layout_mode = 1
+offset_left = -370.0
+offset_top = 167.0
+offset_right = -370.0
+offset_bottom = 167.0
+
+[node name="GearSlot3" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1970674460 instance=ExtResource("6_6v2wh")]
+layout_mode = 1
+offset_left = 123.0
+offset_top = 174.0
+offset_right = 123.0
+offset_bottom = 174.0
+
+[node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("6_6v2wh")]
+layout_mode = 1
+offset_left = 367.0
+offset_top = -152.0
+offset_right = 367.0
+offset_bottom = -152.0
+
+[node name="PointLight2D" type="PointLight2D" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1144939260]
+position = Vector2(532.745, 187.74512)
+scale = Vector2(27.120983, 17.481485)
+color = Color(1, 0.7113097, 0.50236917, 1)
+energy = 2.26
+texture = ExtResource("7_qbl2b")
+texture_scale = 3.19
+height = 54.0
+
+[node name="EndTurnButton" type="Button" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=19572093]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 1218.0
+offset_top = 817.0
+offset_right = 1368.0
+offset_bottom = 862.0
+size_flags_horizontal = 3
+text = "End Turn"
+
+[node name="TabContainer" type="TabContainer" parent="Control/HBoxContainer/VBoxContainer" unique_id=2076467025 node_paths=PackedStringArray("large_gear_bag", "medium_gear_bag", "small_gear_bag")]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+current_tab = 0
+script = ExtResource("8_larcy")
+large_gear_bag = NodePath("Large Gears")
+medium_gear_bag = NodePath("Medium Gears")
+small_gear_bag = NodePath("Small Gears")
+base_gear_bag_item = ExtResource("9_ayhma")
+
+[node name="Large Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1037838716]
+layout_mode = 2
+script = ExtResource("10_jnvkq")
+metadata/_tab_index = 0
+
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1320931732 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="AttackGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem" unique_id=904342287 instance=ExtResource("11_fer6g")]
+visible = false
+layout_mode = 0
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=208683438 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="AlternatingGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem2" unique_id=779028436 instance=ExtResource("12_q1bdk")]
+visible = false
+layout_mode = 0
+
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1701936796 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="BurningGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem3" unique_id=408206028 instance=ExtResource("13_poju7")]
+visible = false
+layout_mode = 0
+
+[node name="Medium Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1169837083]
+visible = false
+layout_mode = 2
+script = ExtResource("10_jnvkq")
+gear_class = 1
+metadata/_tab_index = 1
+
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1782475622 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem" unique_id=760173031 instance=ExtResource("14_2mspy")]
+visible = false
+layout_mode = 0
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1761010196 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="StatikkGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem2" unique_id=134932234 instance=ExtResource("15_n276p")]
+layout_mode = 0
+
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1806641519 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem3" unique_id=501795802 instance=ExtResource("16_e621j")]
+layout_mode = 0
+
+[node name="GearBagItem4" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=613656084 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="BubbleGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem4" unique_id=361850394 instance=ExtResource("17_l24hh")]
+layout_mode = 0
+
+[node name="Small Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=2084350324]
+visible = false
+layout_mode = 2
+script = ExtResource("10_jnvkq")
+gear_class = 2
+metadata/_tab_index = 2
+
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=1704187990 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="PunishingGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem2" unique_id=402271687 instance=ExtResource("18_to7ic")]
+layout_mode = 0
+
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=137568356 instance=ExtResource("9_ayhma")]
+layout_mode = 2
+
+[node name="VolatileGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem3" unique_id=1366828018 instance=ExtResource("19_3sjbc")]
+layout_mode = 0
+
+[node name="Opponent" parent="Control/HBoxContainer" unique_id=1978157329 instance=ExtResource("20_fg4yq")]
+layout_mode = 2
+
+[node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("21_5kepd")]
+visible = false
+layout_mode = 1
+color = Color(0, 0, 0, 0.65)
+
+[node name="VictoryLabel" type="Label" parent="Control" unique_id=324263348]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 200
+text = "Victory"
+
+[node name="NextSceneButton" type="Button" parent="Control/VictoryLabel" unique_id=1256260739]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -177.0
+offset_top = 51.0
+offset_right = 187.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Next Opponent"
+
+[node name="DefeatLabel" type="Label" parent="Control" unique_id=1042875684]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 200
+text = "Defeat"
+
+[node name="MenuButton" type="Button" parent="Control/DefeatLabel" unique_id=194907437]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -177.0
+offset_top = 51.0
+offset_right = 187.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Exit to Menu"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=952546756]
+position = Vector2(537, 200.00002)
+scale = Vector2(27.120983, 17.481485)
+color = Color(1, 0.7113097, 0.50236917, 1)
+energy = 2.26
+texture = ExtResource("7_qbl2b")
+texture_scale = 3.19
+height = 54.0
+
+[node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("22_7kk2n")]
+
+[node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("23_owmfk")]
+
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/SettingsButton" to="Control/SettingsMenu" method="open"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="Control/VictoryLabel/NextSceneButton" to="Control/PlayerSceneManager" method="_on_next_scene_button_pressed"]
+[connection signal="pressed" from="Control/DefeatLabel/MenuButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]

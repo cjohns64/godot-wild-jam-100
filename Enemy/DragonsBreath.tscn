@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dpjg2mw3flfyo"]
+
+[ext_resource type="Script" uid="uid://tnoicrjk5wvb" path="res://Enemy/enemy_config.gd" id="1_i5ucq"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="2_pv3n5"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="3_vrgwv"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="4_nyl0w"]
+[ext_resource type="PackedScene" uid="uid://dhkqu7q1kpkyo" path="res://NSidedCard/GearPrefabs/dragons_breath_gear_large.tscn" id="5_qdw5v"]
+[ext_resource type="PackedScene" uid="uid://d0egws34dgbgu" path="res://NSidedCard/GearPrefabs/null_gear_normal.tscn" id="6_qdw5v"]
+[ext_resource type="PackedScene" uid="uid://byn5n3oukju3y" path="res://NSidedCard/GearPrefabs/deathtoll_gear_large.tscn" id="7_6pcmo"]
+[ext_resource type="PackedScene" uid="uid://mqadm65xti6w" path="res://Belt/basic_belt.tscn" id="9_xep2j"]
+
+[node name="Opponent" type="PanelContainer" unique_id=1978157329 node_paths=PackedStringArray("opponent_slots", "enemy_health_label", "enemy_block_label")]
+custom_minimum_size = Vector2(500, 0)
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
+script = ExtResource("1_i5ucq")
+enemy_starting_health = 500
+opponent_slots = [NodePath("Board/MotorGearSlot"), NodePath("Board/GearSlot"), NodePath("Board/GearSlot2"), NodePath("Board/GearSlot3")]
+enemy_health_label = NodePath("Stats/EnemyHealth")
+enemy_block_label = NodePath("Stats/EnemyBlock")
+
+[node name="Stats" type="HBoxContainer" parent="." unique_id=1724521201]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="EnemyHealth" type="Label" parent="Stats" unique_id=1573741658]
+layout_mode = 2
+text = "Enemy HP  100 / 100"
+
+[node name="EnemyBlock" type="Label" parent="Stats" unique_id=1674420639]
+layout_mode = 2
+text = "Block  0"
+
+[node name="Board" type="Control" parent="." unique_id=220303687]
+layout_mode = 2
+
+[node name="MotorGearSlot" parent="Board" unique_id=325389737 instance=ExtResource("2_pv3n5")]
+layout_mode = 1
+offset_left = -226.05658
+offset_top = -20.244629
+offset_right = -226.05658
+offset_bottom = -20.244629
+
+[node name="Motor" parent="Board/MotorGearSlot" unique_id=790856306 instance=ExtResource("3_vrgwv")]
+layout_mode = 0
+sector_offset_from_center = 40.0
+
+[node name="GearSlot" parent="Board" unique_id=158602794 instance=ExtResource("4_nyl0w")]
+layout_mode = 1
+offset_left = -20.05658
+offset_top = -256.24463
+offset_right = -20.05658
+offset_bottom = -256.24463
+
+[node name="DragonsBreathGear_large" parent="Board/GearSlot" unique_id=12122888 instance=ExtResource("5_qdw5v")]
+layout_mode = 0
+
+[node name="GearSlot2" parent="Board" unique_id=624210008 instance=ExtResource("4_nyl0w")]
+layout_mode = 1
+offset_left = 226.94336
+offset_top = 7.755371
+offset_right = 226.94336
+offset_bottom = 7.755371
+
+[node name="NullGear_normal" parent="Board/GearSlot2" unique_id=2121790711 instance=ExtResource("6_qdw5v")]
+layout_mode = 0
+
+[node name="GearSlot3" parent="Board" unique_id=815665374 instance=ExtResource("4_nyl0w")]
+layout_mode = 1
+offset_left = -21.05658
+offset_top = 268.75537
+offset_right = -21.05658
+offset_bottom = 268.75537
+
+[node name="DeathtollGear_large" parent="Board/GearSlot3" unique_id=395810961 instance=ExtResource("7_6pcmo")]
+layout_mode = 0
+
+[node name="Belt" parent="Board" unique_id=1648909206 instance=ExtResource("9_xep2j")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.05652
+offset_top = 214.75537
+offset_right = 336.94336
+offset_bottom = 314.75537
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.8117521
+scale = Vector2(1.1744275, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt2" parent="Board" unique_id=1788661954 instance=ExtResource("9_xep2j")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 172.94336
+offset_top = -46.24469
+offset_right = 577.94336
+offset_bottom = 53.75531
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -2.3101518
+scale = Vector2(1.1744275, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt3" parent="Board" unique_id=268083073 instance=ExtResource("9_xep2j")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.22858
+offset_top = -313.95383
+offset_right = 322.77148
+offset_bottom = -213.95383
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 2.2530262
+scale = Vector2(1.0497082, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="NameLabel" type="Label" parent="Board" unique_id=36558310]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -88.0
+offset_right = 250.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Dragon's Breath"
+horizontal_alignment = 1

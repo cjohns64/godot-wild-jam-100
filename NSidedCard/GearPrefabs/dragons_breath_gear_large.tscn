@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dhkqu7q1kpkyo"]
+
+[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_3gdeo"]
+[ext_resource type="PackedScene" uid="uid://dt3lq10mb3c84" path="res://NSidedCard/ToothPrefabs/attack_0_sector.tscn" id="2_4jpdl"]
+[ext_resource type="PackedScene" uid="uid://b4t1lmk2rbtkr" path="res://NSidedCard/ToothPrefabs/attack_bonus_2_sector.tscn" id="2_5coy0"]
+[ext_resource type="PackedScene" uid="uid://dkqweb1uxh4gv" path="res://GearBag/icons/large_gear_icon.tscn" id="4_5coy0"]
+[ext_resource type="PackedScene" uid="uid://ciwvb7nl3g3p6" path="res://NSidedCard/ToothPrefabs/attack_1_sector.tscn" id="4_d5up1"]
+[ext_resource type="Texture2D" uid="uid://hka1upeusubi" path="res://material/cog_gear_large_texture.tres" id="5_d5up1"]
+[ext_resource type="PackedScene" uid="uid://c7d0ibujnhw85" path="res://NSidedCard/ToothPrefabs/attack_2_sector.tscn" id="5_h4y1s"]
+[ext_resource type="Texture2D" uid="uid://dlihnbpe83h08" path="res://images/tooth_icons/damage_up_01.svg" id="6_h4y1s"]
+[ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="7_ms12l"]
+[ext_resource type="PackedScene" uid="uid://bg07vgivs780m" path="res://Effects/gear_explosion_animation_large.tscn" id="8_e2hfc"]
+
+[node name="DragonsBreathGear_large" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image", "explosion_animated_texture")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3gdeo")
+card_sector_res = Array[PackedScene]([ExtResource("2_5coy0"), ExtResource("2_4jpdl"), ExtResource("2_5coy0"), ExtResource("4_d5up1"), ExtResource("2_5coy0"), ExtResource("5_h4y1s"), ExtResource("2_5coy0"), ExtResource("2_4jpdl")])
+num_sides = 8
+type_name = "Dragon's Breath Gear"
+background_image = NodePath("cog_gear")
+_bag_icon = ExtResource("4_5coy0")
+explosion_animated_texture = NodePath("Gear_Explosion_Animation")
+
+[node name="cog_gear" type="TextureRect" parent="." unique_id=993778338]
+layout_mode = 0
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_d5up1")
+
+[node name="overlay" type="TextureRect" parent="." unique_id=670966200]
+self_modulate = Color(1, 0.2166667, 0, 1)
+light_mask = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.125
+offset_top = -154.125
+offset_right = 154.125
+offset_bottom = 154.125
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("6_h4y1s")
+
+[node name="drag_target" type="ColorRect" parent="." unique_id=481679888]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(210, 210)
+color = Color(1, 1, 1, 0)
+script = ExtResource("7_ms12l")
+
+[node name="Gear_Explosion_Animation" parent="." unique_id=561940349 instance=ExtResource("8_e2hfc")]
+visible = false
+layout_mode = 0
+offset_left = -1107.0
+offset_top = -1110.0
+offset_right = 1110.0
+offset_bottom = 1107.0
+pivot_offset = Vector2(1107, 1110)

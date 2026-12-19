@@ -1,29 +1,29 @@
 [gd_scene format=3 uid="uid://dy4vshukcim1q"]
 
-[ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_daj04"]
-[ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
-[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
-[ext_resource type="PackedScene" uid="uid://x56cc6thcpa4" path="res://Level2.tscn" id="3_nuflt"]
-[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_opqoc"]
-[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
-[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="5_udeyl"]
-[ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="9_udeyl"]
-[ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="10_j5hk1"]
-[ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="10_miq82"]
-[ext_resource type="PackedScene" uid="uid://brm74qdvlqxvg" path="res://NSidedCard/GearPrefabs/attack_gear_large.tscn" id="10_mlphb"]
-[ext_resource type="PackedScene" uid="uid://dhif3hpod20b4" path="res://NSidedCard/GearPrefabs/block_gear_normal.tscn" id="11_opqoc"]
-[ext_resource type="PackedScene" uid="uid://c8c1lt0xr5yam" path="res://NSidedCard/GearPrefabs/alternating_gear_large.tscn" id="12_bpcsf"]
-[ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="12_daj04"]
-[ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="12_ueiaa"]
-[ext_resource type="PackedScene" uid="uid://bo5m37rdewkps" path="res://NSidedCard/GearPrefabs/burning_gear_large.tscn" id="13_jv0we"]
-[ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/pierce_gear_normal.tscn" id="14_3d2pr"]
-[ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="14_mlphb"]
-[ext_resource type="PackedScene" uid="uid://daikgygtdln5l" path="res://NSidedCard/GearPrefabs/taunt_gear_normal.tscn" id="15_78j2m"]
-[ext_resource type="PackedScene" uid="uid://ysbeaq7houcl" path="res://NSidedCard/GearPrefabs/punishing_gear_small.tscn" id="16_na8jj"]
-[ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
-[ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="17_jv0we"]
-[ext_resource type="PackedScene" uid="uid://dh402vnevkwop" path="res://NSidedCard/GearPrefabs/bubble_gear_normal.tscn" id="17_nuflt"]
-[ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/DeathToll.tscn" id="17_opponent"]
+[ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_0lcl8"]
+[ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_p1166"]
+[ext_resource type="PackedScene" uid="uid://x56cc6thcpa4" path="res://Level2.tscn" id="3_kp6ii"]
+[ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="4_nqrg8"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="5_3brtn"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="6_exy8o"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="7_n2naj"]
+[ext_resource type="Texture2D" uid="uid://b0e1whyo0yctx" path="res://images/light_source.png" id="8_2lqyf"]
+[ext_resource type="Script" uid="uid://8u1v05ektn7" path="res://GearBag/gear_bag_tab_container.gd" id="9_3fc7d"]
+[ext_resource type="PackedScene" uid="uid://dh8udmujh76mi" path="res://GearBag/gear_bag_item.tscn" id="10_chykk"]
+[ext_resource type="Script" uid="uid://mr54t7qdlrev" path="res://GearBag/gear_bag.gd" id="11_kuj8k"]
+[ext_resource type="PackedScene" uid="uid://brm74qdvlqxvg" path="res://NSidedCard/GearPrefabs/attack_gear_large.tscn" id="12_vkugn"]
+[ext_resource type="PackedScene" uid="uid://c8c1lt0xr5yam" path="res://NSidedCard/GearPrefabs/alternating_gear_large.tscn" id="13_3brhk"]
+[ext_resource type="PackedScene" uid="uid://bo5m37rdewkps" path="res://NSidedCard/GearPrefabs/burning_gear_large.tscn" id="14_7qte5"]
+[ext_resource type="PackedScene" uid="uid://dhif3hpod20b4" path="res://NSidedCard/GearPrefabs/block_gear_normal.tscn" id="15_6ased"]
+[ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/pierce_gear_normal.tscn" id="16_vnlif"]
+[ext_resource type="PackedScene" uid="uid://daikgygtdln5l" path="res://NSidedCard/GearPrefabs/taunt_gear_normal.tscn" id="17_5wncp"]
+[ext_resource type="PackedScene" uid="uid://dh402vnevkwop" path="res://NSidedCard/GearPrefabs/bubble_gear_normal.tscn" id="18_li71q"]
+[ext_resource type="PackedScene" uid="uid://ysbeaq7houcl" path="res://NSidedCard/GearPrefabs/punishing_gear_small.tscn" id="19_7ov7e"]
+[ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="20_lyibo"]
+[ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/DeathToll.tscn" id="21_1l3lx"]
+[ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="22_c0nbv"]
+[ext_resource type="PackedScene" uid="uid://dw8j6nxh50ah" path="res://gear_background_scene_full.tscn" id="23_0i2bn"]
+[ext_resource type="PackedScene" uid="uid://c87ujdjexgnw0" path="res://Music/music_manager.tscn" id="24_vrd6h"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
 background_energy_multiplier = 0.0
@@ -37,7 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_daj04")
+theme = ExtResource("1_0lcl8")
 
 [node name="background_color" type="Panel" parent="Control" unique_id=840766864]
 layout_mode = 1
@@ -49,8 +49,8 @@ grow_vertical = 2
 
 [node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "enemy_config", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
 anchors_preset = 0
-script = ExtResource("2_v1wow")
-next_level = ExtResource("3_nuflt")
+script = ExtResource("2_p1166")
+next_level = ExtResource("3_kp6ii")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
 gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
 enemy_config = NodePath("../HBoxContainer/EnemyZone")
@@ -93,7 +93,7 @@ text = "Player HP  100 / 100"
 [node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1027344152]
 self_modulate = Color(1, 0.81666666, 0, 1)
 layout_mode = 2
-texture = ExtResource("3_opqoc")
+texture = ExtResource("4_nqrg8")
 expand_mode = 3
 
 [node name="PlayerBlock" type="Label" parent="Control/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802413191]
@@ -133,39 +133,39 @@ render_target_update_mode = 4
 transform = Transform3D(0.9406121, 0, 0.33948344, 0, 1, 0, -0.33948344, 0, 0.9406121, -0.69317305, 0, 1.1766596)
 environment = SubResource("Environment_bcaaa")
 
-[node name="MotorGearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=158602794 instance=ExtResource("3_mixcd")]
+[node name="MotorGearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=158602794 instance=ExtResource("5_3brtn")]
 layout_mode = 1
 offset_left = -518.0
 offset_top = -301.0
 offset_right = -518.0
 offset_bottom = -301.0
 
-[node name="motor_gear_small" parent="Control/HBoxContainer/VBoxContainer/Panel/MotorGearSlot" unique_id=12122888 instance=ExtResource("4_e35lh")]
+[node name="motor_gear_small" parent="Control/HBoxContainer/VBoxContainer/Panel/MotorGearSlot" unique_id=12122888 instance=ExtResource("6_exy8o")]
 layout_mode = 0
 sector_offset_from_center = 40.0
 
-[node name="GearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1786128567 instance=ExtResource("5_udeyl")]
+[node name="GearSlot" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1786128567 instance=ExtResource("7_n2naj")]
 layout_mode = 1
 offset_left = -92.0
 offset_top = -180.0
 offset_right = -92.0
 offset_bottom = -180.0
 
-[node name="GearSlot2" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1327611480 instance=ExtResource("5_udeyl")]
+[node name="GearSlot2" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1327611480 instance=ExtResource("7_n2naj")]
 layout_mode = 1
 offset_left = -370.0
 offset_top = 167.0
 offset_right = -370.0
 offset_bottom = 167.0
 
-[node name="GearSlot3" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1970674460 instance=ExtResource("5_udeyl")]
+[node name="GearSlot3" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1970674460 instance=ExtResource("7_n2naj")]
 layout_mode = 1
 offset_left = 123.0
 offset_top = 174.0
 offset_right = 123.0
 offset_bottom = 174.0
 
-[node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("5_udeyl")]
+[node name="GearSlot4" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1549572884 instance=ExtResource("7_n2naj")]
 visible = false
 layout_mode = 1
 offset_left = 367.0
@@ -178,7 +178,7 @@ position = Vector2(532.745, 187.74512)
 scale = Vector2(27.120983, 17.481485)
 color = Color(1, 0.7113097, 0.50236917, 1)
 energy = 2.26
-texture = ExtResource("9_udeyl")
+texture = ExtResource("8_2lqyf")
 texture_scale = 3.19
 height = 54.0
 
@@ -198,95 +198,96 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 current_tab = 0
-script = ExtResource("10_j5hk1")
+script = ExtResource("9_3fc7d")
 large_gear_bag = NodePath("Large Gears")
 medium_gear_bag = NodePath("Medium Gears")
 small_gear_bag = NodePath("Small Gears")
-base_gear_bag_item = ExtResource("12_ueiaa")
+base_gear_bag_item = ExtResource("10_chykk")
 
 [node name="Large Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1037838716]
 layout_mode = 2
-script = ExtResource("10_miq82")
+script = ExtResource("11_kuj8k")
 metadata/_tab_index = 0
 
-[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1320931732 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1320931732 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="AttackGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem" unique_id=904342287 instance=ExtResource("10_mlphb")]
+[node name="AttackGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem" unique_id=904342287 instance=ExtResource("12_vkugn")]
 visible = false
 layout_mode = 0
 
-[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=208683438 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=208683438 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="AlternatingGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem2" unique_id=779028436 instance=ExtResource("12_bpcsf")]
+[node name="AlternatingGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem2" unique_id=779028436 instance=ExtResource("13_3brhk")]
 visible = false
 layout_mode = 0
 
-[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1701936796 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears" unique_id=1701936796 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="BurningGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem3" unique_id=408206028 instance=ExtResource("13_jv0we")]
+[node name="BurningGear_large" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Large Gears/GearBagItem3" unique_id=408206028 instance=ExtResource("14_7qte5")]
 visible = false
 layout_mode = 0
 
 [node name="Medium Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=1169837083]
 visible = false
 layout_mode = 2
-script = ExtResource("10_miq82")
+script = ExtResource("11_kuj8k")
 gear_class = 1
 metadata/_tab_index = 1
 
-[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1782475622 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1782475622 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem" unique_id=760173031 instance=ExtResource("11_opqoc")]
+[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem" unique_id=760173031 instance=ExtResource("15_6ased")]
 visible = false
 layout_mode = 0
 
-[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1761010196 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1761010196 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="StatikkGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem2" unique_id=134932234 instance=ExtResource("14_3d2pr")]
+[node name="StatikkGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem2" unique_id=134932234 instance=ExtResource("16_vnlif")]
 layout_mode = 0
 
-[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1806641519 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=1806641519 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem3" unique_id=501795802 instance=ExtResource("15_78j2m")]
+[node name="BlockGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem3" unique_id=501795802 instance=ExtResource("17_5wncp")]
 layout_mode = 0
 
-[node name="GearBagItem4" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=613656084 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem4" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears" unique_id=613656084 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="BubbleGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem4" unique_id=361850394 instance=ExtResource("17_nuflt")]
+[node name="BubbleGear_normal" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Medium Gears/GearBagItem4" unique_id=361850394 instance=ExtResource("18_li71q")]
 layout_mode = 0
 
 [node name="Small Gears" type="HFlowContainer" parent="Control/HBoxContainer/VBoxContainer/TabContainer" unique_id=2084350324]
 visible = false
 layout_mode = 2
-script = ExtResource("10_miq82")
+script = ExtResource("11_kuj8k")
 gear_class = 2
 metadata/_tab_index = 2
 
-[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=1704187990 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem2" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=1704187990 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="PunishingGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem2" unique_id=402271687 instance=ExtResource("16_na8jj")]
+[node name="PunishingGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem2" unique_id=402271687 instance=ExtResource("19_7ov7e")]
 layout_mode = 0
 
-[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=137568356 instance=ExtResource("12_ueiaa")]
+[node name="GearBagItem3" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears" unique_id=137568356 instance=ExtResource("10_chykk")]
 layout_mode = 2
 
-[node name="VolatileGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem3" unique_id=1366828018 instance=ExtResource("17_jv0we")]
+[node name="VolatileGear_small" parent="Control/HBoxContainer/VBoxContainer/TabContainer/Small Gears/GearBagItem3" unique_id=1366828018 instance=ExtResource("20_lyibo")]
 layout_mode = 0
 
-[node name="EnemyZone" parent="Control/HBoxContainer" unique_id=695290024 instance=ExtResource("17_opponent")]
+[node name="EnemyZone" parent="Control/HBoxContainer" unique_id=695290024 instance=ExtResource("21_1l3lx")]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 
-[node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("16_settings")]
+[node name="SettingsMenu" parent="Control" unique_id=1178491565 instance=ExtResource("22_c0nbv")]
 visible = false
 layout_mode = 1
 color = Color(0, 0, 0, 0.65)
@@ -362,13 +363,13 @@ position = Vector2(537, 200.00002)
 scale = Vector2(27.120983, 17.481485)
 color = Color(1, 0.7113097, 0.50236917, 1)
 energy = 2.26
-texture = ExtResource("9_udeyl")
+texture = ExtResource("8_2lqyf")
 texture_scale = 3.19
 height = 54.0
 
-[node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("12_daj04")]
+[node name="gear_background_scene" parent="." unique_id=978789606 instance=ExtResource("23_0i2bn")]
 
-[node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("14_mlphb")]
+[node name="MusicManager" parent="." unique_id=1660007506 instance=ExtResource("24_vrd6h")]
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/SettingsButton" to="Control/SettingsMenu" method="open"]
