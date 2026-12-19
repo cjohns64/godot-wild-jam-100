@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://ccb56g0kkv2on" path="res://MainMenu/Theme/cognition_theme.tres" id="1_daj04"]
 [ext_resource type="Script" uid="uid://cy8vt8g0ig8ue" path="res://scene_manager.gd" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="3_mixcd"]
+[ext_resource type="PackedScene" uid="uid://x56cc6thcpa4" path="res://Level2.tscn" id="3_nuflt"]
 [ext_resource type="Texture2D" uid="uid://kih2emuo0rwh" path="res://images/tooth_icons/block_01.svg" id="3_opqoc"]
 [ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="4_e35lh"]
 [ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="5_udeyl"]
@@ -22,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bc74g0dpb8vfn" path="res://Settings/settings_menu.tscn" id="16_settings"]
 [ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="17_jv0we"]
 [ext_resource type="PackedScene" uid="uid://dh402vnevkwop" path="res://NSidedCard/GearPrefabs/bubble_gear_normal.tscn" id="17_nuflt"]
-[ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/Enemy.tscn" id="17_opponent"]
+[ext_resource type="PackedScene" uid="uid://dwnn3k722l0pr" path="res://Enemy/DeathToll.tscn" id="17_opponent"]
 
 [sub_resource type="Environment" id="Environment_bcaaa"]
 background_energy_multiplier = 0.0
@@ -49,6 +50,7 @@ grow_vertical = 2
 [node name="PlayerSceneManager" type="Control" parent="Control" unique_id=1097023897 node_paths=PackedStringArray("motor_slot", "gear_slots", "enemy_config", "large_gear_bag", "medium_gear_bag", "small_gear_bag", "player_health_label", "player_block_label", "end_turn_button", "victory_label", "defeat_label")]
 anchors_preset = 0
 script = ExtResource("2_v1wow")
+next_level = ExtResource("3_nuflt")
 motor_slot = NodePath("../HBoxContainer/VBoxContainer/Panel/MotorGearSlot")
 gear_slots = [NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot2"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot3"), NodePath("../HBoxContainer/VBoxContainer/Panel/GearSlot4")]
 enemy_config = NodePath("../HBoxContainer/EnemyZone")
@@ -306,6 +308,22 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 200
 text = "Victory"
 
+[node name="NextSceneButton" type="Button" parent="Control/VictoryLabel" unique_id=1256260739]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -177.0
+offset_top = 51.0
+offset_right = 187.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Next Opponent"
+
 [node name="DefeatLabel" type="Label" parent="Control" unique_id=1042875684]
 visible = false
 layout_mode = 1
@@ -323,8 +341,24 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 200
 text = "Defeat"
 
+[node name="MenuButton" type="Button" parent="Control/DefeatLabel" unique_id=194907437]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -177.0
+offset_top = 51.0
+offset_right = 187.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Exit to Menu"
+
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=952546756]
-position = Vector2(532.745, 187.74512)
+position = Vector2(537, 200.00002)
 scale = Vector2(27.120983, 17.481485)
 color = Color(1, 0.7113097, 0.50236917, 1)
 energy = 2.26
@@ -339,3 +373,5 @@ height = 54.0
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/ExitButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/HBoxContainer/SettingsButton" to="Control/SettingsMenu" method="open"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/EndTurnButton" to="Control/PlayerSceneManager" method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="Control/VictoryLabel/NextSceneButton" to="Control/PlayerSceneManager" method="_on_next_scene_button_pressed"]
+[connection signal="pressed" from="Control/DefeatLabel/MenuButton" to="Control/PlayerSceneManager" method="_on_exit_button_pressed"]

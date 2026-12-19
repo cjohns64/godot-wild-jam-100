@@ -3,6 +3,7 @@ class_name SceneManager
 var DEBUG:bool = false
 
 enum TargetType {PLAYER, ENEMY}
+@export var next_level:PackedScene
 
 @export_category("Node Dependencies")
 @export var motor_slot:GearSlot
@@ -239,5 +240,14 @@ func update_all_bonus_on_labels():
 		if gear: gear.update_sector_labels()
 		
 
+func _reset_all() -> void:
+	PlayerManager.reset_all()
+	EnemyManager.reset_all()
+
 func _on_exit_button_pressed() -> void:
+	_reset_all()
 	get_tree().change_scene_to_packed(MAIN_MENU)
+
+func _on_next_scene_button_pressed() -> void:
+	_reset_all()
+	get_tree().change_scene_to_packed(next_level)

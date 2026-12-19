@@ -20,6 +20,13 @@ var bypass_block:bool = false
 var bonus_damage:int = 0
 var bonus_block:int = 0
 
+func reset_all() -> void:
+	ignore_next_hit = false
+	double_next_hit = false
+	half_next_hit = false
+	bypass_block = false
+	bonus_block = 0
+	bonus_damage = 0
 
 func reset_health(starting_block: int = 0) -> void:
 	block = starting_block

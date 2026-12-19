@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dwnn3k722l0pr"]
 
-[ext_resource type="Script" uid="uid://tnoicrjk5wvb" path="res://Enemy/enemy_config.gd" id="1_d2k2y"]
-[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="1_fkela"]
-[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="2_d2k2y"]
-[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="3_jd4ap"]
-[ext_resource type="PackedScene" uid="uid://byn5n3oukju3y" path="res://NSidedCard/GearPrefabs/deathtoll_gear_large.tscn" id="4_fkela"]
-[ext_resource type="PackedScene" uid="uid://mqadm65xti6w" path="res://Belt/basic_belt.tscn" id="5_uxjip"]
+[ext_resource type="Script" uid="uid://tnoicrjk5wvb" path="res://Enemy/enemy_config.gd" id="1_rlhwg"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="2_chbux"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="3_21vn4"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="4_hbjvp"]
+[ext_resource type="PackedScene" uid="uid://byn5n3oukju3y" path="res://NSidedCard/GearPrefabs/deathtoll_gear_large.tscn" id="5_1sag0"]
+[ext_resource type="PackedScene" uid="uid://mqadm65xti6w" path="res://Belt/basic_belt.tscn" id="6_6qf0j"]
 
 [node name="Opponent" type="PanelContainer" unique_id=1978157329 node_paths=PackedStringArray("opponent_slots", "enemy_health_label", "enemy_block_label")]
 custom_minimum_size = Vector2(500, 0)
@@ -16,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_behavior_recursive = 1
 mouse_behavior_recursive = 1
-script = ExtResource("1_d2k2y")
+script = ExtResource("1_rlhwg")
 enemy_starting_block = 10
 enemy_starting_health = 200
 opponent_slots = [NodePath("Board/MotorGearSlot"), NodePath("Board/GearSlot")]
@@ -40,24 +40,24 @@ text = "Block  0"
 [node name="Board" type="Control" parent="." unique_id=220303687]
 layout_mode = 2
 
-[node name="MotorGearSlot" parent="Board" unique_id=325389737 instance=ExtResource("1_fkela")]
+[node name="MotorGearSlot" parent="Board" unique_id=325389737 instance=ExtResource("2_chbux")]
 layout_mode = 1
 offset_top = -215.0
 offset_bottom = -215.0
 
-[node name="Motor" parent="Board/MotorGearSlot" unique_id=790856306 instance=ExtResource("2_d2k2y")]
+[node name="Motor" parent="Board/MotorGearSlot" unique_id=790856306 instance=ExtResource("3_21vn4")]
 layout_mode = 0
 sector_offset_from_center = 40.0
 
-[node name="GearSlot" parent="Board" unique_id=1860118202 instance=ExtResource("3_jd4ap")]
+[node name="GearSlot" parent="Board" unique_id=1860118202 instance=ExtResource("4_hbjvp")]
 layout_mode = 1
 offset_top = 90.0
 offset_bottom = 90.0
 
-[node name="DeathtollGear_large" parent="Board/GearSlot" unique_id=12122888 instance=ExtResource("4_fkela")]
+[node name="DeathtollGear_large" parent="Board/GearSlot" unique_id=12122888 instance=ExtResource("5_1sag0")]
 layout_mode = 0
 
-[node name="Belt" parent="Board" unique_id=1648909206 instance=ExtResource("5_uxjip")]
+[node name="Belt" parent="Board" unique_id=1648909206 instance=ExtResource("6_6qf0j")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

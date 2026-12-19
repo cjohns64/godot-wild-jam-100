@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://x0ckab3x5aq4"]
+
+[ext_resource type="Script" uid="uid://tnoicrjk5wvb" path="res://Enemy/enemy_config.gd" id="1_fcofg"]
+[ext_resource type="PackedScene" uid="uid://2vswintq8na4" path="res://GearSlot/motor_gear_slot.tscn" id="2_5ulug"]
+[ext_resource type="PackedScene" uid="uid://dbeagx5dar2ug" path="res://Motor/motor_gear_small.tscn" id="3_emevr"]
+[ext_resource type="PackedScene" uid="uid://b34irye3j10h5" path="res://GearSlot/gear_slot.tscn" id="4_3gdjt"]
+[ext_resource type="PackedScene" uid="uid://dh402vnevkwop" path="res://NSidedCard/GearPrefabs/bubble_gear_normal.tscn" id="5_3gdjt"]
+[ext_resource type="PackedScene" uid="uid://j3n0fwve2a3o" path="res://NSidedCard/GearPrefabs/volatile_gear_small.tscn" id="6_2oil3"]
+[ext_resource type="PackedScene" uid="uid://mqadm65xti6w" path="res://Belt/basic_belt.tscn" id="6_ww1un"]
+[ext_resource type="PackedScene" uid="uid://ysbeaq7houcl" path="res://NSidedCard/GearPrefabs/punishing_gear_small.tscn" id="7_ww1un"]
+[ext_resource type="PackedScene" uid="uid://b30r2fmcm0mgw" path="res://NSidedCard/GearPrefabs/pierce_gear_normal.tscn" id="8_wmunj"]
+
+[node name="Opponent" type="PanelContainer" unique_id=1978157329 node_paths=PackedStringArray("opponent_slots", "enemy_health_label", "enemy_block_label")]
+custom_minimum_size = Vector2(500, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
+script = ExtResource("1_fcofg")
+enemy_starting_block = 200
+opponent_slots = [NodePath("Board/MotorGearSlot"), NodePath("Board/GearSlot"), NodePath("Board/GearSlot2"), NodePath("Board/GearSlot3"), NodePath("Board/GearSlot4"), NodePath("Board/GearSlot5")]
+enemy_health_label = NodePath("Stats/EnemyHealth")
+enemy_block_label = NodePath("Stats/EnemyBlock")
+
+[node name="Stats" type="HBoxContainer" parent="." unique_id=1724521201]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="EnemyHealth" type="Label" parent="Stats" unique_id=1573741658]
+layout_mode = 2
+text = "Enemy HP  100 / 100"
+
+[node name="EnemyBlock" type="Label" parent="Stats" unique_id=1674420639]
+layout_mode = 2
+text = "Block  0"
+
+[node name="Board" type="Control" parent="." unique_id=220303687]
+layout_mode = 2
+
+[node name="MotorGearSlot" parent="Board" unique_id=325389737 instance=ExtResource("2_5ulug")]
+layout_mode = 1
+offset_left = 60.440002
+offset_top = 360.3
+offset_right = 60.440002
+offset_bottom = 360.3
+
+[node name="Motor" parent="Board/MotorGearSlot" unique_id=790856306 instance=ExtResource("3_emevr")]
+layout_mode = 0
+sector_offset_from_center = 40.0
+
+[node name="NameLabel" type="Label" parent="Board" unique_id=36558310]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Void Serpent"
+horizontal_alignment = 1
+
+[node name="GearSlot" parent="Board" unique_id=158602794 instance=ExtResource("4_3gdjt")]
+layout_mode = 1
+offset_left = -91.0
+offset_top = 221.34497
+offset_right = -91.0
+offset_bottom = 221.34497
+
+[node name="BubbleGear_normal" parent="Board/GearSlot" unique_id=12122888 instance=ExtResource("5_3gdjt")]
+layout_mode = 0
+
+[node name="GearSlot2" parent="Board" unique_id=860774802 instance=ExtResource("4_3gdjt")]
+layout_mode = 1
+offset_left = 74.21509
+offset_top = 82.29999
+offset_right = 74.21509
+offset_bottom = 82.29999
+
+[node name="VolatileGear_small" parent="Board/GearSlot2" unique_id=1533902346 instance=ExtResource("6_2oil3")]
+layout_mode = 0
+
+[node name="GearSlot3" parent="Board" unique_id=226192065 instance=ExtResource("4_3gdjt")]
+layout_mode = 1
+offset_left = -22.880005
+offset_top = -43.99002
+offset_right = -22.880005
+offset_bottom = -43.99002
+
+[node name="PunishingGear_small" parent="Board/GearSlot3" unique_id=848805847 instance=ExtResource("7_ww1un")]
+layout_mode = 0
+
+[node name="GearSlot4" parent="Board" unique_id=2103847006 instance=ExtResource("4_3gdjt")]
+layout_mode = 1
+offset_left = 112.03003
+offset_top = -188.875
+offset_right = 112.03003
+offset_bottom = -188.875
+
+[node name="BubbleGear_normal" parent="Board/GearSlot4" unique_id=753169821 instance=ExtResource("5_3gdjt")]
+layout_mode = 0
+
+[node name="GearSlot5" parent="Board" unique_id=1809129468 instance=ExtResource("4_3gdjt")]
+layout_mode = 1
+offset_left = -81.974976
+offset_top = -340.0
+offset_right = -81.974976
+offset_bottom = -340.0
+
+[node name="StatikkGear_normal" parent="Board/GearSlot5" unique_id=885558375 instance=ExtResource("8_wmunj")]
+layout_mode = 0
+
+[node name="Belt" parent="Board/GearSlot5" unique_id=1648909206 instance=ExtResource("6_ww1un")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.599976
+offset_top = 505.3
+offset_right = 330.40002
+offset_bottom = 605.3
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7021638
+scale = Vector2(0.7745117, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt2" parent="Board/GearSlot5" unique_id=1788661954 instance=ExtResource("6_ww1un")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.599976
+offset_top = 505.3
+offset_right = 330.40002
+offset_bottom = 605.3
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.640085
+scale = Vector2(0.7745117, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt3" parent="Board/GearSlot5" unique_id=1659734798 instance=ExtResource("6_ww1un")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 119.400024
+offset_top = 386.3
+offset_right = 524.4
+offset_bottom = 486.3
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -2.2643943
+scale = Vector2(0.6618506, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt4" parent="Board/GearSlot5" unique_id=701540193 instance=ExtResource("6_ww1un")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 6.4000473
+offset_top = 251.3
+offset_right = 411.40005
+offset_bottom = 351.3
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.8224468
+scale = Vector2(0.72047544, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
+
+[node name="Belt5" parent="Board/GearSlot5" unique_id=1196792336 instance=ExtResource("6_ww1un")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 147.40002
+offset_top = 109.29997
+offset_right = 552.4
+offset_bottom = 209.29996
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -2.4774466
+scale = Vector2(0.87111753, 1)
+pivot_offset = Vector2(50, 50)
+offset_transform_enabled = false
