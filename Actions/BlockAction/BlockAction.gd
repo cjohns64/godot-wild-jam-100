@@ -4,14 +4,15 @@ class_name BlockAction
 @export var block_amount : int = 0
 
 
+func get_amount() -> int:
+	return block_amount + get_actor().bonus_block
+
+
 func execute() -> void:
-	print("Block %d (%s)" % [block_amount, TargetType.find_key(targets)])
+	var amount := get_amount()
+	print("Block %d (%s)" % [amount, TargetType.find_key(targets)])
 	for target in combat_targets():
-		target.block += block_amount
+		target.block += amount
 
 func get_label_text() -> String:
-	var bonus:int = 0
-	for target in combat_targets():
-		bonus = target.bonus_block
-		break
-	return "%d" % [block_amount + bonus]
+	return str(get_amount())

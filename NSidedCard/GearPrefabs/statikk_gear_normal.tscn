@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://3ccuty3tm1ae"]
+
+[ext_resource type="Script" uid="uid://bjft6h0lhceyw" path="res://NSidedCard/n_sided_card.gd" id="1_4mciq"]
+[ext_resource type="PackedScene" path="res://NSidedCard/ToothPrefabs/area_attack_2_sector.tscn" id="2_a3v87"]
+[ext_resource type="PackedScene" uid="uid://ciwvb7nl3g3p6" path="res://NSidedCard/ToothPrefabs/attack_1_sector.tscn" id="3_4mciq"]
+[ext_resource type="PackedScene" uid="uid://bl8mcr4i1ka7n" path="res://GearBag/icons/medium_gear_icon.tscn" id="4_a3v87"]
+[ext_resource type="Texture2D" uid="uid://cmdfo8nd2s4fi" path="res://material/cog_gear_texture.tres" id="6_13mj1"]
+[ext_resource type="Texture2D" uid="uid://btr64j04cw80r" path="res://images/tooth_icons/area_01.svg" id="6_uk4gt"]
+[ext_resource type="Script" uid="uid://blrdeaxad0xxb" path="res://NSidedCard/gear_drag_target.gd" id="8_bh48c"]
+
+[node name="StatikkGear_normal" type="Control" unique_id=12122888 node_paths=PackedStringArray("background_image")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4mciq")
+card_sector_res = Array[PackedScene]([ExtResource("2_a3v87"), ExtResource("3_4mciq"), ExtResource("3_4mciq")])
+num_sides = 3
+sector_offset_from_center = 100.0
+gear_size = 1
+type_name = "Statikk Gear"
+background_image = NodePath("cog_gear")
+_bag_icon = ExtResource("4_a3v87")
+
+[node name="cog_gear" type="TextureRect" parent="." unique_id=1301675012]
+layout_mode = 0
+offset_left = -270.0
+offset_top = -270.0
+offset_right = 270.0
+offset_bottom = 270.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("6_13mj1")
+
+[node name="overlay" type="TextureRect" parent="." unique_id=1219047677]
+self_modulate = Color(1, 0.81666666, 0, 1)
+light_mask = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.75
+offset_top = -80.75
+offset_right = 80.75
+offset_bottom = 80.75
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("6_uk4gt")
+
+[node name="drag_target" type="ColorRect" parent="." unique_id=481679888]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(210, 210)
+color = Color(1, 1, 1, 0)
+script = ExtResource("8_bh48c")

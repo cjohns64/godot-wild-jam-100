@@ -10,7 +10,7 @@ signal died
 var health := 100
 var block := 0:
 	set(value):
-		block = maxi(0, value + bonus_block)
+		block = maxi(0, value)
 		block_changed.emit(block)
 
 var ignore_next_hit:bool = false
@@ -51,7 +51,7 @@ func damage_me(damage_amount: float) -> void:
 		ignore_next_hit = false
 		if is_instance_valid(SignalBus.music_manager):
 			SignalBus.music_manager.play_gear_effect(SignalBus.music_manager.GearSFX.IgnoreDamage)
-	var damage := floori(fdamage) + bonus_damage
+	var damage := floori(fdamage)
 	
 	if health <= 0 or damage <= 0:
 		return

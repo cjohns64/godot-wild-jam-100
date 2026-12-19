@@ -7,10 +7,17 @@ var source:Combatant = null
 var target_array : Array = []
 
 
+func get_actor() -> Combatant:
+	return source if source != null else PlayerManager
+
+
 func combat_targets() -> Array[Combatant]:
-	# player is default
-	var actor = source if source != null else PlayerManager
-	var opponent = PlayerManager if actor == EnemyManager else EnemyManager
+	var actor := get_actor()
+	var opponent
+	if actor == EnemyManager:
+		opponent = PlayerManager
+	else:
+		opponent = EnemyManager
 	match targets:
 		TargetType.SINGLE, TargetType.ALL_ENEMIES:
 			return [opponent]

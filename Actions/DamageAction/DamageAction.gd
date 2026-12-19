@@ -4,14 +4,17 @@ class_name DamageAction
 @export var damage_amount : int = 0
 var bypass_block:bool = false
 
+func get_amount() -> int:
+	if targets == TargetType.SELF:
+		return damage_amount
+	return damage_amount + get_actor().bonus_damage
+
+
 func execute() -> void:
-	print("Damage %d (%s)" % [damage_amount, TargetType.find_key(targets)])
+	var amount := get_amount()
+	print("Damage %d (%s)" % [amount, TargetType.find_key(targets)])
 	for target in combat_targets():
-		target.damage_me(damage_amount)
+		target.damage_me(amount)
 
 func get_label_text() -> String:
-	var bonus:int = 0
-	for target in combat_targets():
-		bonus = target.bonus_damage
-		break
-	return "%d" % [damage_amount + bonus]
+	return str(get_amount())

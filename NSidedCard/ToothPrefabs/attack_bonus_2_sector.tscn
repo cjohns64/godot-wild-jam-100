@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="Resource_j6n5x"]
 script = ExtResource("2_o6ry1")
 amount = 2
+targets = 3
 metadata/_custom_type_script = "uid://bpfdf4f4ms3lf"
 
 [sub_resource type="CanvasItemMaterial" id="Unshaded"]

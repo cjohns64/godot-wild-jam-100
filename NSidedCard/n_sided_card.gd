@@ -23,7 +23,12 @@ var is_rotating:bool = false
 var angle_step:float = 360.0
 var last_rotaton_theta:float = 0.0
 var rotation_tween : Tween = null
-var action_source: Node = PlayerManager
+var action_source: Combatant = PlayerManager:
+	set(value):
+		action_source = value
+		for sector in sector_list.values():
+			sector.tooth_action.source = value
+			sector.update_label()
 
 func get_bag_icon() -> Control:
 	var icon:Control = _bag_icon.instantiate()
@@ -59,9 +64,12 @@ func setup_card(num_sectors:int) -> void:
 		var sector:CardSector = card_sector_res[i % len(card_sector_res)].instantiate() as CardSector
 		sector_list[i] = sector
 		sector.rotation = sector.rotation - angle
-		self.add_child(sector)
 		sector.gear = self
+		# PackedScenes can share an action resource across both combatants, so we gotta duplicate
+		# to ensure it's its own action 
+		sector.tooth_action = sector.tooth_action.duplicate()
 		sector.tooth_action.source = action_source
+		self.add_child(sector)
 		var loc:Vector2 = Vector2(sector_offset_from_center*sin(angle), sector_offset_from_center*cos(angle))
 		sector.position = loc
 
